@@ -66,7 +66,7 @@ describe("ICS generator", () => {
 
 describe("text helpers", () => {
   it("escapes special characters", () => {
-    expect(escapeText("a,b;c\\d\ne")).toBe("a\\,b\;c\\\\d\\ne");
+    expect(escapeText("a,b;c\\d\ne")).toBe("a\\,b\\;c\\\\d\\ne");
   });
   it("does not split multi-byte characters when folding", () => {
     const folded = foldLine("SUMMARY:" + "ä".repeat(60));

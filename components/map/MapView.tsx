@@ -14,8 +14,8 @@ type Props = {
   hiringIds: ReadonlySet<string>;
   onSelect: (id: string) => void;
   onCenterChange?: (center: { lat: number; lon: number }) => void;
-  /** Bumps whenever the map should fly to the selected company. */
-  flyKey: number;
+  /** A fly-to request: `n` bumps for each request, `id` is the company to fly to. */
+  fly: { id: string | null; n: number };
   /** Extra padding (px) so the flown-to company is not hidden behind panels. */
   padding?: { left?: number; right?: number; bottom?: number; top?: number };
 };
@@ -38,7 +38,7 @@ function currentTheme(): Theme {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
-export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterChange, flyKey, padding }: Props) {
+export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterChange, fly, padding }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const markersRef = useRef(new Map<string, Marker>());
@@ -195,6 +195,8 @@ export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterCh
       map.on("sourcedata", (e: MapSourceDataEvent) => e.sourceId === SOURCE && scheduleSync());
       map.on("moveend", () => {
         scheduleSync();
+        // Exposed for tests and debugging.
+        map.getContainer().parentElement?.parentElement?.setAttribute("data-zoom", map.getZoom().toFixed(1));
         const c = map.getCenter();
         propsRef.current.onCenterChange?.({ lat: c.lat, lon: c.lng });
       });
@@ -264,8 +266,8 @@ export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterCh
   /* ---------- fly to selection ---------- */
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !ready || !selectedId || flyKey === 0) return;
-    const c = byIdRef.current.get(selectedId);
+    if (!map || !ready || !fly.id || fly.n === 0) return;
+    const c = byIdRef.current.get(fly.id);
     if (!c) return;
     map.flyTo({
       center: [c.lon, c.lat],
@@ -277,8 +279,8 @@ export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterCh
       duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1200,
       essential: true,
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- fly only when asked (flyKey), not on padding changes
-  }, [flyKey, ready]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fly only when asked (fly.n), not on padding changes
+  }, [fly.n, ready]);
 
   return (
     <div className="absolute inset-0" data-testid="map" data-ready={ready ? "true" : "false"}>

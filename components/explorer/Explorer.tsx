@@ -38,7 +38,9 @@ export function Explorer({ companies, jobTotals, events, featured, params = NO_P
   const state = useMemo(() => parseMapState(params), [params]);
   const [origin, setOrigin] = useState<{ lat: number; lon: number }>({ lat: HELSINKI_CENTER[1], lon: HELSINKI_CENTER[0] });
   const [userLocated, setUserLocated] = useState(false);
-  const [flyKey, setFlyKey] = useState(0);
+  // A fly request carries its own target: the URL (and so `selected`) updates in a transition,
+  // which can land after this state update.
+  const [fly, setFly] = useState<{ id: string | null; n: number }>({ id: null, n: 0 });
   const initialFly = useRef(false);
 
   const setState = useCallback(
@@ -67,13 +69,18 @@ export function Explorer({ companies, jobTotals, events, featured, params = NO_P
   const stageCounts = useMemo(() => countBy(applyFilters(companies, { ...filters, stage: null }, ctx), "stage"), [companies, filters, ctx]);
 
   const selected = state.company ? (byId.get(state.company) ?? null) : null;
+  // Keep the open company on the map even when the filters would hide it.
+  const mapCompanies = useMemo(
+    () => (selected && !visible.some((c) => c.id === selected.id) ? [...visible, selected] : visible),
+    [visible, selected],
+  );
 
   const select = useCallback(
-    (id: string, fly = true) => {
+    (id: string, shouldFly = true) => {
       const mobile = window.matchMedia("(max-width: 767px)").matches;
       // On phones the card and list share the bottom of the screen: show the card.
       setState({ company: id, ...(mobile ? { list: false } : {}) });
-      if (fly) setFlyKey((k) => k + 1);
+      if (shouldFly) setFly((f) => ({ id, n: f.n + 1 }));
     },
     [setState],
   );
@@ -82,7 +89,7 @@ export function Explorer({ companies, jobTotals, events, featured, params = NO_P
   useEffect(() => {
     if (!initialFly.current && selected) {
       initialFly.current = true;
-      setFlyKey((k) => k + 1);
+      setFly((f) => ({ id: selected.id, n: f.n + 1 }));
     }
   }, [selected]);
 
@@ -130,12 +137,12 @@ export function Explorer({ companies, jobTotals, events, featured, params = NO_P
     <div className="absolute inset-0">
       <h1 className="sr-only">Helsinki startups on a map</h1>
       <MapView
-        companies={visible}
+        companies={mapCompanies}
         selectedId={selected?.id ?? null}
         hiringIds={hiringIds}
         onSelect={(id) => select(id, false)}
         onCenterChange={onCenterChange}
-        flyKey={flyKey}
+        fly={fly}
         padding={{ left: state.list ? 400 : 24, right: selected ? 400 : 24 }}
       />
       <FilterBar
@@ -147,7 +154,12 @@ export function Explorer({ companies, jobTotals, events, featured, params = NO_P
         filtered={filtered}
         onChange={(patch) => setState(patch)}
         onClear={clear}
-        onToggleList={() => setState({ list: !state.list })}
+        onToggleList={() => {
+          const opening = !state.list;
+          // Phones: the list and the card share the bottom sheet, so opening the list closes the card.
+          const phone = window.matchMedia("(max-width: 767px)").matches;
+          setState({ list: opening, ...(opening && phone ? { company: null } : {}) });
+        }}
       />
       {filtered && visible.length === 0 && !state.list && (
         <div role="status" className="panel absolute left-1/2 top-20 z-20 -translate-x-1/2 px-4 py-2.5 text-[14px]">

@@ -1,4 +1,4 @@
-import { test, expect } from "./fixtures";
+import { test, expect, isPhone } from "./fixtures";
 
 test.describe("map + companies", () => {
   test("map loads with markers and clusters", async ({ page }) => {
@@ -52,6 +52,25 @@ test.describe("map + companies", () => {
     await expect(page.getByTestId("company-card")).toBeHidden();
     await marker.click();
     await expect(page.getByTestId("company-card").getByRole("heading", { name: "Supercell" })).toBeVisible();
+  });
+
+  test("choosing a company in the list flies the map to it", async ({ page }, info) => {
+    await page.goto("/?list=1");
+    await expect(page.getByTestId("map")).toHaveAttribute("data-ready", "true");
+    await page.getByTestId("company-row").filter({ hasText: "Wolt" }).click();
+    await expect.poll(async () => Number(await page.getByTestId("map").getAttribute("data-zoom"))).toBeGreaterThanOrEqual(14.9);
+    // Then another one: must fly to the new company, not the previous one.
+    // (On phones picking a company closes the list, so open it again.)
+    if (isPhone(info.project.name)) await page.getByRole("button", { name: "List view" }).click();
+    await page.getByTestId("company-row").filter({ hasText: "ICEYE" }).click();
+    await expect(page.getByTestId("company-card").getByRole("heading", { name: "ICEYE" })).toBeVisible();
+    await expect(page.locator('.hsm-marker[data-company-id="iceye"]')).toBeInViewport();
+  });
+
+  test("a filtered-out company stays on the map while its card is open", async ({ page }) => {
+    await page.goto("/?company=supercell&sector=AI");
+    await expect(page.getByTestId("company-card")).toBeVisible();
+    await expect(page.locator('.hsm-marker[data-company-id="supercell"]')).toBeVisible();
   });
 
   test("shareable URL opens filters and a company directly", async ({ page }) => {
