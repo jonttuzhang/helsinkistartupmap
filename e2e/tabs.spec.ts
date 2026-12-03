@@ -16,9 +16,8 @@ test.describe("tabs", () => {
     await page.goto("/jobs");
     await page.getByRole("searchbox", { name: "Search jobs" }).fill("designer");
     await expect(page).toHaveURL(/q=designer/);
-    for (const group of await page.getByTestId("job-group").all()) {
-      await expect(group).toContainText(/designer/i);
-    }
+    await expect(page.getByTestId("job-group").filter({ hasNotText: /designer/i })).toHaveCount(0);
+    await expect(page.getByTestId("job-group").first()).toBeVisible();
   });
 
   test("company card links to its jobs", async ({ page }) => {
@@ -26,5 +25,33 @@ test.describe("tabs", () => {
     await page.getByTestId("company-card").getByRole("link", { name: /open roles/ }).click();
     await expect(page).toHaveURL(/\/jobs\?company=iceye/);
     await expect(page.getByTestId("job-group")).toHaveCount(1);
+  });
+});
+
+test.describe("events", () => {
+  test("events tab groups by date and filters by type and free", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: "Events", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Startup events" })).toBeVisible();
+    const all = await page.getByTestId("event").count();
+    expect(all).toBeGreaterThan(0);
+    await page.getByRole("group", { name: "Filter events" }).getByRole("button", { name: /^Workshop/ }).click();
+    await expect(page).toHaveURL(/type=Workshop/);
+    await expect(page.getByTestId("event").filter({ hasNotText: "Workshop" })).toHaveCount(0);
+    const workshops = await page.getByTestId("event").count();
+    expect(workshops).toBeGreaterThan(0);
+    expect(workshops).toBeLessThan(all);
+    await page.getByRole("group", { name: "Filter events" }).getByRole("button", { name: /^Free/ }).click();
+    await expect(page).toHaveURL(/free=1/);
+    await expect(page.getByTestId("event").filter({ hasNotText: "Free" })).toHaveCount(0);
+  });
+
+  test("add to calendar downloads an .ics file", async ({ page }) => {
+    await page.goto("/events");
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByTestId("event").first().getByRole("link", { name: "Add to calendar" }).click(),
+    ]);
+    expect(download.suggestedFilename()).toMatch(/\.ics$/);
   });
 });
