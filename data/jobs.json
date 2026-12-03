@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-03T00:00:00.000Z",
-  "source": "snapshot",
+  "generatedAt": "2026-12-03T22:39:18.468Z",
+  "source": "live",
   "companies": {
     "supercell": {
       "provider": "ashby",
@@ -13,7 +13,7 @@
           "title": "Product Lead, Game Engine",
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/supercell/ced1857b-2a07-45ee-a8d7-aa784a275ba6",
-          "department": null,
+          "department": "Live Games",
           "source": "ashby"
         },
         {
@@ -22,7 +22,7 @@
           "title": "Product Marketing Manager, Brawl Stars",
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/supercell/3e4ade1a-54e5-4776-9c83-e936b34ccd0f",
-          "department": null,
+          "department": "Live Games",
           "source": "ashby"
         },
         {
@@ -31,25 +31,34 @@
           "title": "Senior Software Engineer, Supercell ID (Client SDK)",
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/supercell/79044439-beb5-4f7a-9f71-f49d1d93022c",
-          "department": null,
+          "department": "Live Games",
           "source": "ashby"
         },
         {
           "id": "supercell:09df5324-2d80-44a0-82ab-df13a7f1c5a7",
           "companyId": "supercell",
           "title": "Live Ops Designer, Hay Day",
-          "location": "Helsinki",
+          "location": "Helsinki; London",
           "url": "https://jobs.ashbyhq.com/supercell/09df5324-2d80-44a0-82ab-df13a7f1c5a7",
-          "department": null,
+          "department": "Live Games",
           "source": "ashby"
         },
         {
           "id": "supercell:06058b2e-d65d-4e7f-9217-946ab424c508",
           "companyId": "supercell",
           "title": "Principal Product Manager, Live Ops & Monetization, Hay Day",
-          "location": "Helsinki",
+          "location": "Helsinki; London",
           "url": "https://jobs.ashbyhq.com/supercell/06058b2e-d65d-4e7f-9217-946ab424c508",
-          "department": null,
+          "department": "Live Games",
+          "source": "ashby"
+        },
+        {
+          "id": "supercell:ececc5c4-9332-4e3d-9c78-36f59f82644e",
+          "companyId": "supercell",
+          "title": "Game Lead, Boom Beach",
+          "location": "London; Helsinki",
+          "url": "https://jobs.ashbyhq.com/supercell/ececc5c4-9332-4e3d-9c78-36f59f82644e",
+          "department": "Live Games",
           "source": "ashby"
         },
         {
@@ -58,7 +67,7 @@
           "title": "Senior UX/UI Artist, Clash Royale",
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/supercell/54dd1d43-0075-496a-8948-a5f9375f5960",
-          "department": null,
+          "department": "Live Games",
           "source": "ashby"
         },
         {
@@ -67,7 +76,7 @@
           "title": "AI/ML Engineer",
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/supercell/12cea05e-dcd6-40ac-b218-98e4edc0b9c9",
-          "department": null,
+          "department": "Live Games",
           "source": "ashby"
         },
         {
@@ -76,7 +85,115 @@
           "title": "Principal Product Manager, LiveOps & Monetization, Clash Royale",
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/supercell/2aa24f0b-5f80-48bc-940e-f122184339d7",
-          "department": null,
+          "department": "Live Games",
+          "source": "ashby"
+        },
+        {
+          "id": "supercell:b6b931a4-1fd8-4351-9381-e2c3e1c7cfee",
+          "companyId": "supercell",
+          "title": "Senior Infrastructure Engineer, IT",
+          "location": "Helsinki",
+          "url": "https://jobs.ashbyhq.com/supercell/b6b931a4-1fd8-4351-9381-e2c3e1c7cfee",
+          "department": "Live Games",
+          "source": "ashby"
+        },
+        {
+          "id": "supercell:fc3bfdb7-e09a-4a66-b2fe-00e47e57e56b",
+          "companyId": "supercell",
+          "title": "Head of Editor & Tools",
+          "location": "Helsinki",
+          "url": "https://jobs.ashbyhq.com/supercell/fc3bfdb7-e09a-4a66-b2fe-00e47e57e56b",
+          "department": "Live Games",
+          "source": "ashby"
+        },
+        {
+          "id": "supercell:919db28e-2f34-4981-8597-025ea6abe9d7",
+          "companyId": "supercell",
+          "title": "Product Manager, Trust & Safety",
+          "location": "Helsinki; London",
+          "url": "https://jobs.ashbyhq.com/supercell/919db28e-2f34-4981-8597-025ea6abe9d7",
+          "department": "Live Games",
+          "source": "ashby"
+        },
+        {
+          "id": "supercell:02a78110-9325-467a-aa3f-cb0519d6adf4",
+          "companyId": "supercell",
+          "title": "Technical Producer, Clash of Clans",
+          "location": "Helsinki; London",
+          "url": "https://jobs.ashbyhq.com/supercell/02a78110-9325-467a-aa3f-cb0519d6adf4",
+          "department": "Live Games",
+          "source": "ashby"
+        },
+        {
+          "id": "supercell:06fdce28-a00d-4b3b-8f7c-00dcd54f5cc7",
+          "companyId": "supercell",
+          "title": "Marketing Tech Lead",
+          "location": "Helsinki; London",
+          "url": "https://jobs.ashbyhq.com/supercell/06fdce28-a00d-4b3b-8f7c-00dcd54f5cc7",
+          "department": "Live Games",
+          "source": "ashby"
+        },
+        {
+          "id": "supercell:14e43687-88ae-4d80-8381-c2e83bb8338f",
+          "companyId": "supercell",
+          "title": "Player Safety Manager",
+          "location": "Helsinki; London",
+          "url": "https://jobs.ashbyhq.com/supercell/14e43687-88ae-4d80-8381-c2e83bb8338f",
+          "department": "Live Games",
+          "source": "ashby"
+        },
+        {
+          "id": "supercell:9d949cee-bd53-4070-b1dd-ed41b571dbcc",
+          "companyId": "supercell",
+          "title": "Senior Security Engineer",
+          "location": "Helsinki",
+          "url": "https://jobs.ashbyhq.com/supercell/9d949cee-bd53-4070-b1dd-ed41b571dbcc",
+          "department": "Live Games",
+          "source": "ashby"
+        },
+        {
+          "id": "supercell:a91f0f17-3e71-4767-a448-94bd86dbb525",
+          "companyId": "supercell",
+          "title": "Gameplay Capture & Video Artist, Creative Studio",
+          "location": "Helsinki",
+          "url": "https://jobs.ashbyhq.com/supercell/a91f0f17-3e71-4767-a448-94bd86dbb525",
+          "department": "Live Games",
+          "source": "ashby"
+        },
+        {
+          "id": "supercell:f5eddac0-3d89-4224-8301-bde715e2dde2",
+          "companyId": "supercell",
+          "title": "Art Director, Clash of Clans",
+          "location": "Helsinki; London",
+          "url": "https://jobs.ashbyhq.com/supercell/f5eddac0-3d89-4224-8301-bde715e2dde2",
+          "department": "Live Games",
+          "source": "ashby"
+        },
+        {
+          "id": "supercell:964aa0bf-fb8c-4a7e-b145-587b13f701f3",
+          "companyId": "supercell",
+          "title": "Senior Game Programmer, Hay Day",
+          "location": "Helsinki; London",
+          "url": "https://jobs.ashbyhq.com/supercell/964aa0bf-fb8c-4a7e-b145-587b13f701f3",
+          "department": "Live Games",
+          "source": "ashby"
+        },
+        {
+          "id": "supercell:c4dd5b7d-6a39-49f2-96e5-159fddcfb72a",
+          "companyId": "supercell",
+          "title": "Senior Producer, Clash of Clans",
+          "location": "Helsinki",
+          "url": "https://jobs.ashbyhq.com/supercell/c4dd5b7d-6a39-49f2-96e5-159fddcfb72a",
+          "department": "Live Games",
+          "source": "ashby"
+        },
+        {
+          "id": "supercell:92d53867-a8fd-454f-a6b1-831740c11947",
+          "companyId": "supercell",
+          "title": "Community Hub Product Lead, Community Tech",
+          "location": "Helsinki",
+          "url": "https://jobs.ashbyhq.com/supercell/92d53867-a8fd-454f-a6b1-831740c11947",
+          "department": "Live Games",
           "source": "ashby"
         }
       ]
@@ -155,6 +272,141 @@
           "title": "FullStack Engineer - Finland",
           "location": "Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8430184",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8419488",
+          "companyId": "wolt",
+          "title": "Manager, Tax Technology — VAT (Wolt &amp; Deliveroo Tax Platform &amp; Business Projects)",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8419488",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8230434",
+          "companyId": "wolt",
+          "title": "Platform Business Partner",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8230434",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8417233",
+          "companyId": "wolt",
+          "title": "Sales Manager, Retail",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8417233",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8430094",
+          "companyId": "wolt",
+          "title": "Senior Associate, Subscription Performance - Finland",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8430094",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8434473",
+          "companyId": "wolt",
+          "title": "Senior Internal Controls Specialist",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8434473",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8262171",
+          "companyId": "wolt",
+          "title": "Senior Mobile Engineer, iOS - New Verticals EMEA",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8262171",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8160162",
+          "companyId": "wolt",
+          "title": "Senior Software Engineer",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8160162",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8262212",
+          "companyId": "wolt",
+          "title": "Senior Software Engineer, Backend - Global Marts",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8262212",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8159098",
+          "companyId": "wolt",
+          "title": "Software Engineer",
+          "location": "Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8159098",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8420675",
+          "companyId": "wolt",
+          "title": "Software Engineer I (Backend) - Benefits",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8420675",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8441755",
+          "companyId": "wolt",
+          "title": "Software Engineer III (Backend) - Growth Platform",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8441755",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8441740",
+          "companyId": "wolt",
+          "title": "Software Engineer III (Backend) - Wolt+",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8441740",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8359589",
+          "companyId": "wolt",
+          "title": "Sourcing Specialist II",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8359589",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8127910",
+          "companyId": "wolt",
+          "title": "Tax Manager, Direct Tax",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8127910",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8419388",
+          "companyId": "wolt",
+          "title": "Tax Technology Manager",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8419388",
           "department": null,
           "source": "greenhouse"
         }
@@ -288,13 +540,94 @@
           "url": "https://job-boards.greenhouse.io/smartlyio/jobs/6229335004",
           "department": null,
           "source": "greenhouse"
+        },
+        {
+          "id": "smartly:6105849004",
+          "companyId": "smartly",
+          "title": "Senior Quality Engineer",
+          "location": "Helsinki, Uusimaa, Finland",
+          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/6105849004",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "smartly:6218155004",
+          "companyId": "smartly",
+          "title": "Senior Software Engineer - AI Platform",
+          "location": "Helsinki, Uusimaa, Finland",
+          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/6218155004",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "smartly:5811642004",
+          "companyId": "smartly",
+          "title": "Senior Software Engineer - Authorisation",
+          "location": "Helsinki, Uusimaa, Finland",
+          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/5811642004",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "smartly:6228027004",
+          "companyId": "smartly",
+          "title": "Senior Software Engineer (Editor)",
+          "location": "Helsinki, Uusimaa, Finland",
+          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/6228027004",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "smartly:6013776004",
+          "companyId": "smartly",
+          "title": "Senior Software Engineer, Meta",
+          "location": "Helsinki, Uusimaa, Finland",
+          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/6013776004",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "smartly:5839116004",
+          "companyId": "smartly",
+          "title": "Senior Software Engineer (Rendering)",
+          "location": "Helsinki, Uusimaa, Finland",
+          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/5839116004",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "smartly:6179174004",
+          "companyId": "smartly",
+          "title": "Senior Software Engineer - Reporting Platform",
+          "location": "Helsinki, Uusimaa, Finland",
+          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/6179174004",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "smartly:5811638004",
+          "companyId": "smartly",
+          "title": "Senior Software Engineer (TikTok)",
+          "location": "Helsinki, Uusimaa, Finland",
+          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/5811638004",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "smartly:6010952004",
+          "companyId": "smartly",
+          "title": "Software Engineer, Large-Scale Data Systems",
+          "location": "Helsinki, Uusimaa, Finland",
+          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/6010952004",
+          "department": null,
+          "source": "greenhouse"
         }
       ]
     },
     "iceye": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/iceye",
-      "total": 85,
+      "total": 88,
       "jobs": [
         {
           "id": "iceye:28910d93-1651-4b52-b724-02bd48024027",
@@ -302,7 +635,7 @@
           "title": "Open Application: Global Manufacturing Operations (GMO)",
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/28910d93-1651-4b52-b724-02bd48024027",
-          "department": null,
+          "department": "Global Manufacturing Organization",
           "source": "ashby"
         },
         {
@@ -311,7 +644,7 @@
           "title": "Senior Product Designer, Missions and Data",
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/4abdc8a8-5bc1-4378-9a16-378e1e6da262",
-          "department": null,
+          "department": "Product",
           "source": "ashby"
         },
         {
@@ -320,7 +653,7 @@
           "title": "Senior/Staff GRC Engineer (Security)",
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/e358575f-01c4-40ce-aac5-68f7255fce67",
-          "department": null,
+          "department": "Security",
           "source": "ashby"
         },
         {
@@ -329,7 +662,7 @@
           "title": "Electronics Engineer, Radar Payload Team",
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/c51065ca-6ecb-4ce9-9dcb-d48b397dabdd",
-          "department": null,
+          "department": "Engineering",
           "source": "ashby"
         },
         {
@@ -338,7 +671,7 @@
           "title": "Senior Electronics Engineer, Radar Payload Team",
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/307e5ecf-9033-424d-b6e5-39d0483e7f49",
-          "department": null,
+          "department": "Engineering",
           "source": "ashby"
         },
         {
@@ -347,7 +680,7 @@
           "title": "Senior RF Engineer, Radar Payload Team",
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/6e531bd0-02f1-4191-91dd-f16910246d23",
-          "department": null,
+          "department": "Engineering",
           "source": "ashby"
         },
         {
@@ -356,16 +689,736 @@
           "title": "Electronics Engineer - Avionics",
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/f57cfdfe-3f46-4488-af0e-8465b65efaaf",
-          "department": null,
+          "department": "Engineering",
           "source": "ashby"
         },
         {
           "id": "iceye:cf6ba0e9-a750-4ee7-9b0a-8cb519cb7c39",
           "companyId": "iceye",
           "title": "Senior/Staff Platform Engineer - Core Platform Engineering",
-          "location": "Espoo",
+          "location": "Espoo; Berlin",
           "url": "https://jobs.ashbyhq.com/iceye/cf6ba0e9-a750-4ee7-9b0a-8cb519cb7c39",
-          "department": null,
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:76565bc2-919e-4acb-aa0a-96b93d3f4c39",
+          "companyId": "iceye",
+          "title": "Engineering Operations Manager",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/76565bc2-919e-4acb-aa0a-96b93d3f4c39",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:f3a4e7d3-6099-470d-ac0c-e88a9dfc456f",
+          "companyId": "iceye",
+          "title": "Technical Release Manager",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/f3a4e7d3-6099-470d-ac0c-e88a9dfc456f",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:1ffce4d4-4088-4336-9007-622dc10399fb",
+          "companyId": "iceye",
+          "title": "Senior Software Engineer (Developer Enablement)",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/1ffce4d4-4088-4336-9007-622dc10399fb",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:e4d89d32-5bee-4090-8bd0-5634803b6d3f",
+          "companyId": "iceye",
+          "title": "Smart Manufacturing Engineer, Software",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/e4d89d32-5bee-4090-8bd0-5634803b6d3f",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:5bc4767f-7ae6-429a-a784-a9d260680462",
+          "companyId": "iceye",
+          "title": "Smart Manufacturing Engineer, SW & Electronics",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/5bc4767f-7ae6-429a-a784-a9d260680462",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:ce6b9391-c11e-4831-a3f8-39ebd6c23f39",
+          "companyId": "iceye",
+          "title": "RF Engineer, Radar Payload Team",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/ce6b9391-c11e-4831-a3f8-39ebd6c23f39",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:8d27f213-6661-450f-a7be-7d5d461c7a59",
+          "companyId": "iceye",
+          "title": "Fullstack Engineer, Product Engineering",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/8d27f213-6661-450f-a7be-7d5d461c7a59",
+          "department": "Solutions",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:37ce25c9-e16c-45d7-8891-f808c76e1102",
+          "companyId": "iceye",
+          "title": "Senior System Engineer (Ground Systems Hardware)",
+          "location": "Espoo; Warsaw",
+          "url": "https://jobs.ashbyhq.com/iceye/37ce25c9-e16c-45d7-8891-f808c76e1102",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:19d29db2-9a39-4e9b-967a-c63105c1eeaa",
+          "companyId": "iceye",
+          "title": "Flight Software Engineer",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/19d29db2-9a39-4e9b-967a-c63105c1eeaa",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:8096ddfe-64c4-4555-87ad-45c4e9dc09cd",
+          "companyId": "iceye",
+          "title": "Supplier Quality Engineer (Electronics)",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/8096ddfe-64c4-4555-87ad-45c4e9dc09cd",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:34f68a39-6743-4af1-ae67-bd0ef78c904e",
+          "companyId": "iceye",
+          "title": "OBC & Comms AIT Engineer",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/34f68a39-6743-4af1-ae67-bd0ef78c904e",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:7e1be691-32b2-4a35-9338-8fec83b67c55",
+          "companyId": "iceye",
+          "title": "Electronics & RF Test Team Lead",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/7e1be691-32b2-4a35-9338-8fec83b67c55",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:d9af7181-4e5c-4ab4-9bca-db371c5c19d6",
+          "companyId": "iceye",
+          "title": "System Engineer",
+          "location": "Espoo; Warsaw",
+          "url": "https://jobs.ashbyhq.com/iceye/d9af7181-4e5c-4ab4-9bca-db371c5c19d6",
+          "department": "Missions",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:a6db612f-b49f-4be4-a4d4-7639649a1cf7",
+          "companyId": "iceye",
+          "title": "Director of MAITE Finland",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/a6db612f-b49f-4be4-a4d4-7639649a1cf7",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:be2a2c66-275f-41b9-acc1-9073b27bfce8",
+          "companyId": "iceye",
+          "title": "Senior Test Automation Developer",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/be2a2c66-275f-41b9-acc1-9073b27bfce8",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:3eb0f7b1-ab19-4d41-b633-dfeea0990086",
+          "companyId": "iceye",
+          "title": "Configuration Specialist",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/3eb0f7b1-ab19-4d41-b633-dfeea0990086",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:06f113d6-1702-4346-9369-97d70d68738b",
+          "companyId": "iceye",
+          "title": "Supplier Quality Engineer (Mechanical)",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/06f113d6-1702-4346-9369-97d70d68738b",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:d9c1cb3c-a38a-40d6-827e-ad42bec71684",
+          "companyId": "iceye",
+          "title": "Senior Software Engineer (Telemetry)",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/d9c1cb3c-a38a-40d6-827e-ad42bec71684",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:7efd1aea-7d35-4d3f-9ee1-01ca355f0f39",
+          "companyId": "iceye",
+          "title": "Senior AIT Engineer, Electronics",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/7efd1aea-7d35-4d3f-9ee1-01ca355f0f39",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:dfa0bbaf-5c61-4127-a2e8-e55d06769a1d",
+          "companyId": "iceye",
+          "title": "GIS Analyst",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/dfa0bbaf-5c61-4127-a2e8-e55d06769a1d",
+          "department": "Solutions",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:f806e6c7-0817-49fa-b8d5-55130ae45e3a",
+          "companyId": "iceye",
+          "title": "Senior Satellite Industrialization Engineer",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/f806e6c7-0817-49fa-b8d5-55130ae45e3a",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:9291f281-9da4-482b-a7ce-bb6775668b3b",
+          "companyId": "iceye",
+          "title": "Mission Delivery Engineer",
+          "location": "Warsaw; Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/9291f281-9da4-482b-a7ce-bb6775668b3b",
+          "department": "Missions",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:8bb9b7f6-bcc1-488f-8d3b-c03535d5888d",
+          "companyId": "iceye",
+          "title": "Senior Manager, Total Rewards",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/8bb9b7f6-bcc1-488f-8d3b-c03535d5888d",
+          "department": "Operations",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:cd035996-66ce-478b-beb9-d42a69293946",
+          "companyId": "iceye",
+          "title": "Manufacturing Engineer (Electronics)",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/cd035996-66ce-478b-beb9-d42a69293946",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:3d7f14e7-e116-4885-9d3d-a66080532999",
+          "companyId": "iceye",
+          "title": "Electronics Verification Technician",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/3d7f14e7-e116-4885-9d3d-a66080532999",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:2dd441cd-718a-449b-9e5f-a9a0bbd91c23",
+          "companyId": "iceye",
+          "title": "Corporate Financial Analyst",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/2dd441cd-718a-449b-9e5f-a9a0bbd91c23",
+          "department": "Finance",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:51a5d21b-80e2-420f-b7e2-ff031b42e836",
+          "companyId": "iceye",
+          "title": "Staff/Lead Product Designer, Design System",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/51a5d21b-80e2-420f-b7e2-ff031b42e836",
+          "department": "Product",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:21b391ff-d574-48ec-8ca6-2bc0b97e9dd8",
+          "companyId": "iceye",
+          "title": "Talent Attraction Partner",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/21b391ff-d574-48ec-8ca6-2bc0b97e9dd8",
+          "department": "Operations",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:1fffccad-6e68-48ae-a23e-483af70d5fb5",
+          "companyId": "iceye",
+          "title": "Senior Production Technician (Mechanical)",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/1fffccad-6e68-48ae-a23e-483af70d5fb5",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:65672a82-d0bd-4f86-99d6-5d35432453fd",
+          "companyId": "iceye",
+          "title": "Senior Cloud Network Engineer",
+          "location": "Espoo; Berlin",
+          "url": "https://jobs.ashbyhq.com/iceye/65672a82-d0bd-4f86-99d6-5d35432453fd",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:943bfb53-f3c9-44ef-acf7-81d29f280ba5",
+          "companyId": "iceye",
+          "title": "Program Manager Sweden",
+          "location": "Stockholm; Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/943bfb53-f3c9-44ef-acf7-81d29f280ba5",
+          "department": "Missions",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:ec3f4a74-8f55-4286-9237-9c0d998cc098",
+          "companyId": "iceye",
+          "title": "Systems and Software Team Lead",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/ec3f4a74-8f55-4286-9237-9c0d998cc098",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:c80943db-8b71-4c64-97ba-e28f6e7b174e",
+          "companyId": "iceye",
+          "title": "Smart Manufacturing Engineer, Mechanical",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/c80943db-8b71-4c64-97ba-e28f6e7b174e",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:b6afce4f-317c-4154-82c6-dcd5fa9895ae",
+          "companyId": "iceye",
+          "title": "Forward Deployed AI Engineer, Finland",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/b6afce4f-317c-4154-82c6-dcd5fa9895ae",
+          "department": "Product",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:5e2a3b45-7342-4f01-ba0b-330abe99f89e",
+          "companyId": "iceye",
+          "title": "Staff Mechanical Design Engineer",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/5e2a3b45-7342-4f01-ba0b-330abe99f89e",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:4c630f65-1093-4a4a-a106-41cb47de7fa2",
+          "companyId": "iceye",
+          "title": "Sales Engineer, Missions Business",
+          "location": "Espoo; Remote",
+          "url": "https://jobs.ashbyhq.com/iceye/4c630f65-1093-4a4a-a106-41cb47de7fa2",
+          "department": "Missions",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:0ec684ef-3442-4bd5-bc10-3d7e415c8a85",
+          "companyId": "iceye",
+          "title": "Protective Services Lead",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/0ec684ef-3442-4bd5-bc10-3d7e415c8a85",
+          "department": "Security",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:70f4bfc4-d4f9-46b0-a556-f82c710d6100",
+          "companyId": "iceye",
+          "title": "DevOps Engineer",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/70f4bfc4-d4f9-46b0-a556-f82c710d6100",
+          "department": "Missions",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:511f26c8-63cf-4689-9d8c-3abc7c0410e6",
+          "companyId": "iceye",
+          "title": "Director, Learning & Talent Development",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/511f26c8-63cf-4689-9d8c-3abc7c0410e6",
+          "department": "Operations",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:20f2a26f-9f84-4ece-b366-a5221fb8fc0d",
+          "companyId": "iceye",
+          "title": "Mechanical Engineering Systems & CAD Specialist",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/20f2a26f-9f84-4ece-b366-a5221fb8fc0d",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:15151504-9995-4025-9d94-a31ef624a838",
+          "companyId": "iceye",
+          "title": "Engineering Supply Chain Manager (Electronics)",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/15151504-9995-4025-9d94-a31ef624a838",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:ce2358dd-63dd-401e-9bbf-61a4b94ad170",
+          "companyId": "iceye",
+          "title": "Senior Sales Engineer, Missions Business",
+          "location": "Espoo; Remote",
+          "url": "https://jobs.ashbyhq.com/iceye/ce2358dd-63dd-401e-9bbf-61a4b94ad170",
+          "department": "Missions",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:bd3c5426-8a06-409b-b7f6-975112bbd958",
+          "companyId": "iceye",
+          "title": "Engineering Supply Chain Manager (Mechanical)",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/bd3c5426-8a06-409b-b7f6-975112bbd958",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:ab590e00-9074-4872-969e-36f2f5369f1a",
+          "companyId": "iceye",
+          "title": "Senior Talent Attraction Partner",
+          "location": "Espoo; Warsaw",
+          "url": "https://jobs.ashbyhq.com/iceye/ab590e00-9074-4872-969e-36f2f5369f1a",
+          "department": "Operations",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:9c37d56f-492b-4167-809a-ebb61ef7d793",
+          "companyId": "iceye",
+          "title": "Senior Smart Manufacturing Engineer, Electronics",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/9c37d56f-492b-4167-809a-ebb61ef7d793",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:71e209c3-f5ee-4267-8351-a68adac0b564",
+          "companyId": "iceye",
+          "title": "Production Team Lead, Satellite Electronics Subsystems",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/71e209c3-f5ee-4267-8351-a68adac0b564",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:16540ac0-553b-46fc-9e40-cf2b94676845",
+          "companyId": "iceye",
+          "title": "Supply Chain Specialist",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/16540ac0-553b-46fc-9e40-cf2b94676845",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:6f4c8c5f-a335-4828-8826-e93e02700b34",
+          "companyId": "iceye",
+          "title": "SAR Training Specialist",
+          "location": "Espoo; Amsterdam; Lisbon; Valencia; UK; Berlin; Athens; Warsaw",
+          "url": "https://jobs.ashbyhq.com/iceye/6f4c8c5f-a335-4828-8826-e93e02700b34",
+          "department": "Data",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:cc3bb0b2-e389-4059-8984-41c09a6aed4a",
+          "companyId": "iceye",
+          "title": "Staff Engineer (Satellite Communications)",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/cc3bb0b2-e389-4059-8984-41c09a6aed4a",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:f918a82e-d1c5-4482-9d1c-f3f29040c3bb",
+          "companyId": "iceye",
+          "title": "Buyer (Electronics & Comms)",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/f918a82e-d1c5-4482-9d1c-f3f29040c3bb",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:cf9eb570-9cd8-492a-adad-51fe246801e9",
+          "companyId": "iceye",
+          "title": "Customer Success Operations Specialist",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/cf9eb570-9cd8-492a-adad-51fe246801e9",
+          "department": "Missions",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:a758df0a-2db1-4c14-926f-2c87eaf33d6a",
+          "companyId": "iceye",
+          "title": "Senior Electric Propulsion Engineer",
+          "location": "Espoo; Warsaw",
+          "url": "https://jobs.ashbyhq.com/iceye/a758df0a-2db1-4c14-926f-2c87eaf33d6a",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:cb818b4c-b021-421a-8464-e4d60b41d62e",
+          "companyId": "iceye",
+          "title": "Talent Attraction Coordinator",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/cb818b4c-b021-421a-8464-e4d60b41d62e",
+          "department": "Operations",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:055f1bb1-950b-4560-ba08-40299accb330",
+          "companyId": "iceye",
+          "title": "Spacecraft Analysis Engineer",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/055f1bb1-950b-4560-ba08-40299accb330",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:fb48d8a8-a747-4df7-9f43-91cec3bdd87e",
+          "companyId": "iceye",
+          "title": "Senior Production Technician, Electronics",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/fb48d8a8-a747-4df7-9f43-91cec3bdd87e",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:de5a67b2-af22-41a1-b615-32213e65160c",
+          "companyId": "iceye",
+          "title": "ICEYE Intern Lab: Product Management",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/de5a67b2-af22-41a1-b615-32213e65160c",
+          "department": "Product",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:46e20f89-4110-4db0-839f-4b5994b0e14f",
+          "companyId": "iceye",
+          "title": "Senior Finance Manager, Controls & Process Excellence",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/46e20f89-4110-4db0-839f-4b5994b0e14f",
+          "department": "Finance",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:e52eedf8-f847-4fb5-91c6-2c7521fb99cc",
+          "companyId": "iceye",
+          "title": "Satellite Production Specialist, Integration",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/e52eedf8-f847-4fb5-91c6-2c7521fb99cc",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:bcb9940b-58cd-4c23-8671-7b67f011d07d",
+          "companyId": "iceye",
+          "title": "Mission Management Team Lead",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/bcb9940b-58cd-4c23-8671-7b67f011d07d",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:67928e92-3ef8-4028-83f5-325a420a0973",
+          "companyId": "iceye",
+          "title": "ICEYE Intern Lab: Missions Line of Business",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/67928e92-3ef8-4028-83f5-325a420a0973",
+          "department": "Missions",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:c004f3c1-79a7-439f-af53-57ef6e7fd531",
+          "companyId": "iceye",
+          "title": "Director Supply Chain, Category",
+          "location": "Espoo; Valencia; Athens; Munich; Warsaw",
+          "url": "https://jobs.ashbyhq.com/iceye/c004f3c1-79a7-439f-af53-57ef6e7fd531",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:d455c559-b560-4a25-86aa-fd27522214b4",
+          "companyId": "iceye",
+          "title": "GMO Strategy & Execution Associate",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/d455c559-b560-4a25-86aa-fd27522214b4",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:b02ffc1c-503a-41e0-a693-b7e4ab9a45f6",
+          "companyId": "iceye",
+          "title": "Senior Software Engineer, Flood Risk",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/b02ffc1c-503a-41e0-a693-b7e4ab9a45f6",
+          "department": "Solutions",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:3662acb4-316e-4b9b-aa2d-71ba9f84a85d",
+          "companyId": "iceye",
+          "title": "Senior Software Engineer - SAR Processing Platform",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/3662acb4-316e-4b9b-aa2d-71ba9f84a85d",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:de792d17-acf3-4c8a-bf3f-f582ad84ea0a",
+          "companyId": "iceye",
+          "title": "Software Engineer - SAR Processing Platform",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/de792d17-acf3-4c8a-bf3f-f582ad84ea0a",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:49c3a146-6898-4a20-ae58-5c6bf3cab38b",
+          "companyId": "iceye",
+          "title": "SAR Image Annotation Consultant",
+          "location": "Remote",
+          "url": "https://jobs.ashbyhq.com/iceye/49c3a146-6898-4a20-ae58-5c6bf3cab38b",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:2b6f4ed5-daee-4c4e-aa8f-1a441b600c45",
+          "companyId": "iceye",
+          "title": "Engineering Team Lead, Flood Observation",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/2b6f4ed5-daee-4c4e-aa8f-1a441b600c45",
+          "department": "Solutions",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:46ea76b4-d6d3-4609-a311-0a39781403ed",
+          "companyId": "iceye",
+          "title": "T&E Specialist (Travel and Expense)",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/46ea76b4-d6d3-4609-a311-0a39781403ed",
+          "department": "Finance",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:0b21baf2-aca9-49d5-8a8e-d49803845f14",
+          "companyId": "iceye",
+          "title": "Staff Electronics Engineer - Avionics",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/0b21baf2-aca9-49d5-8a8e-d49803845f14",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:de2950d6-f413-4e74-a1dd-4ef3c62b74ab",
+          "companyId": "iceye",
+          "title": "Senior Software Engineer",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/de2950d6-f413-4e74-a1dd-4ef3c62b74ab",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:ffa2458c-cb86-4c8f-83e4-baf60f7b613b",
+          "companyId": "iceye",
+          "title": "Site Coordinator",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/ffa2458c-cb86-4c8f-83e4-baf60f7b613b",
+          "department": "Operations",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:3ade39fd-352f-43b0-8ac3-b928f5c386c4",
+          "companyId": "iceye",
+          "title": "Mechanical Supply Chain Specialist",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/3ade39fd-352f-43b0-8ac3-b928f5c386c4",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:68505c4a-7251-4f06-90d4-51da45c27cce",
+          "companyId": "iceye",
+          "title": "ICEYE Intern Lab: Product Design",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/68505c4a-7251-4f06-90d4-51da45c27cce",
+          "department": "Product",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:f38baf0b-6f74-47c0-a3dd-5ae19a7798f4",
+          "companyId": "iceye",
+          "title": "Senior Platform Engineer, Infrastructure Platform",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/f38baf0b-6f74-47c0-a3dd-5ae19a7798f4",
+          "department": "Solutions",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:1bf1edd5-1fc2-4e9b-a6d6-f0b34bda1fcc",
+          "companyId": "iceye",
+          "title": "Senior AP Specialist (Senior Supplier Finance Specialist)",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/1bf1edd5-1fc2-4e9b-a6d6-f0b34bda1fcc",
+          "department": "Finance",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:aa018e95-2d0b-4cff-b701-78f602f55927",
+          "companyId": "iceye",
+          "title": "Head of Satellite Industrialization Engineering",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/aa018e95-2d0b-4cff-b701-78f602f55927",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:7cea5b4d-0431-4c60-b1e3-1d3d2b4ed9b0",
+          "companyId": "iceye",
+          "title": "Senior Flight Dynamics Engineer",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/7cea5b4d-0431-4c60-b1e3-1d3d2b4ed9b0",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:2402c412-9942-4b61-8295-82c644bd6782",
+          "companyId": "iceye",
+          "title": "Product Marketing Specialist",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/2402c412-9942-4b61-8295-82c644bd6782",
+          "department": "Marketing & Communications",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:4ad31f8f-f544-4883-99bb-ddbb35c12ab2",
+          "companyId": "iceye",
+          "title": "Security Engineer - HW",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/4ad31f8f-f544-4883-99bb-ddbb35c12ab2",
+          "department": "Security",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:6f4bda4b-388e-40e5-b2ef-0e8a98eb18e3",
+          "companyId": "iceye",
+          "title": "Test Engineer – Satellite Real-Time Control Systems",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/6f4bda4b-388e-40e5-b2ef-0e8a98eb18e3",
+          "department": "Engineering",
           "source": "ashby"
         }
       ]
@@ -381,7 +1434,7 @@
           "title": "Senior Product Marketing Manager",
           "location": "Helsinki, Finland",
           "url": "https://jobs.ashbyhq.com/hoxhunt/d0cacb2d-5576-42b6-9109-f6c1047ed566",
-          "department": null,
+          "department": "Engineering",
           "source": "ashby"
         },
         {
@@ -390,7 +1443,7 @@
           "title": "Sales Development Representative, German-speaking",
           "location": "Helsinki, Finland",
           "url": "https://jobs.ashbyhq.com/hoxhunt/44775466-2dae-4271-b5d1-7be12af69a26",
-          "department": null,
+          "department": "Sales ",
           "source": "ashby"
         },
         {
@@ -399,7 +1452,7 @@
           "title": "Senior Solution Engineer, EMEA",
           "location": "Helsinki, Finland",
           "url": "https://jobs.ashbyhq.com/hoxhunt/df068824-192b-42a4-a09f-2a6dcc1305bd",
-          "department": null,
+          "department": "Customer Success",
           "source": "ashby"
         },
         {
@@ -408,7 +1461,7 @@
           "title": "Senior Machine Learning Engineer, Team Lead",
           "location": "Helsinki, Finland",
           "url": "https://jobs.ashbyhq.com/hoxhunt/510750f5-5682-4791-acc6-54f3c4925826",
-          "department": null,
+          "department": "Engineering",
           "source": "ashby"
         },
         {
@@ -417,7 +1470,7 @@
           "title": "Enterprise Account Executive, EMEA, English-speaking",
           "location": "Helsinki, Finland",
           "url": "https://jobs.ashbyhq.com/hoxhunt/14521d9a-3200-4a8d-97c3-b386ef49b787",
-          "department": null,
+          "department": "Sales ",
           "source": "ashby"
         },
         {
@@ -426,7 +1479,7 @@
           "title": "Pre-Sales Delivery Manager",
           "location": "Helsinki, Finland",
           "url": "https://jobs.ashbyhq.com/hoxhunt/7f18da6f-a5dc-41eb-97db-01429468cd3d",
-          "department": null,
+          "department": "Customer Success",
           "source": "ashby"
         },
         {
@@ -435,7 +1488,7 @@
           "title": "GTM, AI Engineer",
           "location": "Helsinki, Finland",
           "url": "https://jobs.ashbyhq.com/hoxhunt/253a366a-f053-4eeb-8988-59b6bad4e694",
-          "department": null,
+          "department": "CEO Office",
           "source": "ashby"
         }
       ]
@@ -466,7 +1519,7 @@
         {
           "id": "housemarque:5833135004",
           "companyId": "housemarque",
-          "title": "Principal Lighting Artist",
+          "title": "Principal  Lighting Artist",
           "location": "Finland, Helsinki",
           "url": "https://job-boards.greenhouse.io/housemarque/jobs/5833135004",
           "department": null,
@@ -475,7 +1528,7 @@
         {
           "id": "housemarque:5833140004",
           "companyId": "housemarque",
-          "title": "Senior Lighting Artist",
+          "title": "Senior  Lighting Artist",
           "location": "Finland, Helsinki",
           "url": "https://job-boards.greenhouse.io/housemarque/jobs/5833140004",
           "department": null,
@@ -494,7 +1547,7 @@
           "title": "(Senior) FPGA Engineer",
           "location": "Helsinki (HQ), Finland",
           "url": "https://jobs.ashbyhq.com/distance/0485719c-cfca-424d-a98b-94555a7b8cc9",
-          "department": null,
+          "department": "Tech",
           "source": "ashby"
         },
         {
@@ -503,7 +1556,7 @@
           "title": "Field Sales Engineer, Defence",
           "location": "Helsinki (HQ), Finland",
           "url": "https://jobs.ashbyhq.com/distance/4d75a68d-d4ce-49fb-9bbe-956d6f6a2078",
-          "department": null,
+          "department": "Commercial",
           "source": "ashby"
         },
         {
@@ -512,7 +1565,7 @@
           "title": "Senior Computer Vision Engineer, Face Tracking",
           "location": "Helsinki (HQ), Finland",
           "url": "https://jobs.ashbyhq.com/distance/b78cc8d7-afee-4d84-a10a-c53b74eed397",
-          "department": null,
+          "department": "Tech",
           "source": "ashby"
         },
         {
@@ -521,7 +1574,7 @@
           "title": "Senior Engineer, Sensor Platform",
           "location": "Helsinki (HQ), Finland",
           "url": "https://jobs.ashbyhq.com/distance/b1a9954b-1e3f-4e4a-81d1-58fb265f995f",
-          "department": null,
+          "department": "Tech",
           "source": "ashby"
         },
         {
@@ -530,14 +1583,14 @@
           "title": "Senior Software Engineer, Platform & HW Adaptation",
           "location": "Helsinki (HQ), Finland",
           "url": "https://jobs.ashbyhq.com/distance/dc80bf91-25e7-48be-8937-043e1d5dc7ca",
-          "department": null,
+          "department": "Tech",
           "source": "ashby"
         }
       ]
     },
     "sievo": {
       "provider": "ashby",
-      "boardUrl": "https://jobs.ashbyhq.com/sievo",
+      "boardUrl": "https://jobs.ashbyhq.com/Sievo",
       "total": 6,
       "jobs": [
         {
@@ -546,7 +1599,7 @@
           "title": "Senior (Lead) Data Platform Engineer",
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/Sievo/125173fe-7044-4b77-b300-62cb7308f3cd",
-          "department": null,
+          "department": "Engineering",
           "source": "ashby"
         },
         {
@@ -555,7 +1608,7 @@
           "title": "Senior (Lead) Cloud Data Engineer",
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/Sievo/b2c37318-ae2a-4005-a63f-211a80245b9e",
-          "department": null,
+          "department": "Engineering",
           "source": "ashby"
         },
         {
@@ -564,7 +1617,7 @@
           "title": "Senior (Lead) Software Engineer",
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/Sievo/c1e2ae2f-403d-459b-9ecb-7d7c48230b09",
-          "department": null,
+          "department": "Engineering",
           "source": "ashby"
         },
         {
@@ -573,7 +1626,7 @@
           "title": "Procurement Data Manager",
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/Sievo/3c548541-f91f-4a13-bf46-56df414b0b8b",
-          "department": null,
+          "department": "Marketing",
           "source": "ashby"
         },
         {
@@ -582,7 +1635,7 @@
           "title": "Engineering Manager, Connectors & Data Factory",
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/Sievo/b27c04ed-65fa-41f6-9b2e-263a0819089c",
-          "department": null,
+          "department": "Engineering",
           "source": "ashby"
         },
         {
@@ -591,7 +1644,7 @@
           "title": "Engineering Manager, Insights",
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/Sievo/971a2545-faaa-4bba-9ce4-0e0ea1f34468",
-          "department": null,
+          "department": "Engineering",
           "source": "ashby"
         }
       ]
@@ -607,7 +1660,7 @@
           "title": "Member of Technical Staff (Data Science)",
           "location": "Helsinki, Uusimaa",
           "url": "https://jobs.lever.co/uprightproject/d886a2eb-5ba0-4a3c-9e5e-414a4af47f9e",
-          "department": null,
+          "department": "Data",
           "source": "lever"
         },
         {
@@ -616,7 +1669,7 @@
           "title": "Member of Technical Staff (Software)",
           "location": "Helsinki, Uusimaa",
           "url": "https://jobs.lever.co/uprightproject/49a0f0c2-b90d-41de-875e-7ac072715ef6",
-          "department": null,
+          "department": "Platform",
           "source": "lever"
         },
         {
@@ -625,7 +1678,7 @@
           "title": "Open application",
           "location": "Helsinki, Uusimaa",
           "url": "https://jobs.lever.co/uprightproject/df34a251-420f-42d7-b90d-25899688cf45",
-          "department": null,
+          "department": "Other",
           "source": "lever"
         }
       ]

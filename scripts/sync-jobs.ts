@@ -65,7 +65,9 @@ async function buildLive(): Promise<{ file: JobsFile; ok: string[]; failed: stri
       if (old) companies[companyId] = old;
     }
   }
-  return { file: { generatedAt: new Date().toISOString(), source: ok.length ? "live" : fallback.source, companies }, ok, failed };
+  // If nothing could be fetched, keep the old timestamp: the data is no fresher than before.
+  const generatedAt = ok.length ? new Date().toISOString() : fallback.generatedAt;
+  return { file: { generatedAt, source: ok.length ? "live" : fallback.source, companies }, ok, failed };
 }
 
 /** Writes each company separately, so one bad board can't stop the rest. Returns failures. */
