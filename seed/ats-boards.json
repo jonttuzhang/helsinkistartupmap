@@ -1,0 +1,12 @@
+{
+  "supercell":   {"provider": "ashby",      "slug": "supercell"},
+  "wolt":        {"provider": "greenhouse", "slug": "wolt"},
+  "relex":       {"provider": "greenhouse", "slug": "relex"},
+  "smartly":     {"provider": "greenhouse", "slug": "smartlyio"},
+  "iceye":       {"provider": "ashby",      "slug": "iceye"},
+  "hoxhunt":     {"provider": "ashby",      "slug": "hoxhunt"},
+  "housemarque": {"provider": "greenhouse", "slug": "housemarque"},
+  "distance":    {"provider": "ashby",      "slug": "distance"},
+  "sievo":       {"provider": "ashby",      "slug": "Sievo"},
+  "upright":     {"provider": "lever",      "slug": "uprightproject"}
+}
