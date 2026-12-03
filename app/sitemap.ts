@@ -17,9 +17,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/privacy`, changeFrequency: "yearly", priority: 0.2 },
   ];
   const { companies } = await getSiteData();
-  // Company deep links, so each startup can be found by name.
+  // One page per company, so each startup can be found by name.
   const companyPages = companies.map((c) => ({
-    url: `${base}/?company=${encodeURIComponent(c.id)}`,
+    url: `${base}/company/${encodeURIComponent(c.id)}`,
     changeFrequency: "weekly" as const,
     priority: 0.7,
   }));

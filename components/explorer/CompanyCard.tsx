@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Company, StartupEvent } from "@/lib/types";
 import { displayHost } from "@/lib/text";
 import { formatEventDate } from "@/lib/events";
+import { hslDirectionsUrl } from "@/lib/company-page";
 import { CompanyLogo } from "../CompanyLogo";
 import { BriefcaseIcon, CalendarIcon, CloseIcon, ExternalIcon, PinIcon } from "../icons";
 
@@ -87,6 +88,9 @@ export function CompanyCard({
             <dd>
               {company.address}
               {hubName && <span className="text-muted"> · at {hubName}</span>}
+              <a href={hslDirectionsUrl(company)} target="_blank" rel="noopener" className="ml-2 whitespace-nowrap text-[13px] font-medium text-sea">
+                HSL directions
+              </a>
             </dd>
           </div>
         </dl>
@@ -103,6 +107,9 @@ export function CompanyCard({
               <BriefcaseIcon /> {roles} open {roles === 1 ? "role" : "roles"}
             </Link>
           )}
+          <Link href={`/company/${company.id}`} className="btn-secondary">
+            Profile
+          </Link>
           <button type="button" onClick={share} className="btn-secondary">
             {copied ? "Link copied" : "Share"}
           </button>

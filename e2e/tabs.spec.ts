@@ -73,7 +73,7 @@ test.describe("static pages", () => {
   test("sitemap and robots are served", async ({ request }) => {
     const sitemap = await request.get("/sitemap.xml");
     expect(sitemap.ok()).toBe(true);
-    expect(await sitemap.text()).toContain("/?company=supercell");
+    expect(await sitemap.text()).toContain("/company/supercell");
     expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /admin");
   });
 
@@ -82,4 +82,14 @@ test.describe("static pages", () => {
     expect(res?.status()).toBe(404);
     await expect(page.getByRole("heading", { name: /isn.t on the map/ })).toBeVisible();
   });
+});
+
+test("company profile page", async ({ page }) => {
+  await page.goto("/?company=supercell");
+  await page.getByTestId("company-card").getByRole("link", { name: "Profile" }).click();
+  await expect(page).toHaveURL(/\/company\/supercell$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Supercell" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Open roles/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Nearby" })).toBeVisible();
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
 });

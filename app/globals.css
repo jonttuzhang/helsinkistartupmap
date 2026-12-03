@@ -75,6 +75,11 @@ body {
   outline-offset: 2px;
   border-radius: 6px;
 }
+/* Programmatic focus targets (headings we move focus to) don't need a ring. */
+[tabindex="-1"]:focus,
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
 
 .skip-link {
   position: absolute;

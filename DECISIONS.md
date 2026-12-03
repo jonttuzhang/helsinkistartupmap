@@ -60,3 +60,7 @@ Choices made on the owner's behalf during the overnight build. Newest at the bot
 - **Sitemap** lists the content pages and every `/?company=` deep link.
 - **Markers**: the company name is visually hidden text inside the button (not `aria-label`), so screen readers and voice control both get the full name.
 - **Lighthouse (mobile, in the sandbox):** /jobs 97, /events 95, /about 96 performance; 100 accessibility and SEO everywhere. The map page scores ~66: MapLibre's JS (~300 KB gz) and, here only, a "tiles could not be loaded" notice becoming the LCP element. Re-run on the deployed site.
+
+## After the milestones
+- **Company profile pages** at `/company/{id}` (static, revalidated every 5 min; new companies render on first visit). They hold the description, location, HSL directions, roles, events, residents (for hubs), the 4 nearest companies, and schema.org `Organization` JSON-LD. The sitemap lists these instead of `/?company=` links. The map card links to them ("Profile").
+- **HSL directions** link to the Journey Planner as `reittiopas.hsl.fi/reitti/-/{address}::{lat},{lon}` (origin left empty for the user to fill in). The URL format couldn't be checked from the sandbox: click one and confirm it opens with the destination filled in.

@@ -25,7 +25,7 @@ function Tabs({ className = "" }: { className?: string }) {
     <nav aria-label="Sections" className={className}>
       <ul className="flex items-center gap-1 rounded-full bg-surface-2 p-1">
         {TABS.map((t) => {
-          const active = pathname === t.href;
+          const active = pathname === t.href || (t.href === "/" && pathname.startsWith("/company/"));
           return (
             <li key={t.href} className="flex-1">
               <Link
