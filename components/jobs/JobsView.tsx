@@ -7,6 +7,7 @@ import { filterJobs, groupJobs } from "@/lib/jobs/view";
 import { useSearchParams } from "next/navigation";
 import { NO_PARAMS, replaceParams as replace, type ParamsLike } from "@/lib/use-url";
 import { CompanyLogo } from "../CompanyLogo";
+import { useScrollActiveChip } from "@/lib/use-scroll-active";
 import { ExternalIcon, PinIcon } from "../icons";
 
 export function JobsView({
@@ -31,6 +32,7 @@ export function JobsView({
   const groups = useMemo(() => groupJobs(filtered, byId, q ? {} : jobTotals), [filtered, byId, q, jobTotals]);
   const sortedCompanies = useMemo(() => [...companies].sort((a, b) => a.name.localeCompare(b.name, "en")), [companies]);
   const totalRoles = Object.values(jobTotals).reduce((a, b) => a + b, 0);
+  const chipsRef = useScrollActiveChip<HTMLDivElement>(companyId);
 
   return (
     <div className="mx-auto max-w-3xl px-4 pb-24 pt-8 sm:px-6">
@@ -42,7 +44,7 @@ export function JobsView({
         </p>
       </header>
 
-      <div className="no-scrollbar -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filter by company">
+      <div ref={chipsRef} className="no-scrollbar relative -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filter by company">
         <button type="button" className="chip" aria-pressed={!companyId} onClick={() => replace({ company: null })}>
           All companies
         </button>

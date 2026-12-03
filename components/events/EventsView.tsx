@@ -9,6 +9,7 @@ import { googleCalendarUrl } from "@/lib/ics";
 import { useSearchParams } from "next/navigation";
 import { NO_PARAMS, replaceParams as replace, type ParamsLike } from "@/lib/use-url";
 import { CalendarIcon, ExternalIcon, PinIcon } from "../icons";
+import { useScrollActiveChip } from "@/lib/use-scroll-active";
 
 export function EventsView({
   events,
@@ -26,6 +27,7 @@ export function EventsView({
   const types = useMemo(() => eventTypes(events), [events]);
   const filtered = useMemo(() => filterEvents(events, { q, type, free }), [events, q, type, free]);
   const groups = useMemo(() => groupEventsByDate(filtered), [filtered]);
+  const chipsRef = useScrollActiveChip<HTMLDivElement>(`${type}|${free}`);
 
   return (
     <div className="mx-auto max-w-3xl px-4 pb-24 pt-8 sm:px-6">
@@ -41,7 +43,7 @@ export function EventsView({
         </a>
       </header>
 
-      <div className="no-scrollbar -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filter events">
+      <div ref={chipsRef} className="no-scrollbar relative -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filter events">
         <button type="button" className="chip" aria-pressed={!type && !free} onClick={() => replace({ type: null, free: null })}>
           All <span className="count">{events.length}</span>
         </button>
