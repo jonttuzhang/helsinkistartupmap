@@ -93,3 +93,11 @@ test("company profile page", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Nearby" })).toBeVisible();
   await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
 });
+
+test("jobs can be filtered by role", async ({ page }) => {
+  await page.goto("/jobs");
+  await page.getByRole("group", { name: "Filter by role" }).getByRole("button", { name: /^Design/ }).click();
+  await expect(page).toHaveURL(/role=Design/);
+  await expect(page.getByTestId("job-group").first()).toBeVisible();
+  await expect(page.getByTestId("job-group").filter({ hasText: /Engineer\b/ }).filter({ hasNotText: /Design|Artist/ })).toHaveCount(0);
+});

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import type { Company, Job } from "@/lib/types";
-import { filterJobs, groupJobs } from "@/lib/jobs/view";
+import { filterJobs, groupJobs, roleCounts } from "@/lib/jobs/view";
 import { useSearchParams } from "next/navigation";
 import { NO_PARAMS, replaceParams as replace, type ParamsLike } from "@/lib/use-url";
 import { CompanyLogo } from "../CompanyLogo";
@@ -27,9 +27,13 @@ export function JobsView({
 }) {
   const q = params.get("q") ?? "";
   const companyId = params.get("company");
+  const role = params.get("role");
   const byId = useMemo(() => new Map(companies.map((c) => [c.id, c])), [companies]);
-  const filtered = useMemo(() => filterJobs(jobs, byId, q, companyId), [jobs, byId, q, companyId]);
-  const groups = useMemo(() => groupJobs(filtered, byId, q ? {} : jobTotals), [filtered, byId, q, jobTotals]);
+  const filtered = useMemo(() => filterJobs(jobs, byId, q, companyId, role), [jobs, byId, q, companyId, role]);
+  // Board totals only make sense for the unfiltered list; otherwise count what's shown.
+  const groups = useMemo(() => groupJobs(filtered, byId, q || role ? {} : jobTotals), [filtered, byId, q, role, jobTotals]);
+  const roles = useMemo(() => roleCounts(filterJobs(jobs, byId, "", companyId)), [jobs, byId, companyId]);
+  const rolesRef = useScrollActiveChip<HTMLDivElement>(role);
   const sortedCompanies = useMemo(() => [...companies].sort((a, b) => a.name.localeCompare(b.name, "en")), [companies]);
   const totalRoles = Object.values(jobTotals).reduce((a, b) => a + b, 0);
   const chipsRef = useScrollActiveChip<HTMLDivElement>(companyId);
@@ -61,6 +65,29 @@ export function JobsView({
         ))}
       </div>
 
+      <div
+        ref={rolesRef}
+        className="no-scrollbar relative -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+        role="group"
+        aria-label="Filter by role"
+      >
+        <button type="button" className="chip" aria-pressed={!role} onClick={() => replace({ role: null })}>
+          All roles
+        </button>
+        {roles.map((r) => (
+          <button
+            key={r.role}
+            type="button"
+            className="chip"
+            aria-pressed={role === r.role}
+            onClick={() => replace({ role: role === r.role ? null : r.role })}
+          >
+            {r.role} <span className="count">{r.count}</span>
+          </button>
+        ))}
+      </div>
+      <p className="mt-2 text-[12px] text-muted">Role groups are guessed from job titles.</p>
+
       <p className="sr-only" aria-live="polite">
         {filtered.length} roles shown
       </p>
@@ -68,7 +95,7 @@ export function JobsView({
       {groups.length === 0 ? (
         <div className="mt-10 text-[15px] text-muted">
           No roles match{q ? ` “${q}”` : ""}.{" "}
-          <button type="button" className="font-medium text-sea underline underline-offset-2" onClick={() => replace({ q: null, company: null })}>
+          <button type="button" className="font-medium text-sea underline underline-offset-2" onClick={() => replace({ q: null, company: null, role: null })}>
             Show all roles
           </button>
         </div>
@@ -112,7 +139,7 @@ export function JobsView({
                   </li>
                 ))}
               </ul>
-              {!q && g.total > g.jobs.length && jobBoards[g.company.id] && (
+              {!q && !role && g.total > g.jobs.length && jobBoards[g.company.id] && (
                 <a
                   href={jobBoards[g.company.id]}
                   target="_blank"
