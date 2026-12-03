@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { loadSeedData } from "@/lib/data/seed";
+import { projectDots } from "@/lib/og-dots";
 
 export const alt = "Helsinki Startup Map: startups, jobs and events on a map of Helsinki";
 export const size = { width: 1200, height: 630 };
@@ -11,20 +12,9 @@ export const contentType = "image/png";
  */
 export default function OpengraphImage() {
   const companies = loadSeedData().companies;
-  const lats = companies.map((c) => c.lat);
-  const lons = companies.map((c) => c.lon);
-  const [minLat, maxLat, minLon, maxLon] = [Math.min(...lats), Math.max(...lats), Math.min(...lons), Math.max(...lons)];
   const W = 520;
   const H = 470;
-  const kx = Math.cos((60.2 * Math.PI) / 180); // shrink longitude at Helsinki's latitude
-  const sx = W / ((maxLon - minLon) * kx);
-  const sy = H / (maxLat - minLat);
-  const s = Math.min(sx, sy);
-  const dots = companies.map((c) => ({
-    x: (c.lon - minLon) * kx * s,
-    y: H - (c.lat - minLat) * s,
-    hub: c.isHub,
-  }));
+  const dots = projectDots(companies, W, H);
 
   return new ImageResponse(
     (
