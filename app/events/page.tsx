@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { getSiteData } from "@/lib/data";
 import { helsinkiToday, upcomingEvents } from "@/lib/events";
 import { EventsView, EventsViewLive } from "@/components/events/EventsView";
+import { eventsJsonLd } from "@/lib/events-jsonld";
 
 export const revalidate = 300;
 
@@ -18,8 +19,15 @@ export default async function EventsPage() {
   const ids = new Set(events.flatMap((e) => e.companyIds));
   const companies = data.companies.filter((c) => ids.has(c.id)).map((c) => ({ id: c.id, name: c.name }));
   return (
-    <Suspense fallback={<EventsView events={events} companies={companies} />}>
-      <EventsViewLive events={events} companies={companies} />
-    </Suspense>
+    <>
+      <script
+        type="application/ld+json"
+        // Escaped so no value can close the script tag.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(eventsJsonLd(events)).replace(/</g, "\\u003c") }}
+      />
+      <Suspense fallback={<EventsView events={events} companies={companies} />}>
+        <EventsViewLive events={events} companies={companies} />
+      </Suspense>
+    </>
   );
 }
