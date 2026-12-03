@@ -101,3 +101,26 @@ describe("getSiteData", () => {
     expect(err).toHaveBeenCalled();
   }, 20_000);
 });
+
+describe("fetchAll", () => {
+  it("pages until a short page", async () => {
+    const { fetchAll } = await import("@/lib/data/supabase");
+    const all = Array.from({ length: 2345 }, (_, i) => i);
+    const calls: [number, number][] = [];
+    const rows = await fetchAll<number>(async (a, b) => {
+      calls.push([a, b]);
+      return { data: all.slice(a, b + 1), error: null };
+    });
+    expect(rows).toHaveLength(2345);
+    expect(calls).toEqual([
+      [0, 999],
+      [1000, 1999],
+      [2000, 2999],
+    ]);
+  });
+
+  it("throws on errors", async () => {
+    const { fetchAll } = await import("@/lib/data/supabase");
+    await expect(fetchAll(async () => ({ data: null, error: { message: "boom" } }))).rejects.toMatchObject({ message: "boom" });
+  });
+});

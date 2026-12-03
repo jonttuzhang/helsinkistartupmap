@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import { companyDraftFromSubmission, draftProblems, type SubmissionRow } from "@/lib/admin";
 import type { CompanyRow } from "@/lib/data/rows";
+import { sniffImageType } from "@/lib/validation";
 import { CompanyEditor } from "./CompanyEditor";
 import { Notice } from "./ui";
 
@@ -107,24 +108,37 @@ function Review({ sb, session, sub, onDone }: { sb: SupabaseClient; session: Ses
     setBusy(true);
     setMsg(null);
     try {
-      let logo_url: string | null = null;
+      // 1. Company first, so a taken id fails before anything else is touched.
+      const ins = await sb.from("companies").insert({ ...draft, logo_url: null, status: "approved" });
+      if (ins.error) {
+        throw new Error(ins.error.code === "23505" ? `The id “${draft.id}” is taken. Choose another.` : ins.error.message);
+      }
+      // 2. Logo: re-check the bytes (the bucket only checks the declared type), never overwrite.
+      let logoNote = "";
       if (sub.logo_path) {
-        const ext = sub.logo_path.split(".").pop()!;
         const file = await sb.storage.from("submission-logos").download(sub.logo_path);
-        if (file.data) {
-          const path = `${draft.id}.${ext}`;
-          const up = await sb.storage.from("logos").upload(path, file.data, { upsert: true, contentType: file.data.type });
-          if (!up.error) logo_url = sb.storage.from("logos").getPublicUrl(path).data.publicUrl;
+        const bytes = file.data ? new Uint8Array(await file.data.arrayBuffer()) : null;
+        const type = bytes ? sniffImageType(bytes) : null;
+        if (!bytes || !type) {
+          logoNote = " The logo was not a valid image and was skipped.";
+        } else {
+          const path = `${draft.id}.${type}`;
+          const contentType = { png: "image/png", jpg: "image/jpeg", webp: "image/webp" }[type];
+          const up = await sb.storage.from("logos").upload(path, bytes, { upsert: false, contentType });
+          if (up.error) logoNote = ` Logo upload failed (${up.error.message}).`;
+          else {
+            await sb.from("companies").update({ logo_url: sb.storage.from("logos").getPublicUrl(path).data.publicUrl }).eq("id", draft.id);
+            await sb.storage.from("submission-logos").remove([sub.logo_path]);
+          }
         }
       }
-      const ins = await sb.from("companies").insert({ ...draft, logo_url, status: "approved" });
-      if (ins.error) throw ins.error;
+      // 3. Mark the submission approved.
       const upd = await sb
         .from("submissions")
         .update({ status: "approved", company_id: draft.id, review_note: note || null, reviewed_by: session.user.id, reviewed_at: new Date().toISOString() })
         .eq("id", sub.id);
       if (upd.error) throw upd.error;
-      setMsg({ kind: "ok", text: `Published as /?company=${draft.id}` });
+      setMsg({ kind: "ok", text: `Published as /company/${draft.id}.${logoNote}` });
       onDone();
     } catch (e) {
       setMsg({ kind: "error", text: (e as Error).message });

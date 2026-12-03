@@ -68,3 +68,13 @@ Choices made on the owner's behalf during the overnight build. Newest at the bot
 - Clicking a marker that would end up under the card pans the map just enough to keep it visible, without changing zoom.
 - **Phones:** the company card and list are bottom sheets you can swipe down to close (the close button still works).
 - **Security headers** in `next.config.ts`: nosniff, strict referrer, no framing, and geolocation limited to this origin. HSTS is left to Vercel (which sends it by default). Add `preload` only once you are sure about HTTPS on every subdomain.
+
+## Fixes from an independent code review
+- **Fly-to race:** Next 16 applies `history.replaceState` inside a transition, so the selected id could lag behind a fly request; fly requests now carry their target id.
+- The open company stays on the map even when the active filters would hide it. On phones, opening the list closes the card.
+- ICS semicolons are now escaped (the test had the same typo as the code).
+- **Approve flow:** inserts the company first (a taken id fails cleanly), re-checks the logo's bytes, uploads with `upsert: false` (it can never overwrite another company's logo), then removes the pending upload.
+- **Job sync:** each company is written separately, so one bad board can't stop the rest (the run still exits non-zero so the Action shows it). Postings without an absolute http(s) URL are dropped. The sync now also records each company's `job_board_url`.
+- **Supabase reads** page through results (PostgREST caps responses at 1000 rows), and jobs or event links of hidden companies are dropped.
+- `companies.job_board_url` must be http(s).
+- **Known, accepted:** the anon key can upload images straight to `submission-logos/pending/` without the form (1 MB cap, image MIME types only, private bucket). Approval re-sniffs the bytes before anything becomes public. If abuse shows up, move uploads to signed upload URLs created server-side (needs the service key on the server) and clean `pending/` on a schedule.

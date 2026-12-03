@@ -145,3 +145,19 @@ describe("jobs view", () => {
     expect(titles).toEqual([...titles].sort((a, b) => a.localeCompare(b, "en")));
   });
 });
+
+describe("posting URL validation", () => {
+  it("drops postings without an absolute http(s) URL", () => {
+    expect(
+      parseGreenhouse("wolt", {
+        jobs: [
+          { id: 1, title: "Relative", absolute_url: "/jobs/1", location: { name: "Helsinki" } },
+          { id: 2, title: "Script", absolute_url: "javascript:alert(1)", location: { name: "Helsinki" } },
+          { id: 3, title: "Good", absolute_url: "https://job-boards.greenhouse.io/wolt/jobs/3", location: { name: "Helsinki" } },
+        ],
+      }).map((j) => j.title),
+    ).toEqual(["Good"]);
+    expect(parseLever("x", [{ id: "a", text: "No url", hostedUrl: "", categories: { location: "Helsinki" } }])).toEqual([]);
+    expect(parseAshby("x", { jobs: [{ id: "a", title: "No url", jobUrl: "", location: "Helsinki" }] })).toEqual([]);
+  });
+});

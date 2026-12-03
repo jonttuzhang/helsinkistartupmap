@@ -49,7 +49,7 @@ export type LeverResponse = {
 
 export function parseAshby(companyId: string, data: AshbyResponse): Job[] {
   return (data.jobs ?? [])
-    .filter((j) => j.isListed !== false)
+    .filter((j) => j.isListed !== false && isHttpUrl(j.jobUrl) && j.title)
     .flatMap((j) => {
       const pa = j.address?.postalAddress;
       const locations = [
@@ -75,6 +75,7 @@ export function parseAshby(companyId: string, data: AshbyResponse): Job[] {
 
 export function parseGreenhouse(companyId: string, data: GreenhouseResponse): Job[] {
   return (data.jobs ?? []).flatMap((j) => {
+    if (!isHttpUrl(j.absolute_url) || !j.title) return [];
     const locations = [j.location?.name ?? "", ...(j.offices ?? []).flatMap((o) => [o.name ?? "", o.location ?? ""])];
     if (!isRelevantLocation(locations)) return [];
     return [
@@ -92,7 +93,8 @@ export function parseGreenhouse(companyId: string, data: GreenhouseResponse): Jo
 }
 
 export function parseLever(companyId: string, data: LeverResponse): Job[] {
-  return (data ?? []).flatMap((j) => {
+  return (Array.isArray(data) ? data : []).flatMap((j) => {
+    if (!isHttpUrl(j.hostedUrl) || !j.text) return [];
     const cats = j.categories ?? {};
     const locations = [cats.location ?? "", ...(cats.allLocations ?? []), j.country === "FI" ? "Finland" : ""];
     const remote = j.workplaceType === "remote";
@@ -209,6 +211,16 @@ export function flattenJobsFile(file: JobsFile): {
     boards[id] = c.boardUrl;
   }
   return { jobs, totals, boards };
+}
+
+/** Only absolute http(s) posting links (the jobs table requires them too). */
+export function isHttpUrl(u: unknown): u is string {
+  if (typeof u !== "string") return false;
+  try {
+    return /^https?:$/.test(new URL(u).protocol);
+  } catch {
+    return false;
+  }
 }
 
 function uniqueJoin(parts: string[]): string {

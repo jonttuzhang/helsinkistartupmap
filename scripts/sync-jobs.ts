@@ -68,38 +68,55 @@ async function buildLive(): Promise<{ file: JobsFile; ok: string[]; failed: stri
   return { file: { generatedAt: new Date().toISOString(), source: ok.length ? "live" : fallback.source, companies }, ok, failed };
 }
 
-async function writeSupabase(file: JobsFile, syncedIds: string[]) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-  const sb = createClient(url, key, { auth: { persistSession: false } });
+/** Writes each company separately, so one bad board can't stop the rest. Returns failures. */
+async function writeSupabase(file: JobsFile, syncedIds: string[]): Promise<string[]> {
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+    auth: { persistSession: false },
+  });
   const now = new Date().toISOString();
+  const { data: known, error: knownErr } = await sb.from("companies").select("id");
+  if (knownErr) throw knownErr;
+  const knownIds = new Set((known ?? []).map((r: { id: string }) => r.id));
+  const failures: string[] = [];
+
   for (const companyId of syncedIds) {
     const c = file.companies[companyId];
     if (!c) continue;
-    const rows = c.jobs.map((j) => ({
-      id: j.id,
-      company_id: j.companyId,
-      title: j.title,
-      location: j.location,
-      url: j.url,
-      department: j.department,
-      source: j.source,
-      is_open: true,
-      last_seen_at: now,
-    }));
-    if (rows.length) {
-      const { error } = await sb.from("jobs").upsert(rows, { onConflict: "id" });
-      if (error) throw error;
+    if (!knownIds.has(companyId)) {
+      failures.push(`${companyId} (not in companies table)`);
+      continue;
     }
-    // Roles no longer on the board are closed, not deleted, so history stays.
-    const { error } = await sb
-      .from("jobs")
-      .update({ is_open: false })
-      .eq("company_id", companyId)
-      .eq("is_open", true)
-      .lt("last_seen_at", now);
-    if (error) throw error;
+    try {
+      const rows = c.jobs.map((j) => ({
+        id: j.id,
+        company_id: j.companyId,
+        title: j.title,
+        location: j.location,
+        url: j.url,
+        department: j.department,
+        source: j.source,
+        is_open: true,
+        last_seen_at: now,
+      }));
+      if (rows.length) {
+        const { error } = await sb.from("jobs").upsert(rows, { onConflict: "id" });
+        if (error) throw error;
+      }
+      const board = await sb.from("companies").update({ job_board_url: c.boardUrl }).eq("id", companyId);
+      if (board.error) throw board.error;
+      // Roles no longer on the board are closed, not deleted, so history stays.
+      const closed = await sb
+        .from("jobs")
+        .update({ is_open: false })
+        .eq("company_id", companyId)
+        .eq("is_open", true)
+        .lt("last_seen_at", now);
+      if (closed.error) throw closed.error;
+    } catch (err) {
+      failures.push(`${companyId} (${(err as { message?: string }).message ?? String(err)})`);
+    }
   }
+  return failures;
 }
 
 async function main() {
@@ -124,8 +141,12 @@ async function main() {
   if (dryRun) return;
 
   if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
-    await writeSupabase(file, synced);
-    console.log("Wrote to Supabase.");
+    const failures = await writeSupabase(file, synced);
+    console.log(`Wrote to Supabase (${synced.length - failures.length}/${synced.length} companies).`);
+    if (failures.length) {
+      console.error(`Failed: ${failures.join(", ")}`);
+      process.exitCode = 1; // shows as a failed run in GitHub Actions, after writing the rest
+    }
   } else {
     writeFileSync(join(ROOT, "data/jobs.json"), JSON.stringify(file, null, 2) + "\n");
     console.log("Wrote data/jobs.json (no Supabase service key set).");

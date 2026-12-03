@@ -34,7 +34,7 @@ create table public.companies (
   is_hub        boolean not null default false,
   hub_id        text references public.companies (id) on delete set null,
   logo_url      text,
-  job_board_url text,
+  job_board_url text check (job_board_url is null or job_board_url ~* '^https?://'),
   status        text not null default 'approved' check (status in ('approved', 'hidden')),
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now()

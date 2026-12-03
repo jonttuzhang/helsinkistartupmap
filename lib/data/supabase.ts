@@ -21,13 +21,37 @@ export function anonClient(): SupabaseClient {
   });
 }
 
+const PAGE = 1000; // PostgREST's default max-rows
+
+/** Fetch every row of a query, page by page (PostgREST silently caps a single response). */
+export async function fetchAll<T>(
+  page: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>,
+): Promise<T[]> {
+  const rows: T[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await page(from, from + PAGE - 1);
+    if (error) throw error;
+    rows.push(...(data ?? []));
+    if (!data || data.length < PAGE) return rows;
+  }
+}
+
 export async function loadSupabaseData(): Promise<SiteData> {
   const sb = anonClient();
   const nowIso = new Date().toISOString();
-  const [companies, jobs, events, featured] = await Promise.all([
-    sb.from("companies").select("*").eq("status", "approved").order("name"),
-    sb.from("jobs").select("id,company_id,title,location,url,department,source,last_seen_at").eq("is_open", true),
-    sb.from("events").select("*, company_events(company_id)").eq("status", "approved").order("date"),
+  const [companyRows, jobRows, eventRows, featured] = await Promise.all([
+    fetchAll<CompanyRow>((a, b) => sb.from("companies").select("*").eq("status", "approved").order("id").range(a, b)),
+    fetchAll<JobRow & { last_seen_at: string }>((a, b) =>
+      sb
+        .from("jobs")
+        .select("id,company_id,title,location,url,department,source,last_seen_at")
+        .eq("is_open", true)
+        .order("id")
+        .range(a, b),
+    ),
+    fetchAll<EventRow>((a, b) =>
+      sb.from("events").select("*, company_events(company_id)").eq("status", "approved").order("date").order("id").range(a, b),
+    ),
     sb
       .from("featured")
       .select("*")
@@ -36,23 +60,27 @@ export async function loadSupabaseData(): Promise<SiteData> {
       .or(`ends_at.is.null,ends_at.gte.${nowIso}`)
       .order("position"),
   ]);
-  for (const r of [companies, jobs, events, featured]) if (r.error) throw r.error;
+  if (featured.error) throw featured.error;
 
-  const jobList = ((jobs.data ?? []) as (JobRow & { last_seen_at: string })[]).map(jobFromRow);
+  // Hidden companies stay hidden everywhere: drop their jobs and event links too.
+  const approved = new Set(companyRows.map((c) => c.id));
+  const jobs = jobRows.filter((j) => approved.has(j.company_id));
+  const jobList = jobs.map(jobFromRow);
   const totals: Record<string, number> = {};
   for (const j of jobList) totals[j.companyId] = (totals[j.companyId] ?? 0) + 1;
-  const lastSeen = ((jobs.data ?? []) as { last_seen_at: string }[]).map((j) => j.last_seen_at).sort().at(-1) ?? null;
+  const lastSeen = jobs.map((j) => j.last_seen_at).sort().at(-1) ?? null;
 
-  const companyRows = (companies.data ?? []) as CompanyRow[];
   const jobBoards: Record<string, string> = {};
   for (const r of companyRows) if (r.job_board_url) jobBoards[r.id] = r.job_board_url;
 
+  const events = eventRows.map(eventFromRow).map((e) => ({ ...e, companyIds: e.companyIds.filter((id) => approved.has(id)) }));
+
   return {
-    companies: companyRows.map(companyFromRow),
+    companies: companyRows.map(companyFromRow).sort((a, b) => a.name.localeCompare(b.name, "en")),
     jobBoards,
     jobs: jobList,
     jobTotals: totals,
-    events: ((events.data ?? []) as EventRow[]).map(eventFromRow),
+    events,
     featured: ((featured.data ?? []) as FeaturedRow[]).map(featuredFromRow),
     demo: false,
     jobsUpdatedAt: lastSeen,
