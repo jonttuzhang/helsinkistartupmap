@@ -161,3 +161,15 @@ describe("posting URL validation", () => {
     expect(parseAshby("x", { jobs: [{ id: "a", title: "No url", jobUrl: "", location: "Helsinki" }] })).toEqual([]);
   });
 });
+
+describe("HTML entities", () => {
+  it("decodes titles from the APIs", async () => {
+    const { decodeEntities } = await import("@/lib/jobs/parse");
+    expect(decodeEntities("Tax (Wolt &amp; Deliveroo) &#8211; R&amp;D &quot;x&quot;")).toBe('Tax (Wolt & Deliveroo) – R&D "x"');
+    expect(
+      parseGreenhouse("wolt", {
+        jobs: [{ id: 9, title: "Data &amp; AI Lead", absolute_url: "https://job-boards.greenhouse.io/wolt/jobs/9", location: { name: "Helsinki" } }],
+      })[0]!.title,
+    ).toBe("Data & AI Lead");
+  });
+});

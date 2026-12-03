@@ -63,8 +63,8 @@ export function parseAshby(companyId: string, data: AshbyResponse): Job[] {
         {
           id: `${companyId}:${j.id}`,
           companyId,
-          title: j.title.trim(),
-          location: uniqueJoin([j.location ?? "", ...(j.secondaryLocations ?? []).map((s) => s.location ?? "")]),
+          title: decodeEntities(j.title.trim()),
+          location: decodeEntities(uniqueJoin([j.location ?? "", ...(j.secondaryLocations ?? []).map((s) => s.location ?? "")])),
           url: j.jobUrl,
           department: j.department || j.team || null,
           source: "ashby" as const,
@@ -82,8 +82,8 @@ export function parseGreenhouse(companyId: string, data: GreenhouseResponse): Jo
       {
         id: `${companyId}:${j.id}`,
         companyId,
-        title: j.title.trim(),
-        location: j.location?.name?.trim() || uniqueJoin(locations),
+        title: decodeEntities(j.title.trim()),
+        location: decodeEntities(j.location?.name?.trim() || uniqueJoin(locations)),
         url: j.absolute_url,
         department: j.departments?.[0]?.name ?? null,
         source: "greenhouse" as const,
@@ -103,8 +103,8 @@ export function parseLever(companyId: string, data: LeverResponse): Job[] {
       {
         id: `${companyId}:${j.id}`,
         companyId,
-        title: j.text.trim(),
-        location: uniqueJoin([cats.location ?? "", ...(cats.allLocations ?? [])]),
+        title: decodeEntities(j.text.trim()),
+        location: decodeEntities(uniqueJoin([cats.location ?? "", ...(cats.allLocations ?? [])])),
         url: j.hostedUrl,
         department: cats.team || cats.department || null,
         source: "lever" as const,
@@ -211,6 +211,19 @@ export function flattenJobsFile(file: JobsFile): {
     boards[id] = c.boardUrl;
   }
   return { jobs, totals, boards };
+}
+
+/** Greenhouse (and sometimes Lever) titles arrive HTML-escaped, e.g. "R&amp;D". */
+export function decodeEntities(s: string): string {
+  return s
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&");
 }
 
 /** Only absolute http(s) posting links (the jobs table requires them too). */

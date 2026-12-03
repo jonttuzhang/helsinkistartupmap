@@ -122,7 +122,7 @@ Without Supabase variables the deployment runs in demo mode, which is fine for p
 - to **Supabase** `jobs` when `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are set (roles that disappear are marked `is_open = false`), or
 - to **`data/jobs.json`** otherwise.
 
-If a board can't be fetched, that company keeps its previous roles.
+If a board can't be fetched, that company keeps its previous roles. Behind an HTTPS proxy (some CI or cloud sandboxes), run it with `NODE_USE_ENV_PROXY=1` (Node ≥ 22.21) so Node's `fetch` uses the proxy.
 
 ```bash
 pnpm sync:jobs              # live APIs
