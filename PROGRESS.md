@@ -1,0 +1,17 @@
+# Progress
+
+## Milestones
+- [x] 1. Map + Companies
+- [ ] 2. Jobs tab
+- [ ] 3. Events tab
+- [ ] 4. List your company
+- [ ] 5. Admin
+- [ ] 6. Newsletter
+- [ ] 7. Polish
+
+## Blocked tonight (sandbox network)
+The sandbox only reaches the npm registry. These were unreachable, so they are built against fallbacks:
+- **Map tiles** (tiles.openfreemap.org): the map shows a blank base with all markers. Metro/tram/3D layers are unit-tested on a style fixture but **not visually checked**. Check them first in the morning.
+- **Job board APIs** (Ashby, Greenhouse, Lever): `scripts/sync-jobs.ts` is tested against the snapshot fixture; `data/jobs.json` was built from `seed/jobs-snapshot-2026-12-03.json`.
+- **Company websites** (logos): every company shows a monogram tile until `pnpm fetch:logos` is run somewhere with internet.
+- **londonstartupmap.com**: couldn't be visited; the layout follows the written brief.

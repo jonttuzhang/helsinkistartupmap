@@ -1,0 +1,200 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Company, Featured, StartupEvent } from "@/lib/types";
+import {
+  applyFilters,
+  chipCounts,
+  companyIdsWithEvents,
+  DEFAULT_FILTERS,
+  isFiltered,
+  sortCompanies,
+  type Filters,
+} from "@/lib/filters";
+import { parseMapState, serializeMapState, type MapUrlState } from "@/lib/url-state";
+import { HELSINKI_CENTER } from "@/lib/config";
+import { FilterBar } from "./FilterBar";
+import { CompanyList } from "./CompanyList";
+import { CompanyCard } from "./CompanyCard";
+import { FeaturedRow } from "./FeaturedRow";
+
+// MapLibre touches window/WebGL, so it only renders in the browser.
+const MapView = dynamic(() => import("../map/MapView").then((m) => m.MapView), {
+  ssr: false,
+  loading: () => <div className="absolute inset-0 bg-surface-2" aria-hidden="true" />,
+});
+
+export type ExplorerProps = {
+  companies: Company[];
+  jobTotals: Record<string, number>;
+  events: StartupEvent[];
+  featured: Featured[];
+};
+
+export function Explorer({ companies, jobTotals, events, featured }: ExplorerProps) {
+  const params = useSearchParams();
+  const state = useMemo(() => parseMapState(params), [params]);
+  const [origin, setOrigin] = useState<{ lat: number; lon: number }>({ lat: HELSINKI_CENTER[1], lon: HELSINKI_CENTER[0] });
+  const [userLocated, setUserLocated] = useState(false);
+  const [flyKey, setFlyKey] = useState(0);
+  const initialFly = useRef(false);
+
+  const setState = useCallback(
+    (patch: Partial<MapUrlState>) => {
+      const next = { ...parseMapState(new URLSearchParams(window.location.search)), ...patch };
+      window.history.replaceState(null, "", `/${serializeMapState(next)}`);
+    },
+    [],
+  );
+
+  const byId = useMemo(() => new Map(companies.map((c) => [c.id, c])), [companies]);
+  const eventCompanyIds = useMemo(() => companyIdsWithEvents(events), [events]);
+  const ctx = useMemo(() => ({ jobTotals, eventCompanyIds }), [jobTotals, eventCompanyIds]);
+  const hiringIds = useMemo(() => new Set(Object.keys(jobTotals).filter((id) => (jobTotals[id] ?? 0) > 0)), [jobTotals]);
+
+  const filters: Filters = state;
+  const visible = useMemo(() => applyFilters(companies, filters, ctx), [companies, filters, ctx]);
+  const sorted = useMemo(
+    () => sortCompanies(visible, state.sort, state.sort === "nearest" ? origin : null),
+    [visible, state.sort, origin],
+  );
+  const counts = useMemo(() => chipCounts(companies, ctx), [companies, ctx]);
+
+  // Sector/stage counts reflect the other active filters, so the menus show what you'd get.
+  const sectorCounts = useMemo(() => countBy(applyFilters(companies, { ...filters, sector: null }, ctx), "sector"), [companies, filters, ctx]);
+  const stageCounts = useMemo(() => countBy(applyFilters(companies, { ...filters, stage: null }, ctx), "stage"), [companies, filters, ctx]);
+
+  const selected = state.company ? (byId.get(state.company) ?? null) : null;
+
+  const select = useCallback(
+    (id: string, fly = true) => {
+      const mobile = window.matchMedia("(max-width: 767px)").matches;
+      // On phones the card and list share the bottom of the screen: show the card.
+      setState({ company: id, ...(mobile ? { list: false } : {}) });
+      if (fly) setFlyKey((k) => k + 1);
+    },
+    [setState],
+  );
+
+  // Deep link (/?company=supercell): fly there once the map is up.
+  useEffect(() => {
+    if (!initialFly.current && selected) {
+      initialFly.current = true;
+      setFlyKey((k) => k + 1);
+    }
+  }, [selected]);
+
+  // Escape closes the card, then the list.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || (e.target as HTMLElement).closest("[role=menu]")) return;
+      if (selected) setState({ company: null });
+      else if (state.list) setState({ list: false });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selected, state.list, setState]);
+
+  // "Nearest": ask for the browser location once; otherwise use the map centre.
+  useEffect(() => {
+    if (state.sort !== "nearest" || userLocated || !("geolocation" in navigator)) return;
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setUserLocated(true);
+        setOrigin({ lat: pos.coords.latitude, lon: pos.coords.longitude });
+      },
+      () => {},
+      { maximumAge: 300_000, timeout: 10_000 },
+    );
+  }, [state.sort, userLocated]);
+
+  const onCenterChange = useCallback(
+    (c: { lat: number; lon: number }) => {
+      if (!userLocated) setOrigin(c);
+    },
+    [userLocated],
+  );
+
+  const filtered = isFiltered(filters);
+  const clear = () => setState({ ...DEFAULT_FILTERS, sort: state.sort });
+
+  const cardEvents = useMemo(() => (selected ? events.filter((e) => e.companyIds.includes(selected.id)) : []), [events, selected]);
+  const residents = useMemo(
+    () => (selected?.isHub ? companies.filter((c) => c.hubId === selected.id) : []),
+    [companies, selected],
+  );
+
+  return (
+    <div className="relative h-[calc(100dvh-6.5rem)] overflow-hidden md:h-[calc(100dvh-3.5rem)]">
+      <h1 className="sr-only">Helsinki startups on a map</h1>
+      <MapView
+        companies={visible}
+        selectedId={selected?.id ?? null}
+        hiringIds={hiringIds}
+        onSelect={(id) => select(id, false)}
+        onCenterChange={onCenterChange}
+        flyKey={flyKey}
+        padding={{ left: state.list ? 400 : 24, right: selected ? 400 : 24 }}
+      />
+      <FilterBar
+        filters={filters}
+        counts={counts}
+        sectorCounts={sectorCounts}
+        stageCounts={stageCounts}
+        listOpen={state.list}
+        filtered={filtered}
+        onChange={(patch) => setState(patch)}
+        onClear={clear}
+        onToggleList={() => setState({ list: !state.list })}
+      />
+      {filtered && visible.length === 0 && !state.list && (
+        <div role="status" className="panel absolute left-1/2 top-20 z-20 -translate-x-1/2 px-4 py-2.5 text-[14px]">
+          No companies match.{" "}
+          <button type="button" className="font-medium text-sea underline underline-offset-2" onClick={clear}>
+            Clear filters
+          </button>
+        </div>
+      )}
+      <p className="sr-only" aria-live="polite">
+        {visible.length} {visible.length === 1 ? "company" : "companies"} shown
+      </p>
+      {state.list && (
+        <CompanyList
+          companies={sorted}
+          jobTotals={jobTotals}
+          selectedId={selected?.id ?? null}
+          sort={state.sort}
+          origin={state.sort === "nearest" ? origin : null}
+          onSelect={(id) => select(id)}
+          onClose={() => setState({ list: false })}
+          onClear={clear}
+        />
+      )}
+      {selected && (
+        <CompanyCard
+          key={selected.id}
+          company={selected}
+          roles={jobTotals[selected.id] ?? 0}
+          events={cardEvents}
+          hubName={selected.hubId ? (byId.get(selected.hubId)?.name ?? null) : null}
+          residents={residents}
+          onClose={() => setState({ company: null })}
+        />
+      )}
+      <FeaturedRow
+        items={featured}
+        companies={byId}
+        onSelectCompany={(id) => select(id)}
+        className={state.list ? "md:left-[396px]" : ""}
+      />
+    </div>
+  );
+}
+
+function countBy(list: Company[], key: "sector" | "stage"): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const c of list) out[c[key]] = (out[c[key]] ?? 0) + 1;
+  return out;
+}

@@ -1,0 +1,302 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { Map as MlMap, Marker, GeoJSONSource, MapGeoJSONFeature, StyleSpecification, MapSourceDataEvent } from "maplibre-gl";
+import type { Company } from "@/lib/types";
+import { config, HELSINKI_CENTER } from "@/lib/config";
+import { loadStyle, type Theme } from "@/lib/map/style";
+import { monogram, monogramColor } from "@/lib/text";
+
+type Props = {
+  companies: Company[];
+  selectedId: string | null;
+  hiringIds: ReadonlySet<string>;
+  onSelect: (id: string) => void;
+  onCenterChange?: (center: { lat: number; lon: number }) => void;
+  /** Bumps whenever the map should fly to the selected company. */
+  flyKey: number;
+  /** Extra padding (px) so the flown-to company is not hidden behind panels. */
+  padding?: { left?: number; right?: number; bottom?: number; top?: number };
+};
+
+const SOURCE = "companies";
+const HIT_LAYER = "hsm-companies";
+
+function toGeoJSON(companies: Company[]): GeoJSON.FeatureCollection<GeoJSON.Point> {
+  return {
+    type: "FeatureCollection",
+    features: companies.map((c) => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [c.lon, c.lat] },
+      properties: { id: c.id },
+    })),
+  };
+}
+
+function currentTheme(): Theme {
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+}
+
+export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterChange, flyKey, padding }: Props) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<MlMap | null>(null);
+  const markersRef = useRef(new Map<string, Marker>());
+  const byIdRef = useRef(new Map<string, Company>());
+  const propsRef = useRef({ selectedId, hiringIds, onSelect, onCenterChange, companies });
+  const [tilesOk, setTilesOk] = useState(true);
+  const [ready, setReady] = useState(false);
+
+  // Latest props for MapLibre's event handlers (registered once). Declared first so it runs
+  // before the effects below that read these refs.
+  useEffect(() => {
+    propsRef.current = { selectedId, hiringIds, onSelect, onCenterChange, companies };
+    byIdRef.current = new Map(companies.map((c) => [c.id, c]));
+  });
+
+  /* ---------- create the map once ---------- */
+  useEffect(() => {
+    let cancelled = false;
+    let observer: MutationObserver | null = null;
+    const markers = markersRef.current;
+
+    (async () => {
+      const maplibregl = await import("maplibre-gl");
+      maplibregl.setWorkerUrl(`/vendor/maplibre-gl-worker.mjs?v=${maplibregl.getVersion()}`);
+      const theme = currentTheme();
+      const { style, ok } = await loadStyle(theme === "dark" ? config.mapStyleDark : config.mapStyleLight, theme);
+      if (cancelled || !containerRef.current) return;
+      setTilesOk(ok);
+
+      const map = new maplibregl.Map({
+        container: containerRef.current,
+        style: style as unknown as StyleSpecification,
+        ...initialView(propsRef.current.companies),
+        minZoom: 8,
+        maxZoom: 19,
+        maxPitch: 60,
+        attributionControl: { compact: true, customAttribution: config.mapAttribution },
+        cooperativeGestures: false,
+      });
+      mapRef.current = map;
+      map.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), "bottom-right");
+
+      const ensureLayer = () => {
+        if (!map.getSource(SOURCE)) {
+          map.addSource(SOURCE, {
+            type: "geojson",
+            data: toGeoJSON(propsRef.current.companies),
+            cluster: true,
+            clusterRadius: 44,
+            clusterMaxZoom: 14,
+          });
+        }
+        // Invisible layer: makes MapLibre tile the source so we can read clusters for HTML markers.
+        if (!map.getLayer(HIT_LAYER)) {
+          map.addLayer({ id: HIT_LAYER, type: "circle", source: SOURCE, paint: { "circle-radius": 1, "circle-opacity": 0 } });
+        }
+      };
+
+      const syncMarkers = () => {
+        if (!map.getSource(SOURCE)) return;
+        const features = map.querySourceFeatures(SOURCE) as MapGeoJSONFeature[];
+        const seen = new Set<string>();
+        const { selectedId: sel, hiringIds: hiring } = propsRef.current;
+        for (const f of features) {
+          const props = f.properties as { cluster?: boolean; cluster_id?: number; point_count?: number; id?: string };
+          const coords = (f.geometry as GeoJSON.Point).coordinates as [number, number];
+          // Cluster ids are reused after setData, so include the count + position in the key.
+          const key = props.cluster
+            ? `cluster:${props.cluster_id}:${props.point_count}:${coords[0].toFixed(5)},${coords[1].toFixed(5)}`
+            : `company:${props.id}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          let marker = markers.get(key);
+          if (!marker) {
+            const el = props.cluster
+              ? clusterElement(props.point_count ?? 0, () => {
+                  const src = map.getSource(SOURCE) as GeoJSONSource;
+                  void Promise.resolve(src.getClusterExpansionZoom(props.cluster_id!)).then((zoom) =>
+                    map.easeTo({ center: coords, zoom: Math.min(zoom + 0.3, 17) }),
+                  );
+                })
+              : companyElement(byIdRef.current.get(props.id!), () => propsRef.current.onSelect(props.id!));
+            if (!el) continue;
+            const created = new maplibregl.Marker({ element: el }).setLngLat(coords).addTo(map);
+            markers.set(key, created);
+            marker = created;
+          }
+          if (!props.cluster) {
+            const btn = marker.getElement().querySelector("button");
+            btn?.setAttribute("aria-pressed", String(props.id === sel));
+            marker.getElement().querySelector(".hiring-dot")?.toggleAttribute("hidden", !hiring.has(props.id!));
+          }
+        }
+        for (const [key, m] of markers) {
+          if (!seen.has(key)) {
+            m.remove();
+            markers.delete(key);
+          }
+        }
+      };
+
+      let scheduled = false;
+      const scheduleSync = () => {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(() => {
+          scheduled = false;
+          syncMarkers();
+        });
+      };
+
+      map.on("load", () => {
+        ensureLayer();
+        setReady(true);
+        scheduleSync();
+      });
+      map.on("style.load", ensureLayer);
+      map.on("sourcedata", (e: MapSourceDataEvent) => e.sourceId === SOURCE && scheduleSync());
+      map.on("moveend", () => {
+        scheduleSync();
+        const c = map.getCenter();
+        propsRef.current.onCenterChange?.({ lat: c.lat, lon: c.lng });
+      });
+      map.on("zoomend", scheduleSync);
+      (map as unknown as { __sync: () => void }).__sync = scheduleSync;
+
+      // Swap the base style when the theme changes; our source + layer are re-added on style.load.
+      observer = new MutationObserver(async () => {
+        const t = currentTheme();
+        const next = await loadStyle(t === "dark" ? config.mapStyleDark : config.mapStyleLight, t);
+        if (cancelled) return;
+        setTilesOk(next.ok);
+        map.setStyle(next.style as unknown as StyleSpecification, { diff: false });
+      });
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    })();
+
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+      for (const m of markers.values()) m.remove();
+      markers.clear();
+      mapRef.current?.remove();
+      mapRef.current = null;
+    };
+  }, []);
+
+  /* ---------- data changes ---------- */
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    const src = map.getSource(SOURCE) as GeoJSONSource | undefined;
+    // Drop company markers so they are rebuilt with fresh data (logos, names).
+    src?.setData(toGeoJSON(companies));
+  }, [companies, ready]);
+
+  /* ---------- selection highlight ---------- */
+  useEffect(() => {
+    const map = mapRef.current as (MlMap & { __sync?: () => void }) | null;
+    map?.__sync?.();
+  }, [selectedId, hiringIds, ready]);
+
+  /* ---------- fly to selection ---------- */
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready || !selectedId || flyKey === 0) return;
+    const c = byIdRef.current.get(selectedId);
+    if (!c) return;
+    map.flyTo({
+      center: [c.lon, c.lat],
+      zoom: Math.max(map.getZoom(), 15),
+      // Phones: the card is a bottom sheet, so keep the company in the top part of the map.
+      padding: window.matchMedia("(max-width: 767px)").matches
+        ? { top: 70, left: 24, right: 24, bottom: Math.round(map.getContainer().clientHeight * 0.55) }
+        : { top: 80, left: 24, right: 24, bottom: 24, ...padding },
+      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1200,
+      essential: true,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fly only when asked (flyKey), not on padding changes
+  }, [flyKey, ready]);
+
+  return (
+    <div className="absolute inset-0" data-testid="map" data-ready={ready ? "true" : "false"}>
+      <div className="absolute inset-0">
+        {/* MapLibre sets position: relative on its container, so size it with h/w, not inset. */}
+        <div ref={containerRef} className="h-full w-full" role="region" aria-label="Map of Helsinki startups" />
+      </div>
+      {!tilesOk && (
+        <p className="pointer-events-none absolute bottom-10 left-1/2 z-10 -translate-x-1/2 rounded-full bg-overlay px-3 py-1 text-xs text-muted shadow-float">
+          Map tiles could not be loaded. Showing company locations only.
+        </p>
+      )}
+    </div>
+  );
+}
+
+/* ---------- marker DOM (plain DOM: MapLibre owns these elements) ---------- */
+
+function companyElement(c: Company | undefined, onClick: () => void): HTMLElement | null {
+  if (!c) return null;
+  const wrap = document.createElement("div");
+  wrap.className = "hsm-marker-wrap";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = `hsm-marker${c.isHub ? " is-hub" : ""}`;
+  btn.dataset.companyId = c.id;
+  btn.setAttribute("aria-label", c.name);
+  btn.title = c.name;
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    onClick();
+  });
+  const mono = () => {
+    const span = document.createElement("span");
+    span.className = "mono";
+    span.style.background = monogramColor(c.id);
+    span.textContent = monogram(c.name);
+    return span;
+  };
+  if (c.logoUrl) {
+    const img = document.createElement("img");
+    img.src = c.logoUrl;
+    img.alt = "";
+    img.loading = "lazy";
+    img.onerror = () => img.replaceWith(mono());
+    btn.appendChild(img);
+  } else {
+    btn.appendChild(mono());
+  }
+  const dot = document.createElement("span");
+  dot.className = "hiring-dot";
+  dot.hidden = true;
+  dot.setAttribute("aria-hidden", "true");
+  wrap.append(btn, dot);
+  return wrap;
+}
+
+function clusterElement(count: number, onClick: () => void): HTMLElement {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "hsm-cluster";
+  btn.dataset.cluster = String(count);
+  btn.textContent = String(count);
+  btn.setAttribute("aria-label", `${count} companies here. Zoom in`);
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    onClick();
+  });
+  return btn;
+}
+
+/** Fit every company on first load (below the chip row), or Helsinki centre if there are none. */
+function initialView(companies: Company[]) {
+  if (companies.length < 2) return { center: HELSINKI_CENTER, zoom: 12 };
+  const lons = companies.map((c) => c.lon);
+  const lats = companies.map((c) => c.lat);
+  const narrow = window.innerWidth < 768;
+  return {
+    bounds: [Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)] as [number, number, number, number],
+    fitBoundsOptions: { padding: narrow ? { top: 70, bottom: 40, left: 30, right: 30 } : { top: 90, bottom: 60, left: 60, right: 60 } },
+  };
+}

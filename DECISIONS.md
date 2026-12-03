@@ -1,0 +1,35 @@
+# Decisions
+
+Choices made on the owner's behalf during the overnight build. Newest at the bottom of each section.
+
+## Setup
+- **Repo was empty.** The brief says the repo already contains `seed/` and `prototype/`; it didn't, so the kit zip was committed as the first files (brief copied to `docs/CLAUDE_CODE_PROMPT.md`). Only the `overnight-build` branch was pushed; there is no `main` yet, so GitHub shows `overnight-build` as default. Create `main` from it when happy.
+- **Versions:** Next.js 16.5 (App Router, Turbopack), React 19.3, Tailwind 4.3, MapLibre GL 6.20, Supabase JS 2.120, Vitest 5, Playwright 1.63 (matches the browser preinstalled in the sandbox). **TypeScript 5.9, not 7**: `eslint-config-next` 16.5 supports TS < 6.1.
+- **Inter is self-hosted** via `@fontsource-variable/inter` (no request to Google Fonts: better for GDPR and works offline).
+- **No Prettier**; ESLint (`next/core-web-vitals` + `next/typescript`) is the only linter.
+
+## Map
+- **HTML markers, not symbol layers.** Logos and clusters are DOM buttons positioned by MapLibre from a clustered GeoJSON source (an invisible circle layer makes MapLibre tile it). This gives keyboard focus, screen-reader labels and crisp logos without sprites/glyphs, and it works even when the tile server is down. Fine for hundreds of companies; for thousands, switch to symbol layers.
+- **We fetch the style JSON ourselves** (`lib/map/style.ts`) so we can add Helsinki layers and fall back gracefully: metro lines in HSL orange (`#FF6319`), tram/light rail in HSL green (`#00985F`) from the OpenMapTiles `transportation` layer, and 3D building extrusion from zoom 15. If the style can't load in 8 s, a blank base map is shown with a small notice; markers still work.
+- **Dark style = OpenFreeMap `dark`** (a dark-matter fork). OpenFreeMap notes its dark styles are less polished than Positron; if it looks off, set `NEXT_PUBLIC_MAP_STYLE_DARK` to another provider.
+- **MapLibre's web worker is served from `public/vendor/`** (copied from `node_modules` on install/dev/build) because bundlers break the worker URL MapLibre v6 computes.
+- Clusters break apart at zoom ≥ 15; selecting a company flies to zoom ≥ 15 so its own logo is visible.
+
+## Data
+- **All seed companies are `verified: false`**, as required. The card says "Stage and description not yet verified by the company."
+- **Hub residents** = companies whose street address (ignoring notes in parentheses and the city) equals Maria 01's or A Grid's. Today that's only Saidot (Lapinlahdenkatu 16). Epicenter is a members club, so it isn't a "resident" hub, but it does appear under **Co-working** with the other two hubs.
+- **Event ↔ company links**: an event links to a company/hub when the venue or organiser equals the company name or one starts with the other at a word boundary (min. 4 letters). E.g. "Epicenter" → Epicenter Helsinki, "Viima, Espoo" → Viima. Short names like "AI" never match.
+- **Event ids** are `date-slug(title)` because the seed has no ids.
+- **If Supabase is configured but fails**, pages fall back to seed data (logged) instead of showing an empty map.
+
+## Filters & URLs
+- Sector and Stage are single-select (matches the example URL `/?sector=AI&hiring=1`).
+- "All" clears filters (keeps the sort). Counts on Hiring/Has events/Hub/Co-working are totals; the Sector/Stage menus show counts given the other active filters.
+- Default sort is A–Z. "Nearest" asks for the browser location once; if refused, it uses the map centre.
+- Search matches name, sector, stage, street and description, ignoring case and Finnish diacritics. Every word must match.
+- URL params: `company, q, sector, stage, hiring, events, hub, cowork, sort, list`. State is written with `history.replaceState` (no history spam, no server round-trip).
+
+## Jobs
+- **Location rule**: keep a role if any location mentions Helsinki/Espoo/Vantaa (also Swedish names), Uusimaa or Finland, or if it's remote **and** mentions Europe/EMEA/EU/Nordics. A bare "Remote" is dropped because it's usually US-only.
+- Roles that disappear from a board are marked `is_open = false` in Supabase rather than deleted.
+- The snapshot lists up to 8 roles per company but reports the board's total; the UI shows the total and links to the full board.
