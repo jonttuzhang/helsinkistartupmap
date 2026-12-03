@@ -12,8 +12,10 @@ export const config = {
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@helsinkistartupmap.fi",
   supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
   supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
-  mapStyleLight: process.env.NEXT_PUBLIC_MAP_STYLE_LIGHT ?? `${OPENFREEMAP}/positron`,
-  mapStyleDark: process.env.NEXT_PUBLIC_MAP_STYLE_DARK ?? `${OPENFREEMAP}/dark`,
+  // Liberty is OpenFreeMap's most detailed style; lib/map/style.ts repaints it in our palette,
+  // for both themes, so light and dark show the same detail.
+  mapStyleLight: process.env.NEXT_PUBLIC_MAP_STYLE_LIGHT ?? `${OPENFREEMAP}/liberty`,
+  mapStyleDark: process.env.NEXT_PUBLIC_MAP_STYLE_DARK ?? `${OPENFREEMAP}/liberty`,
   /** Extra attribution HTML for the map, e.g. when switching tile provider. */
   mapAttribution:
     process.env.NEXT_PUBLIC_MAP_ATTRIBUTION ??

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Map as MlMap, Marker, GeoJSONSource, MapGeoJSONFeature, StyleSpecification, MapSourceDataEvent } from "maplibre-gl";
 import type { Company } from "@/lib/types";
-import { config, HELSINKI_CENTER } from "@/lib/config";
+import { config } from "@/lib/config";
 import { loadStyle, type Theme } from "@/lib/map/style";
 import { monogram, monogramColor } from "@/lib/text";
 import { overlapOffsets } from "@/lib/map/spread";
@@ -87,6 +87,8 @@ export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterCh
         cooperativeGestures: false,
       });
       mapRef.current = map;
+      // Debug/test handle: window.__hsmMap.jumpTo({ center, zoom }).
+      (window as unknown as { __hsmMap?: MlMap }).__hsmMap = map;
       map.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), "bottom-right");
       // "Where am I?" Only asks for location when pressed.
       map.addControl(
@@ -358,14 +360,12 @@ function clusterElement(count: number, onClick: () => void): HTMLElement {
   return btn;
 }
 
-/** Fit every company on first load (below the chip row), or Helsinki centre if there are none. */
+/**
+ * Start on the city centre, like a street map, so logos are visible straight away
+ * (Kamppi–Kluuvi, where most startups are). Espoo and Vantaa are a scroll or zoom away.
+ */
 function initialView(companies: Company[]) {
-  if (companies.length < 2) return { center: HELSINKI_CENTER, zoom: 12 };
-  const lons = companies.map((c) => c.lon);
-  const lats = companies.map((c) => c.lat);
+  void companies;
   const narrow = window.innerWidth < 768;
-  return {
-    bounds: [Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)] as [number, number, number, number],
-    fitBoundsOptions: { padding: narrow ? { top: 70, bottom: 40, left: 30, right: 30 } : { top: 90, bottom: 60, left: 60, right: 60 } },
-  };
+  return { center: [24.935, 60.1675] as [number, number], zoom: narrow ? 12.6 : 13.4 };
 }

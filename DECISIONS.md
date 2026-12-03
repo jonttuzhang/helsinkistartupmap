@@ -79,3 +79,8 @@ Choices made on the owner's behalf during the overnight build. Newest at the bot
 - `companies.job_board_url` must be http(s).
 - **Known, accepted:** the anon key can upload images straight to `submission-logos/pending/` without the form (1 MB cap, image MIME types only, private bucket). Approval re-sniffs the bytes before anything becomes public. If abuse shows up, move uploads to signed upload URLs created server-side (needs the service key on the server) and clean `pending/` on a schedule.
 - **Retention** is a SQL function (`purge_expired_personal_data()`, migration 0004) scheduled with pg_cron. It isn't scheduled in the migration itself, because pg_cron has to be enabled in the dashboard first. API roles can't call it. Unsubscribed newsletter addresses are deleted after 30 days, as the privacy notice now says.
+
+## Detailed map (after seeing the real tiles)
+- **Base style is OpenFreeMap "liberty" for both themes**, repainted in our palette by `calmStyle()` in `lib/map/style.ts`: white streets on granite, soft green parks, Baltic-blue water, readable labels, metro/tram stops and points of interest kept; road shields, one-way arrows and minor POIs hidden. Positron was too sparse, and liberty's own yellow roads clashed with the design. Dark mode uses the same detail with a dark palette, instead of OpenFreeMap's less detailed `dark` style.
+- Liberty ships its own 3D buildings, so ours are only added to styles without them; theirs are recoloured and set to 55% opacity so logos stay readable.
+- The map opens on the city centre (Kamppi–Kluuvi, zoom 13.4 on desktop) instead of fitting all of Uusimaa, so logos are visible straight away.
