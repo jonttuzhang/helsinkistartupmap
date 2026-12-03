@@ -6,7 +6,7 @@
 - [x] 3. Events tab
 - [x] 4. List your company (form + Supabase schema/RLS; geocoding happens on approval in admin)
 - [x] 5. Admin (built; not run against a live Supabase: no project or network here)
-- [ ] 6. Newsletter
+- [x] 6. Newsletter (stores signups with confirm_token; no sending built)
 - [ ] 7. Polish
 
 ## Blocked tonight (sandbox network)

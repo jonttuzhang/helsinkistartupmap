@@ -29,3 +29,14 @@ test("admin explains it needs Supabase in demo mode", async ({ page }) => {
   await page.goto("/admin");
   await expect(page.getByTestId("admin-demo")).toContainText("Admin needs Supabase");
 });
+
+test("newsletter validates and shows demo mode", async ({ page }) => {
+  await page.goto("/newsletter");
+  await page.getByRole("textbox", { name: "Email" }).fill("not-an-email");
+  await page.getByRole("button", { name: "Sign up" }).click();
+  await expect(page.getByText("Enter a valid email address")).toBeVisible();
+  await page.getByRole("textbox", { name: "Email" }).fill("reader@example.org");
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Sign up" }).click();
+  await expect(page.getByTestId("demo-notice")).toContainText("Demo mode: not saved");
+});
