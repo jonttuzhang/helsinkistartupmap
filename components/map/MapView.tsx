@@ -88,6 +88,11 @@ export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterCh
       });
       mapRef.current = map;
       map.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), "bottom-right");
+      // "Where am I?" Only asks for location when pressed.
+      map.addControl(
+        new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: false }, trackUserLocation: false, showAccuracyCircle: false }),
+        "bottom-right",
+      );
 
       const ensureLayer = () => {
         if (!map.getSource(SOURCE)) {
