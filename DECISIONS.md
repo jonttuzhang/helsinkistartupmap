@@ -78,3 +78,4 @@ Choices made on the owner's behalf during the overnight build. Newest at the bot
 - **Supabase reads** page through results (PostgREST caps responses at 1000 rows), and jobs or event links of hidden companies are dropped.
 - `companies.job_board_url` must be http(s).
 - **Known, accepted:** the anon key can upload images straight to `submission-logos/pending/` without the form (1 MB cap, image MIME types only, private bucket). Approval re-sniffs the bytes before anything becomes public. If abuse shows up, move uploads to signed upload URLs created server-side (needs the service key on the server) and clean `pending/` on a schedule.
+- **Retention** is a SQL function (`purge_expired_personal_data()`, migration 0004) scheduled with pg_cron. It isn't scheduled in the migration itself, because pg_cron has to be enabled in the dashboard first. API roles can't call it. Unsubscribed newsletter addresses are deleted after 30 days, as the privacy notice now says.

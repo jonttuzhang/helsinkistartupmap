@@ -174,3 +174,35 @@ describe("RLS: admin", () => {
     expect((await as("authenticated", ADMIN, "select id from public.newsletter_signups")).rows).toHaveLength(1);
   });
 });
+
+describe("retention", () => {
+  it("deletes expired personal data and keeps the rest", async () => {
+    await db.exec(`
+      delete from public.submissions; delete from public.newsletter_signups;
+      insert into public.submissions (name, website, address, sector, stage, description, contact_email, consent, status, created_at, reviewed_at) values
+        ('Old reject', 'https://a.fi', 'Street 1', 'AI', 'Scaleup', 'Rejected long ago.', 'a@a.fi', true, 'rejected', now() - interval '14 months', now() - interval '13 months'),
+        ('New reject', 'https://b.fi', 'Street 1', 'AI', 'Scaleup', 'Rejected recently.', 'b@b.fi', true, 'rejected', now() - interval '2 months', now() - interval '1 month'),
+        ('Old pending', 'https://c.fi', 'Street 1', 'AI', 'Scaleup', 'Still waiting here.', 'c@c.fi', true, 'pending', now() - interval '14 months', null);
+      insert into public.newsletter_signups (email, consent, created_at, confirmed_at, unsubscribed_at) values
+        ('old-unconfirmed@x.fi', true, now() - interval '13 months', null, null),
+        ('old-confirmed@x.fi', true, now() - interval '13 months', now() - interval '13 months', null),
+        ('left@x.fi', true, now() - interval '3 months', now() - interval '3 months', now() - interval '40 days'),
+        ('new@x.fi', true, now(), null, null);
+    `);
+    const r = await db.query<Record<string, number>>("select * from public.purge_expired_personal_data()");
+    expect(r.rows[0]).toEqual({ rejected_submissions: 1, unconfirmed_signups: 1, unsubscribed_signups: 1 });
+    expect((await db.query<{ name: string }>("select name from public.submissions order by name")).rows.map((x) => x.name)).toEqual([
+      "New reject",
+      "Old pending",
+    ]);
+    expect((await db.query<{ email: string }>("select email from public.newsletter_signups order by email")).rows.map((x) => x.email)).toEqual([
+      "new@x.fi",
+      "old-confirmed@x.fi",
+    ]);
+  });
+
+  it("cannot be called through the public API roles", async () => {
+    await fails(as("anon", null, "select public.purge_expired_personal_data()"));
+    await fails(as("authenticated", ADMIN, "select public.purge_expired_personal_data()"));
+  });
+});
