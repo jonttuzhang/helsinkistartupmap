@@ -2,7 +2,7 @@
 
 ## Milestones
 - [x] 1. Map + Companies
-- [ ] 2. Jobs tab
+- [x] 2. Jobs tab (live API sync written; tested against fixtures only, APIs blocked here)
 - [ ] 3. Events tab
 - [ ] 4. List your company
 - [ ] 5. Admin

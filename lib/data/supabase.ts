@@ -43,8 +43,13 @@ export async function loadSupabaseData(): Promise<SiteData> {
   for (const j of jobList) totals[j.companyId] = (totals[j.companyId] ?? 0) + 1;
   const lastSeen = ((jobs.data ?? []) as { last_seen_at: string }[]).map((j) => j.last_seen_at).sort().at(-1) ?? null;
 
+  const companyRows = (companies.data ?? []) as CompanyRow[];
+  const jobBoards: Record<string, string> = {};
+  for (const r of companyRows) if (r.job_board_url) jobBoards[r.id] = r.job_board_url;
+
   return {
-    companies: ((companies.data ?? []) as CompanyRow[]).map(companyFromRow),
+    companies: companyRows.map(companyFromRow),
+    jobBoards,
     jobs: jobList,
     jobTotals: totals,
     events: ((events.data ?? []) as EventRow[]).map(eventFromRow),

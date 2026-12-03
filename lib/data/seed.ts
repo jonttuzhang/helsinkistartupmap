@@ -14,11 +14,12 @@ export function loadSeedData(): SiteData {
   const events = eventsFromSeed(eventsJson as SeedEvent[], companies);
   const jobsFile = jobsJson as JobsFile;
   const known = new Set(companies.map((c) => c.id));
-  const { jobs, totals } = flattenJobsFile(jobsFile);
+  const { jobs, totals, boards } = flattenJobsFile(jobsFile);
   return {
     companies,
     jobs: jobs.filter((j) => known.has(j.companyId)),
     jobTotals: Object.fromEntries(Object.entries(totals).filter(([id]) => known.has(id))),
+    jobBoards: Object.fromEntries(Object.entries(boards).filter(([id]) => known.has(id))),
     events,
     featured: [], // Featured cards only ever come from the database. Never invent sponsors.
     demo: true,

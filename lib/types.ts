@@ -79,6 +79,8 @@ export type SiteData = {
   jobs: Job[];
   /** Total open roles per company as reported by the job board (may exceed jobs listed). */
   jobTotals: Record<string, number>;
+  /** Public job-board page per company, for "See all roles". */
+  jobBoards: Record<string, string>;
   events: StartupEvent[];
   featured: Featured[];
   /** True when running on bundled seed data (no Supabase configured). */

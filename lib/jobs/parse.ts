@@ -195,14 +195,20 @@ export function jobsFileFromSnapshot(snapshot: SnapshotFile, generatedAt: string
 }
 
 /** Flatten a JobsFile into the jobs list + per-company totals used by the UI. */
-export function flattenJobsFile(file: JobsFile): { jobs: Job[]; totals: Record<string, number> } {
+export function flattenJobsFile(file: JobsFile): {
+  jobs: Job[];
+  totals: Record<string, number>;
+  boards: Record<string, string>;
+} {
   const jobs: Job[] = [];
   const totals: Record<string, number> = {};
+  const boards: Record<string, string> = {};
   for (const [id, c] of Object.entries(file.companies)) {
     jobs.push(...c.jobs);
     if (c.total > 0) totals[id] = c.total;
+    boards[id] = c.boardUrl;
   }
-  return { jobs, totals };
+  return { jobs, totals, boards };
 }
 
 function uniqueJoin(parts: string[]): string {

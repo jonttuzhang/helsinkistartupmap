@@ -17,6 +17,7 @@ export type CompanyRow = {
   is_hub: boolean;
   hub_id: string | null;
   logo_url: string | null;
+  job_board_url?: string | null;
 };
 
 export type JobRow = {

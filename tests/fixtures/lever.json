@@ -1,0 +1,49 @@
+[
+ {
+  "id": "d886a2eb-5ba0-4a3c-9e5e-414a4af47f9e",
+  "text": "Member of Technical Staff (Data Science)",
+  "hostedUrl": "https://jobs.lever.co/uprightproject/d886a2eb-5ba0-4a3c-9e5e-414a4af47f9e",
+  "categories": {
+   "location": "Helsinki, Uusimaa",
+   "team": "Engineering",
+   "allLocations": [
+    "Helsinki, Uusimaa"
+   ]
+  },
+  "workplaceType": "hybrid",
+  "country": "FI"
+ },
+ {
+  "id": "49a0f0c2-b90d-41de-875e-7ac072715ef6",
+  "text": "Member of Technical Staff (Software)",
+  "hostedUrl": "https://jobs.lever.co/uprightproject/49a0f0c2-b90d-41de-875e-7ac072715ef6",
+  "categories": {
+   "location": "Helsinki, Uusimaa",
+   "team": "Engineering",
+   "allLocations": [
+    "Helsinki, Uusimaa"
+   ]
+  },
+  "workplaceType": "hybrid",
+  "country": "FI"
+ },
+ {
+  "id": "fixture-nyc",
+  "text": "Test fixture role (New York)",
+  "hostedUrl": "https://jobs.lever.co/example/fixture-nyc",
+  "categories": {
+   "location": "New York"
+  },
+  "workplaceType": "onsite",
+  "country": "US"
+ },
+ {
+  "id": "fixture-remote-emea",
+  "text": "Test fixture role (Remote EMEA)",
+  "hostedUrl": "https://jobs.lever.co/example/fixture-remote-emea",
+  "categories": {
+   "location": "EMEA"
+  },
+  "workplaceType": "remote"
+ }
+]

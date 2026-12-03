@@ -1,0 +1,101 @@
+{
+ "apiVersion": "1",
+ "jobs": [
+  {
+   "id": "ced1857b-2a07-45ee-a8d7-aa784a275ba6",
+   "title": "Product Lead, Game Engine",
+   "department": "Games",
+   "team": null,
+   "location": "Helsinki",
+   "secondaryLocations": [],
+   "isRemote": false,
+   "workplaceType": "OnSite",
+   "isListed": true,
+   "jobUrl": "https://jobs.ashbyhq.com/supercell/ced1857b-2a07-45ee-a8d7-aa784a275ba6",
+   "address": {
+    "postalAddress": {
+     "addressLocality": "Helsinki",
+     "addressCountry": "Finland"
+    }
+   }
+  },
+  {
+   "id": "3e4ade1a-54e5-4776-9c83-e936b34ccd0f",
+   "title": "Product Marketing Manager, Brawl Stars",
+   "department": "Games",
+   "team": null,
+   "location": "Helsinki",
+   "secondaryLocations": [],
+   "isRemote": false,
+   "workplaceType": "OnSite",
+   "isListed": true,
+   "jobUrl": "https://jobs.ashbyhq.com/supercell/3e4ade1a-54e5-4776-9c83-e936b34ccd0f",
+   "address": {
+    "postalAddress": {
+     "addressLocality": "Helsinki",
+     "addressCountry": "Finland"
+    }
+   }
+  },
+  {
+   "id": "79044439-beb5-4f7a-9f71-f49d1d93022c",
+   "title": "Senior Software Engineer, Supercell ID (Client SDK)",
+   "department": "Games",
+   "team": null,
+   "location": "Helsinki",
+   "secondaryLocations": [],
+   "isRemote": false,
+   "workplaceType": "OnSite",
+   "isListed": true,
+   "jobUrl": "https://jobs.ashbyhq.com/supercell/79044439-beb5-4f7a-9f71-f49d1d93022c",
+   "address": {
+    "postalAddress": {
+     "addressLocality": "Helsinki",
+     "addressCountry": "Finland"
+    }
+   }
+  },
+  {
+   "id": "fixture-sf",
+   "title": "Test fixture role (San Francisco)",
+   "location": "San Francisco",
+   "isRemote": false,
+   "isListed": true,
+   "jobUrl": "https://jobs.ashbyhq.com/example/fixture-sf",
+   "address": {
+    "postalAddress": {
+     "addressLocality": "San Francisco",
+     "addressCountry": "United States"
+    }
+   }
+  },
+  {
+   "id": "fixture-remote-eu",
+   "title": "Test fixture role (Remote EU)",
+   "location": "Remote",
+   "secondaryLocations": [
+    {
+     "location": "Europe"
+    }
+   ],
+   "isRemote": true,
+   "isListed": true,
+   "jobUrl": "https://jobs.ashbyhq.com/example/fixture-remote-eu"
+  },
+  {
+   "id": "fixture-remote",
+   "title": "Test fixture role (Remote anywhere)",
+   "location": "Remote",
+   "isRemote": true,
+   "isListed": true,
+   "jobUrl": "https://jobs.ashbyhq.com/example/fixture-remote"
+  },
+  {
+   "id": "fixture-unlisted",
+   "title": "Test fixture role (unlisted)",
+   "location": "Helsinki",
+   "isListed": false,
+   "jobUrl": "https://jobs.ashbyhq.com/example/fixture-unlisted"
+  }
+ ]
+}

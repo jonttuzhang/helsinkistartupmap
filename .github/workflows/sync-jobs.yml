@@ -1,0 +1,51 @@
+name: Sync jobs
+
+# Pulls open roles from the public Ashby / Greenhouse / Lever boards every day.
+# - With the SUPABASE_SERVICE_ROLE_KEY secret (and NEXT_PUBLIC_SUPABASE_URL variable) set,
+#   it writes to Supabase and the site picks the roles up within 5 minutes.
+# - Without them it commits data/jobs.json, which triggers a redeploy on Vercel.
+on:
+  schedule:
+    - cron: "17 4 * * *" # 06:17 / 07:17 Helsinki time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-jobs
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Sync
+        run: pnpm sync:jobs
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - name: Commit data/jobs.json if it changed
+        run: |
+          if git diff --quiet -- data/jobs.json; then
+            echo "No changes."
+            exit 0
+          fi
+          # Ignore timestamp-only changes so we don't redeploy every day for nothing.
+          if [ "$(git diff -U0 -- data/jobs.json | grep -E '^[+-] ' | grep -vc generatedAt)" = "0" ]; then
+            echo "Only the timestamp changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/jobs.json
+          git commit -m "Sync jobs $(date -u +%Y-%m-%d)"
+          git push

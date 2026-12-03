@@ -1,0 +1,56 @@
+{
+ "jobs": [
+  {
+   "id": 8430322,
+   "title": "B2B Demand Generation Specialist - Finland",
+   "absolute_url": "https://job-boards.greenhouse.io/wolt/jobs/8430322",
+   "location": {
+    "name": "Helsinki, Finland"
+   },
+   "updated_at": "2026-12-01T10:00:00-05:00"
+  },
+  {
+   "id": 8395399,
+   "title": "Customer Support Associate",
+   "absolute_url": "https://job-boards.greenhouse.io/wolt/jobs/8395399",
+   "location": {
+    "name": "Helsinki, Finland; Turku, Finland"
+   },
+   "updated_at": "2026-12-01T10:00:00-05:00"
+  },
+  {
+   "id": 8417299,
+   "title": "DashOS Sales Manager",
+   "absolute_url": "https://job-boards.greenhouse.io/wolt/jobs/8417299",
+   "location": {
+    "name": "Helsinki, Finland"
+   },
+   "updated_at": "2026-12-01T10:00:00-05:00"
+  },
+  {
+   "id": 1,
+   "title": "Test fixture role (Berlin)",
+   "absolute_url": "https://job-boards.greenhouse.io/example/jobs/1",
+   "location": {
+    "name": "Berlin, Germany"
+   }
+  },
+  {
+   "id": 2,
+   "title": "Test fixture role (Stockholm office list)",
+   "absolute_url": "https://job-boards.greenhouse.io/example/jobs/2",
+   "location": {
+    "name": "Stockholm"
+   },
+   "offices": [
+    {
+     "name": "Helsinki",
+     "location": "Helsinki, Finland"
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "total": 5
+ }
+}

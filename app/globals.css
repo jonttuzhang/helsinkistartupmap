@@ -79,7 +79,7 @@ body {
 .skip-link {
   position: absolute;
   left: 8px;
-  top: -48px;
+  top: -200px;
   z-index: 100;
   padding: 8px 12px;
   border-radius: 8px;
