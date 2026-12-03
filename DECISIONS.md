@@ -64,3 +64,6 @@ Choices made on the owner's behalf during the overnight build. Newest at the bot
 ## After the milestones
 - **Company profile pages** at `/company/{id}` (static, revalidated every 5 min; new companies render on first visit). They hold the description, location, HSL directions, roles, events, residents (for hubs), the 4 nearest companies, and schema.org `Organization` JSON-LD. The sitemap lists these instead of `/?company=` links. The map card links to them ("Profile").
 - **HSL directions** link to the Journey Planner as `reittiopas.hsl.fi/reitti/-/{address}::{lat},{lon}` (origin left empty for the user to fill in). The URL format couldn't be checked from the sandbox: click one and confirm it opens with the destination filled in.
+- **Map density:** clusters hold until zoom 17 (`clusterMaxZoom: 16`), and the **selected company is drawn outside the clustered source**, so it's always visible however close its neighbours are. Companies at the exact same spot (within 12 m) get small pixel offsets around a circle. Marker names show as a label on hover/focus.
+- Clicking a marker that would end up under the card pans the map just enough to keep it visible, without changing zoom.
+- **Phones:** the company card and list are bottom sheets you can swipe down to close (the close button still works).

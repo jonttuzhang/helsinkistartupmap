@@ -383,3 +383,31 @@ body {
 .maplibregl-ctrl-bottom-right {
   bottom: 16px;
 }
+
+/* Name label under a marker on hover / keyboard focus. */
+.hsm-marker-wrap::after {
+  content: attr(data-name);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.hsm-marker-wrap:hover::after,
+.hsm-marker-wrap:focus-within::after,
+.hsm-marker-wrap:has([aria-pressed="true"])::after {
+  opacity: 1;
+}
+.hsm-marker-wrap:hover,
+.hsm-marker-wrap:focus-within {
+  z-index: 4;
+}

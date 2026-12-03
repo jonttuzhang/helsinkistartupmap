@@ -4,6 +4,7 @@ import type { Company } from "@/lib/types";
 import { distanceKm, type SortMode } from "@/lib/filters";
 import { CompanyLogo } from "../CompanyLogo";
 import { CloseIcon } from "../icons";
+import { useSwipeToClose } from "@/lib/use-swipe-close";
 
 export function CompanyList({
   companies,
@@ -24,13 +25,18 @@ export function CompanyList({
   onClose: () => void;
   onClear: () => void;
 }) {
+  const swipe = useSwipeToClose(onClose);
   return (
     <aside
       id="company-list"
+      data-sheet
       aria-label="Company list"
       className="panel pointer-events-auto absolute inset-x-0 bottom-0 z-30 flex max-h-[62%] flex-col rounded-b-none md:inset-x-auto md:bottom-3 md:left-3 md:top-16 md:max-h-none md:w-[380px] md:rounded-b-[20px]"
     >
-      <div className="flex items-center justify-between px-5 pb-2 pt-4">
+      <div className="flex justify-center pt-2 md:hidden" aria-hidden="true" {...swipe}>
+        <div className="h-1 w-10 rounded-full bg-border" />
+      </div>
+      <div className="flex items-center justify-between px-5 pb-2 pt-2 md:pt-4" {...swipe}>
         <h2 className="text-[15px] font-semibold" aria-live="polite">
           {companies.length} {companies.length === 1 ? "company" : "companies"}
         </h2>

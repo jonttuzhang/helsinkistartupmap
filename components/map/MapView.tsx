@@ -6,6 +6,7 @@ import type { Company } from "@/lib/types";
 import { config, HELSINKI_CENTER } from "@/lib/config";
 import { loadStyle, type Theme } from "@/lib/map/style";
 import { monogram, monogramColor } from "@/lib/text";
+import { overlapOffsets } from "@/lib/map/spread";
 
 type Props = {
   companies: Company[];
@@ -22,10 +23,10 @@ type Props = {
 const SOURCE = "companies";
 const HIT_LAYER = "hsm-companies";
 
-function toGeoJSON(companies: Company[]): GeoJSON.FeatureCollection<GeoJSON.Point> {
+function toGeoJSON(companies: Company[], excludeId: string | null = null): GeoJSON.FeatureCollection<GeoJSON.Point> {
   return {
     type: "FeatureCollection",
-    features: companies.map((c) => ({
+    features: companies.filter((c) => c.id !== excludeId).map((c) => ({
       type: "Feature",
       geometry: { type: "Point", coordinates: [c.lon, c.lat] },
       properties: { id: c.id },
@@ -42,6 +43,7 @@ export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterCh
   const mapRef = useRef<MlMap | null>(null);
   const markersRef = useRef(new Map<string, Marker>());
   const byIdRef = useRef(new Map<string, Company>());
+  const offsetsRef = useRef(new Map<string, [number, number]>());
   const propsRef = useRef({ selectedId, hiringIds, onSelect, onCenterChange, companies });
   const [tilesOk, setTilesOk] = useState(true);
   const [ready, setReady] = useState(false);
@@ -51,6 +53,7 @@ export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterCh
   useEffect(() => {
     propsRef.current = { selectedId, hiringIds, onSelect, onCenterChange, companies };
     byIdRef.current = new Map(companies.map((c) => [c.id, c]));
+    offsetsRef.current = overlapOffsets(companies);
   });
 
   /* ---------- create the map once ---------- */
@@ -90,10 +93,11 @@ export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterCh
         if (!map.getSource(SOURCE)) {
           map.addSource(SOURCE, {
             type: "geojson",
-            data: toGeoJSON(propsRef.current.companies),
+            data: toGeoJSON(propsRef.current.companies, propsRef.current.selectedId),
             cluster: true,
             clusterRadius: 44,
-            clusterMaxZoom: 14,
+            // Close neighbours stay grouped until zoom 17; the selected company is never clustered.
+            clusterMaxZoom: 16,
           });
         }
         // Invisible layer: makes MapLibre tile the source so we can read clusters for HTML markers.
@@ -127,14 +131,36 @@ export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterCh
                 })
               : companyElement(byIdRef.current.get(props.id!), () => propsRef.current.onSelect(props.id!));
             if (!el) continue;
-            const created = new maplibregl.Marker({ element: el }).setLngLat(coords).addTo(map);
+            const offset = props.cluster ? undefined : offsetsRef.current.get(props.id!);
+            const created = new maplibregl.Marker({ element: el, offset }).setLngLat(coords).addTo(map);
             markers.set(key, created);
             marker = created;
           }
           if (!props.cluster) {
+            // Offsets depend on which companies are visible, so refresh them on every sync.
+            marker.setOffset(offsetsRef.current.get(props.id!) ?? [0, 0]);
             const btn = marker.getElement().querySelector("button");
             btn?.setAttribute("aria-pressed", String(props.id === sel));
             marker.getElement().querySelector(".hiring-dot")?.toggleAttribute("hidden", !hiring.has(props.id!));
+          }
+        }
+        // The selected company is kept out of the clustered source; draw it on its own.
+        const selected = sel ? byIdRef.current.get(sel) : undefined;
+        if (selected && propsRef.current.companies.some((c) => c.id === sel)) {
+          const key = `company:${sel}`;
+          seen.add(key);
+          let marker = markers.get(key);
+          if (!marker) {
+            const el = companyElement(selected, () => propsRef.current.onSelect(selected.id));
+            if (el) {
+              marker = new maplibregl.Marker({ element: el }).setLngLat([selected.lon, selected.lat]).addTo(map);
+              markers.set(key, marker);
+            }
+          }
+          if (marker) {
+            marker.setOffset(offsetsRef.current.get(selected.id) ?? [0, 0]);
+            marker.getElement().querySelector("button")?.setAttribute("aria-pressed", "true");
+            marker.getElement().querySelector(".hiring-dot")?.toggleAttribute("hidden", !hiring.has(selected.id));
           }
         }
         for (const [key, m] of markers) {
@@ -197,14 +223,38 @@ export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterCh
     if (!map || !ready) return;
     const src = map.getSource(SOURCE) as GeoJSONSource | undefined;
     // Drop company markers so they are rebuilt with fresh data (logos, names).
-    src?.setData(toGeoJSON(companies));
-  }, [companies, ready]);
+    src?.setData(toGeoJSON(companies, selectedId));
+  }, [companies, selectedId, ready]);
 
   /* ---------- selection highlight ---------- */
   useEffect(() => {
     const map = mapRef.current as (MlMap & { __sync?: () => void }) | null;
     map?.__sync?.();
   }, [selectedId, hiringIds, ready]);
+
+  /* ---------- keep a clicked company out from under the card ---------- */
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready || !selectedId) return;
+    const c = byIdRef.current.get(selectedId);
+    if (!c) return;
+    const el = map.getContainer();
+    const phone = window.matchMedia("(max-width: 767px)").matches;
+    const pt = map.project([c.lon, c.lat]);
+    // Visible area not covered by the card (right panel on desktop, bottom sheet on phones).
+    const box = phone
+      ? { left: 0, right: el.clientWidth, top: 60, bottom: el.clientHeight * 0.4 }
+      : { left: (padding?.left ?? 24) + 10, right: el.clientWidth - 410, top: 70, bottom: el.clientHeight - 20 };
+    if (pt.x >= box.left && pt.x <= box.right && pt.y >= box.top && pt.y <= box.bottom) return;
+    map.easeTo({
+      center: [c.lon, c.lat],
+      padding: phone
+        ? { top: 60, bottom: Math.round(el.clientHeight * 0.6), left: 0, right: 0 }
+        : { top: 70, bottom: 20, left: box.left, right: 410 },
+      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the selection changes
+  }, [selectedId, ready]);
 
   /* ---------- fly to selection ---------- */
   useEffect(() => {
@@ -246,6 +296,7 @@ function companyElement(c: Company | undefined, onClick: () => void): HTMLElemen
   if (!c) return null;
   const wrap = document.createElement("div");
   wrap.className = "hsm-marker-wrap";
+  wrap.dataset.name = c.name; // shown as a label on hover/focus (CSS)
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = `hsm-marker${c.isHub ? " is-hub" : ""}`;
