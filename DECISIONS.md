@@ -41,3 +41,11 @@ Choices made on the owner's behalf during the overnight build. Newest at the bot
 - **Spam**: a hidden honeypot field (`fax`). If it's filled in, the form pretends to succeed. No CAPTCHA (it would need a third-party script).
 - **Newsletter duplicates** return success, so the form never reveals whether an email is already subscribed.
 - `supabase/seed.sql` is generated (`pnpm build:seed`) and a test fails if the committed file is stale.
+
+## Admin
+- **`/admin` is a client-side app** using supabase-js in the browser (session in localStorage under `hsm-admin-auth`). Every write goes straight to Supabase with the admin's own token, so **RLS is the only gatekeeper**: no service key on the web server.
+- **Sign-in** is an email link or 6-digit code (`signInWithOtp` with `shouldCreateUser: false`), so only users you create in the Supabase dashboard can request one, and only those in `admins` see anything.
+- **Geocoding happens on approval**, via `/api/admin/geocode`, which checks the caller is an admin, then calls Nominatim (Finland only, `GEOCODER_URL` configurable). The result is flagged if it lands outside Helsinki/Espoo/Vantaa. If geocoding fails, the admin types coordinates.
+- Approving copies the logo from the private bucket to the public `logos` bucket as `{company id}.{ext}`.
+- Self-submitted companies start `verified: true` (the company wrote its own stage and description). The admin can untick it.
+- Hiding a company sets `status = 'hidden'` instead of deleting it.

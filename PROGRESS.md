@@ -5,7 +5,7 @@
 - [x] 2. Jobs tab (live API sync written; tested against fixtures only, APIs blocked here)
 - [x] 3. Events tab
 - [x] 4. List your company (form + Supabase schema/RLS; geocoding happens on approval in admin)
-- [ ] 5. Admin
+- [x] 5. Admin (built; not run against a live Supabase: no project or network here)
 - [ ] 6. Newsletter
 - [ ] 7. Polish
 

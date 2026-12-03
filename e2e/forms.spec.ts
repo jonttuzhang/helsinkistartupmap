@@ -24,3 +24,8 @@ test.describe("list your company", () => {
     await expect(page.getByTestId("demo-notice")).toContainText("Demo mode: not saved");
   });
 });
+
+test("admin explains it needs Supabase in demo mode", async ({ page }) => {
+  await page.goto("/admin");
+  await expect(page.getByTestId("admin-demo")).toContainText("Admin needs Supabase");
+});
