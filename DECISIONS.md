@@ -33,3 +33,11 @@ Choices made on the owner's behalf during the overnight build. Newest at the bot
 - **Location rule**: keep a role if any location mentions Helsinki/Espoo/Vantaa (also Swedish names), Uusimaa or Finland, or if it's remote **and** mentions Europe/EMEA/EU/Nordics. A bare "Remote" is dropped because it's usually US-only.
 - Roles that disappear from a board are marked `is_open = false` in Supabase rather than deleted.
 - The snapshot lists up to 8 roles per company but reports the board's total; the UI shows the total and links to the full board.
+
+## Database & forms
+- **Migrations** live in `supabase/migrations/` (schema, RLS, storage). They are tested in CI with **PGlite** (Postgres in WASM) plus a small stand-in for Supabase's `auth`/`storage` schemas (`tests/sql.test.ts`): anon can read approved rows and insert submissions/signups; it cannot read them back, set `status`, confirm a signup or touch other tables.
+- **Column-level grants** on the two public insert tables: the forms can only set user-facing columns, never `status`, `confirm_token` or review fields.
+- **Logos**: PNG/JPEG/WebP up to 1 MB, checked by magic bytes (not the browser's MIME type). SVG is refused because it can carry scripts. Uploads go to a private `submission-logos` bucket under `pending/`; approved logos go to the public `logos` bucket.
+- **Spam**: a hidden honeypot field (`fax`). If it's filled in, the form pretends to succeed. No CAPTCHA (it would need a third-party script).
+- **Newsletter duplicates** return success, so the form never reveals whether an email is already subscribed.
+- `supabase/seed.sql` is generated (`pnpm build:seed`) and a test fails if the committed file is stale.
