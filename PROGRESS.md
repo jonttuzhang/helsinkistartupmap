@@ -6,7 +6,7 @@
 - Full-screen MapLibre map with logo markers, clusters, the filter chips from the brief (Hiring, All, Stage, Sector, Has events, Hub residents, Co-working), Sort (Nearest/A–Z/Newest), search, list view, company cards, Featured row (empty by default), light/dark theme, and shareable URLs (`/?company=supercell`, `/?sector=AI&hiring=1`). Phones get bottom sheets you can swipe down to close.
 - `/jobs` (176 roles at 10 companies, from the 3 Dec snapshot), `/events` (25 events, type filters, Free tags, .ics and Google Calendar), `/company/{id}` profile pages, `/submit`, `/newsletter`, `/admin`, `/about`, `/privacy`, sitemap, robots, OG image, 404.
 - Supabase schema + RLS + storage migrations, generated `seed.sql`, and a daily GitHub Action for jobs.
-- **114 unit tests** (including RLS tests that run the real migrations in PGlite) and **40 Playwright tests** (20 scenarios × desktop and phone). `pnpm lint`, `typecheck`, `test` and `build` all pass.
+- **117 unit tests** (including RLS tests that run the real migrations in PGlite) and **44 Playwright tests** (22 scenarios × desktop and phone). `pnpm lint`, `typecheck`, `test` and `build` all pass.
 
 **Check first.** None of these could be checked here, because the sandbox only reached npm:
 1. **The real map.** Run `pnpm dev` and look at the tiles, the metro (orange) and tram (green) lines, and the 3D buildings at zoom 15+ in both themes. Here the map showed only a blank base with markers. If OpenFreeMap's `dark` style looks rough, swap `NEXT_PUBLIC_MAP_STYLE_DARK` (see README).
@@ -34,6 +34,7 @@ The `overnight-build` branch is the only branch (the repo was empty). Create `ma
 - Company profile pages `/company/{id}` with roles, events, nearby companies, HSL directions and JSON-LD; the sitemap lists them.
 - Marker name labels on hover/focus, selected company never hidden in a cluster, co-located markers fanned out, swipe-to-close sheets.
 - Static HTML contains the full lists (SSR fallbacks), for SEO and no layout shift.
+- An independent code review found no critical security holes; its 9 findings (fly-to race, ICS escaping, approve-flow logo overwrite, job-sync robustness, pagination, hidden-company leaks) are fixed or documented in DECISIONS.md.
 
 ## Lighthouse (mobile, in the sandbox)
 | Page | Perf | A11y | Best practices | SEO |
