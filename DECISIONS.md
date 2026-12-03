@@ -67,3 +67,4 @@ Choices made on the owner's behalf during the overnight build. Newest at the bot
 - **Map density:** clusters hold until zoom 17 (`clusterMaxZoom: 16`), and the **selected company is drawn outside the clustered source**, so it's always visible however close its neighbours are. Companies at the exact same spot (within 12 m) get small pixel offsets around a circle. Marker names show as a label on hover/focus.
 - Clicking a marker that would end up under the card pans the map just enough to keep it visible, without changing zoom.
 - **Phones:** the company card and list are bottom sheets you can swipe down to close (the close button still works).
+- **Security headers** in `next.config.ts`: nosniff, strict referrer, no framing, and geolocation limited to this origin. HSTS is left to Vercel (which sends it by default). Add `preload` only once you are sure about HTTPS on every subdomain.

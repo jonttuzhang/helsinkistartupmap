@@ -1,6 +1,7 @@
 import { getSiteData } from "@/lib/data";
 import { buildIcs } from "@/lib/ics";
 import { config } from "@/lib/config";
+import { helsinkiToday } from "@/lib/events";
 
 export const revalidate = 300;
 
@@ -8,7 +9,7 @@ export const revalidate = 300;
 export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
   const { events } = await getSiteData();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = helsinkiToday(); // event dates are Helsinki calendar dates
   const selected = id === "all" ? events.filter((e) => e.date >= today) : events.filter((e) => e.id === id);
   if (selected.length === 0) return new Response("Event not found", { status: 404 });
   const body = buildIcs(selected, { domain: new URL(config.siteUrl).hostname });
