@@ -63,7 +63,7 @@ export default function PrivacyPage() {
       </p>
       <p>
         <strong>Why:</strong> to send the newsletter you asked for (legal basis: consent). Unsubscribe at any time with the link in every email
-        or by writing to us. We delete unconfirmed signups after 12 months.
+        or by writing to us. We delete unconfirmed signups after 12 months, and your address 30 days after you unsubscribe.
       </p>
 
       <h2>Where it&apos;s stored</h2>

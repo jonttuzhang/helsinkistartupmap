@@ -89,6 +89,12 @@ If Playwright has no browser yet: `pnpm exec playwright install chromium`.
      ```
    - Go to `/admin` and sign in.
 
+6. **Schedule the data-retention cleanup** promised in the privacy notice. In **Database → Extensions**, enable `pg_cron`, then run:
+   ```sql
+   select cron.schedule('hsm-retention', '23 3 * * *', $$select public.purge_expired_personal_data()$$);
+   ```
+   It deletes rejected submissions and unconfirmed newsletter signups after 12 months, and unsubscribed addresses after 30 days.
+
 Restart `pnpm dev`. The map now reads from Supabase, forms save, and `/admin` works.
 
 **What the database allows** (see `supabase/migrations/20261203000002_rls.sql`, tested in `tests/sql.test.ts`):

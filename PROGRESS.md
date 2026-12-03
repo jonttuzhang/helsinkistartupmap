@@ -6,7 +6,7 @@
 - Full-screen MapLibre map with logo markers, clusters, the filter chips from the brief (Hiring, All, Stage, Sector, Has events, Hub residents, Co-working), Sort (Nearest/A–Z/Newest), search, list view, company cards, Featured row (empty by default), light/dark theme, and shareable URLs (`/?company=supercell`, `/?sector=AI&hiring=1`). Phones get bottom sheets you can swipe down to close.
 - `/jobs` (176 roles at 10 companies, from the 3 Dec snapshot), `/events` (25 events, type filters, Free tags, .ics and Google Calendar), `/company/{id}` profile pages, `/submit`, `/newsletter`, `/admin`, `/about`, `/privacy`, sitemap, robots, OG image, 404.
 - Supabase schema + RLS + storage migrations, generated `seed.sql`, and a daily GitHub Action for jobs.
-- **117 unit tests** (including RLS tests that run the real migrations in PGlite) and **44 Playwright tests** (22 scenarios × desktop and phone). `pnpm lint`, `typecheck`, `test` and `build` all pass.
+- **160 unit tests** (incl. WCAG contrast checks of every text colour) (including RLS tests that run the real migrations in PGlite) and **88 Playwright tests** (desktop + phone, incl. axe WCAG 2.1 AA scans of every page in both themes). `pnpm lint`, `typecheck`, `test` and `build` all pass.
 
 **Check first.** None of these could be checked here, because the sandbox only reached npm:
 1. **The real map.** Run `pnpm dev` and look at the tiles, the metro (orange) and tram (green) lines, and the 3D buildings at zoom 15+ in both themes. Here the map showed only a blank base with markers. If OpenFreeMap's `dark` style looks rough, swap `NEXT_PUBLIC_MAP_STYLE_DARK` (see README).
@@ -56,6 +56,6 @@ The sandbox only reached the npm registry. These were unreachable, so they were 
 
 ## Half-done / known gaps
 - Newsletter confirmation emails are not sent (fields are ready: `confirm_token`, `confirm_sent_at`, `confirmed_at`).
-- Retention periods in the privacy notice (12 months for rejected submissions and unconfirmed signups) aren't enforced automatically yet.
+- Retention cleanup exists (`purge_expired_personal_data()`, tested) but must be scheduled with pg_cron once Supabase is set up (README step 6).
 - Events are static seed data; only jobs sync automatically.
 - The privacy notice names "Helsinki Startup Map" as controller: replace with the legal entity, and create the contact mailbox (`NEXT_PUBLIC_CONTACT_EMAIL`).
