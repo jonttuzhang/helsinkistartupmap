@@ -6,7 +6,10 @@
 - Full-screen MapLibre map with logo markers, clusters, the filter chips from the brief (Hiring, All, Stage, Sector, Has events, Hub residents, Co-working), Sort (Nearest/A–Z/Newest), search, list view, company cards, Featured row (empty by default), light/dark theme, and shareable URLs (`/?company=supercell`, `/?sector=AI&hiring=1`). Phones get bottom sheets you can swipe down to close.
 - `/jobs` (176 roles at 10 companies, from the 3 Dec snapshot), `/events` (25 events, type filters, Free tags, .ics and Google Calendar), `/company/{id}` profile pages, `/submit`, `/newsletter`, `/admin`, `/about`, `/privacy`, sitemap, robots, OG image, 404.
 - Supabase schema + RLS + storage migrations, generated `seed.sql`, and a daily GitHub Action for jobs.
-- **160 unit tests** (incl. WCAG contrast checks of every text colour) (including RLS tests that run the real migrations in PGlite) and **88 Playwright tests** (desktop + phone, incl. axe WCAG 2.1 AA scans of every page in both themes). `pnpm lint`, `typecheck`, `test` and `build` all pass.
+- **160 unit tests**, including RLS tests that run the real migrations in PGlite and WCAG contrast checks of every text colour.
+- **88 Playwright tests** on desktop and phone, including axe WCAG 2.1 AA scans of every page in both themes.
+- `pnpm lint`, `typecheck`, `test` and `build` all pass.
+- Per-company share images, Event and Organization structured data, and a tested GDPR retention function.
 
 **Check first.** None of these could be checked here, because the sandbox only reached npm:
 1. **The real map.** Run `pnpm dev` and look at the tiles, the metro (orange) and tram (green) lines, and the 3D buildings at zoom 15+ in both themes. Here the map showed only a blank base with markers. If OpenFreeMap's `dark` style looks rough, swap `NEXT_PUBLIC_MAP_STYLE_DARK` (see README).
