@@ -4,6 +4,7 @@ import "./globals.css";
 import { config } from "@/lib/config";
 import { themeScript } from "@/lib/theme-script";
 import { TopBar } from "@/components/TopBar";
+import { Footer } from "@/components/Footer";
 
 const description =
   "An interactive map of Helsinki-area startups, their open jobs and upcoming startup events.";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <TopBar />
         <main id="main">{children}</main>
+        <Footer />
       </body>
     </html>
   );

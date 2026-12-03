@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getSiteData } from "@/lib/data";
-import { JobsView } from "@/components/jobs/JobsView";
+import { JobsView, JobsViewLive } from "@/components/jobs/JobsView";
 
 export const revalidate = 300;
 
@@ -15,9 +15,11 @@ export default async function JobsPage() {
   const data = await getSiteData();
   const ids = new Set(data.jobs.map((j) => j.companyId));
   const companies = data.companies.filter((c) => ids.has(c.id));
+  const props = { jobs: data.jobs, companies, jobTotals: data.jobTotals, jobBoards: data.jobBoards, updatedAt: data.jobsUpdatedAt };
+  // The fallback is the unfiltered list, so the static HTML has every role in it.
   return (
-    <Suspense>
-      <JobsView jobs={data.jobs} companies={companies} jobTotals={data.jobTotals} jobBoards={data.jobBoards} updatedAt={data.jobsUpdatedAt} />
+    <Suspense fallback={<JobsView {...props} />}>
+      <JobsViewLive {...props} />
     </Suspense>
   );
 }

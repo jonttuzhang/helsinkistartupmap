@@ -340,3 +340,41 @@ body {
     box-shadow: var(--shadow);
   }
 }
+
+/* ---------- Long-form pages ---------- */
+.prose-hsm {
+  font-size: 16px;
+  line-height: 1.65;
+}
+.prose-hsm h2 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.prose-hsm p,
+.prose-hsm ul {
+  margin: 0.75rem 0;
+}
+.prose-hsm ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.prose-hsm li {
+  margin: 0.35rem 0;
+}
+.prose-hsm a {
+  color: var(--sea);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-hsm strong {
+  font-weight: 600;
+}
+.map-attribution a:hover {
+  color: var(--text);
+}
+/* Keep MapLibre's zoom buttons clear of our attribution line. */
+.maplibregl-ctrl-bottom-right {
+  bottom: 16px;
+}

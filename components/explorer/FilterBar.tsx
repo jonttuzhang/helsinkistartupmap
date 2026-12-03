@@ -88,7 +88,7 @@ export function FilterBar({
         type="button"
         onClick={onToggleList}
         aria-pressed={listOpen}
-        aria-controls="company-list"
+        aria-controls={listOpen ? "company-list" : undefined}
         className="chip pointer-events-auto shrink-0"
       >
         {listOpen ? <MapIcon /> : <ListIcon />}

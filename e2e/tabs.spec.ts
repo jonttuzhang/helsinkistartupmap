@@ -55,3 +55,31 @@ test.describe("events", () => {
     expect(download.suggestedFilename()).toMatch(/\.ics$/);
   });
 });
+
+test.describe("static pages", () => {
+  test("about credits the data sources and the inspiration", async ({ page }) => {
+    await page.goto("/about");
+    for (const text of ["PRH", "OpenStreetMap", "OpenFreeMap", "foundercal", "London Startup Map"]) {
+      await expect(page.getByRole("main")).toContainText(text);
+    }
+  });
+
+  test("privacy explains deletion requests", async ({ page }) => {
+    await page.goto("/privacy");
+    await expect(page.getByRole("heading", { name: "Your rights" })).toBeVisible();
+    await expect(page.getByRole("main")).toContainText("delete");
+  });
+
+  test("sitemap and robots are served", async ({ request }) => {
+    const sitemap = await request.get("/sitemap.xml");
+    expect(sitemap.ok()).toBe(true);
+    expect(await sitemap.text()).toContain("/?company=supercell");
+    expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /admin");
+  });
+
+  test("unknown pages show a friendly 404", async ({ page }) => {
+    const res = await page.goto("/nope");
+    expect(res?.status()).toBe(404);
+    await expect(page.getByRole("heading", { name: /isn.t on the map/ })).toBeVisible();
+  });
+});

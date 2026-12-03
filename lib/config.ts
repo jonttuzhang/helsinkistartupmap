@@ -8,6 +8,8 @@ const OPENFREEMAP = "https://tiles.openfreemap.org/styles";
 
 export const config = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://helsinkistartupmap.fi",
+  /** Shown on /about and /privacy for corrections and data requests. Set up this mailbox! */
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@helsinkistartupmap.fi",
   supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
   supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
   mapStyleLight: process.env.NEXT_PUBLIC_MAP_STYLE_LIGHT ?? `${OPENFREEMAP}/positron`,

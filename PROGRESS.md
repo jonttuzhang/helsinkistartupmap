@@ -7,7 +7,7 @@
 - [x] 4. List your company (form + Supabase schema/RLS; geocoding happens on approval in admin)
 - [x] 5. Admin (built; not run against a live Supabase: no project or network here)
 - [x] 6. Newsletter (stores signups with confirm_token; no sending built)
-- [ ] 7. Polish
+- [x] 7. Polish (SEO metadata, OG image, sitemap, robots, /about, /privacy, 404, footer, Lighthouse pass)
 
 ## Blocked tonight (sandbox network)
 The sandbox only reaches the npm registry. These were unreachable, so they are built against fallbacks:

@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import type { Company, Job } from "@/lib/types";
 import { filterJobs, groupJobs } from "@/lib/jobs/view";
-import { useReplaceParams } from "@/lib/use-url";
+import { useSearchParams } from "next/navigation";
+import { NO_PARAMS, replaceParams as replace, type ParamsLike } from "@/lib/use-url";
 import { CompanyLogo } from "../CompanyLogo";
 import { ExternalIcon, PinIcon } from "../icons";
 
@@ -15,15 +15,15 @@ export function JobsView({
   jobTotals,
   jobBoards,
   updatedAt,
+  params = NO_PARAMS,
 }: {
+  params?: ParamsLike;
   jobs: Job[];
   companies: Company[];
   jobTotals: Record<string, number>;
   jobBoards: Record<string, string>;
   updatedAt: string | null;
 }) {
-  const params = useSearchParams();
-  const replace = useReplaceParams();
   const q = params.get("q") ?? "";
   const companyId = params.get("company");
   const byId = useMemo(() => new Map(companies.map((c) => [c.id, c])), [companies]);
@@ -134,4 +134,9 @@ export function JobsView({
 
 function formatUpdated(iso: string): string {
   return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Helsinki" }).format(new Date(iso));
+}
+
+/** JobsView bound to the live URL (rendered inside Suspense; the static fallback is plain JobsView). */
+export function JobsViewLive(props: Omit<React.ComponentProps<typeof JobsView>, "params">) {
+  return <JobsView {...props} params={useSearchParams()} />;
 }

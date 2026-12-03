@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Company, Featured, StartupEvent } from "@/lib/types";
 import {
@@ -14,6 +13,8 @@ import {
   type Filters,
 } from "@/lib/filters";
 import { parseMapState, serializeMapState, type MapUrlState } from "@/lib/url-state";
+import { useSearchParams } from "next/navigation";
+import { NO_PARAMS, type ParamsLike } from "@/lib/use-url";
 import { HELSINKI_CENTER } from "@/lib/config";
 import { FilterBar } from "./FilterBar";
 import { CompanyList } from "./CompanyList";
@@ -33,8 +34,7 @@ export type ExplorerProps = {
   featured: Featured[];
 };
 
-export function Explorer({ companies, jobTotals, events, featured }: ExplorerProps) {
-  const params = useSearchParams();
+export function Explorer({ companies, jobTotals, events, featured, params = NO_PARAMS }: ExplorerProps & { params?: ParamsLike }) {
   const state = useMemo(() => parseMapState(params), [params]);
   const [origin, setOrigin] = useState<{ lat: number; lon: number }>({ lat: HELSINKI_CENTER[1], lon: HELSINKI_CENTER[0] });
   const [userLocated, setUserLocated] = useState(false);
@@ -127,7 +127,7 @@ export function Explorer({ companies, jobTotals, events, featured }: ExplorerPro
   );
 
   return (
-    <div className="relative h-[calc(100dvh-6.5rem)] overflow-hidden md:h-[calc(100dvh-3.5rem)]">
+    <div className="absolute inset-0">
       <h1 className="sr-only">Helsinki startups on a map</h1>
       <MapView
         companies={visible}
@@ -197,4 +197,9 @@ function countBy(list: Company[], key: "sector" | "stage"): Record<string, numbe
   const out: Record<string, number> = {};
   for (const c of list) out[c[key]] = (out[c[key]] ?? 0) + 1;
   return out;
+}
+
+/** Explorer bound to the live URL (inside Suspense; the static fallback is plain Explorer). */
+export function ExplorerLive(props: ExplorerProps) {
+  return <Explorer {...props} params={useSearchParams()} />;
 }

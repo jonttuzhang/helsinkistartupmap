@@ -1,18 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import type { StartupEvent } from "@/lib/types";
 import { formatEventDate, groupEventsByDate } from "@/lib/events";
 import { eventTypes, filterEvents, monthLabel } from "@/lib/events-view";
 import { googleCalendarUrl } from "@/lib/ics";
-import { useReplaceParams } from "@/lib/use-url";
+import { useSearchParams } from "next/navigation";
+import { NO_PARAMS, replaceParams as replace, type ParamsLike } from "@/lib/use-url";
 import { CalendarIcon, ExternalIcon, PinIcon } from "../icons";
 
-export function EventsView({ events, companies }: { events: StartupEvent[]; companies: { id: string; name: string }[] }) {
-  const params = useSearchParams();
-  const replace = useReplaceParams();
+export function EventsView({
+  events,
+  companies,
+  params = NO_PARAMS,
+}: {
+  events: StartupEvent[];
+  companies: { id: string; name: string }[];
+  params?: ParamsLike;
+}) {
   const q = params.get("q") ?? "";
   const type = params.get("type");
   const free = params.get("free") === "1";
@@ -141,4 +147,9 @@ export function EventsView({ events, companies }: { events: StartupEvent[]; comp
       </p>
     </div>
   );
+}
+
+/** EventsView bound to the live URL (rendered inside Suspense; the static fallback is plain EventsView). */
+export function EventsViewLive(props: Omit<React.ComponentProps<typeof EventsView>, "params">) {
+  return <EventsView {...props} params={useSearchParams()} />;
 }

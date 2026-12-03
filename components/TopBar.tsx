@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
-import { useReplaceParams } from "@/lib/use-url";
+import { replaceParams } from "@/lib/use-url";
 import { CloseIcon, InfoIcon, LogoMark, MenuIcon, SearchIcon } from "./icons";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -49,7 +49,6 @@ function SearchField() {
   const pathname = usePathname();
   const params = useSearchParams();
   const router = useRouter();
-  const replace = useReplaceParams();
   const inline = pathname in SEARCHABLE;
   const urlQ = inline ? (params.get("q") ?? "") : "";
   const [value, setValue] = useState(urlQ);
@@ -77,7 +76,7 @@ function SearchField() {
 
   const onChange = (v: string) => {
     setValue(v);
-    if (inline) replace({ q: v || null });
+    if (inline) replaceParams({ q: v || null });
   };
 
   return (

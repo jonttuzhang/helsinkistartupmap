@@ -49,3 +49,14 @@ Choices made on the owner's behalf during the overnight build. Newest at the bot
 - Approving copies the logo from the private bucket to the public `logos` bucket as `{company id}.{ext}`.
 - Self-submitted companies start `verified: true` (the company wrote its own stage and description). The admin can untick it.
 - Hiding a company sets `status = 'hidden'` instead of deleting it.
+
+## Polish
+- **Contact email** defaults to `hello@helsinkistartupmap.fi` (`NEXT_PUBLIC_CONTACT_EMAIL`). That mailbox must exist before launch: the privacy notice promises replies to deletion requests.
+- **Privacy notice**: controller named as "Helsinki Startup Map"; replace with the legal person/company running the site. Retention periods (rejected submissions and unconfirmed signups deleted within 12 months) are proposals: enforce them with a scheduled SQL job or by hand.
+- **No analytics.** If you want numbers later, use a cookieless, EU-hosted tool (e.g. Plausible or self-hosted Umami) and mention it in the privacy notice. Vercel's own request logs already show traffic.
+- **SSR for SEO and layout**: pages read the query string on the client (`useSearchParams`), which Next renders client-only on static pages. Each page renders its unfiltered view as the Suspense fallback, so the static HTML contains every company chip, job and event, and nothing jumps on load (CLS dropped from 0.146 to 0.055 on /jobs and /events).
+- **Map attribution** is our own server-rendered line (bottom right), not MapLibre's control, so it's visible before the map loads and is never collapsed. Its text comes from `NEXT_PUBLIC_MAP_ATTRIBUTION`.
+- **MapLibre starts on idle** (after the first paint) to keep the page responsive while loading.
+- **Sitemap** lists the content pages and every `/?company=` deep link.
+- **Markers**: the company name is visually hidden text inside the button (not `aria-label`), so screen readers and voice control both get the full name.
+- **Lighthouse (mobile, in the sandbox):** /jobs 97, /events 95, /about 96 performance; 100 accessibility and SEO everywhere. The map page scores ~66: MapLibre's JS (~300 KB gz) and, here only, a "tiles could not be loaded" notice becoming the LCP element. Re-run on the deployed site.

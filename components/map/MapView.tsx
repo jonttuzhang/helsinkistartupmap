@@ -60,6 +60,11 @@ export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterCh
     const markers = markersRef.current;
 
     (async () => {
+      // Let the page paint and hydrate first: MapLibre's startup is the heaviest work on the page.
+      await new Promise<void>((resolve) =>
+        "requestIdleCallback" in window ? window.requestIdleCallback(() => resolve(), { timeout: 1200 }) : setTimeout(resolve, 150),
+      );
+      if (cancelled) return;
       const maplibregl = await import("maplibre-gl");
       maplibregl.setWorkerUrl(`/vendor/maplibre-gl-worker.mjs?v=${maplibregl.getVersion()}`);
       const theme = currentTheme();
@@ -74,7 +79,8 @@ export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterCh
         minZoom: 8,
         maxZoom: 19,
         maxPitch: 60,
-        attributionControl: { compact: true, customAttribution: config.mapAttribution },
+        // Attribution is server-rendered by app/page.tsx so it shows before the map loads.
+        attributionControl: false,
         cooperativeGestures: false,
       });
       mapRef.current = map;
@@ -244,8 +250,12 @@ function companyElement(c: Company | undefined, onClick: () => void): HTMLElemen
   btn.type = "button";
   btn.className = `hsm-marker${c.isHub ? " is-hub" : ""}`;
   btn.dataset.companyId = c.id;
-  btn.setAttribute("aria-label", c.name);
   btn.title = c.name;
+  // Name as visually hidden text (not aria-label), so the accessible name contains the visible monogram's context.
+  const name = document.createElement("span");
+  name.className = "sr-only";
+  name.textContent = c.name;
+  btn.appendChild(name);
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
     onClick();
@@ -253,6 +263,7 @@ function companyElement(c: Company | undefined, onClick: () => void): HTMLElemen
   const mono = () => {
     const span = document.createElement("span");
     span.className = "mono";
+    span.setAttribute("aria-hidden", "true"); // the button's aria-label carries the full name
     span.style.background = monogramColor(c.id);
     span.textContent = monogram(c.name);
     return span;
