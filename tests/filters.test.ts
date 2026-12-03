@@ -97,11 +97,12 @@ describe("URL state", () => {
     expect(s.sector).toBe("AI");
     expect(s.hiring).toBe(true);
     expect(s.company).toBe("supercell");
-    expect(s.sort).toBe("az");
+    expect(s.sort).toBe("nearest");
   });
 
   it("ignores unknown sort values", () => {
-    expect(parseMapState(new URLSearchParams("sort=bogus")).sort).toBe("az");
+    expect(parseMapState(new URLSearchParams("sort=bogus")).sort).toBe("nearest");
+    expect(serializeMapState(parseMapState(new URLSearchParams("sort=az")))).toBe("?sort=az");
   });
 
   it("round-trips and omits defaults", () => {

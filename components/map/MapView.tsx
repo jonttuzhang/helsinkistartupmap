@@ -14,6 +14,8 @@ type Props = {
   hiringIds: ReadonlySet<string>;
   onSelect: (id: string) => void;
   onCenterChange?: (center: { lat: number; lon: number }) => void;
+  /** Called when the user presses the locate button and allows location. */
+  onUserLocation?: (pos: { lat: number; lon: number }) => void;
   /** A fly-to request: `n` bumps for each request, `id` is the company to fly to. */
   fly: { id: string | null; n: number };
   /** Extra padding (px) so the flown-to company is not hidden behind panels. */
@@ -38,20 +40,20 @@ function currentTheme(): Theme {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
-export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterChange, fly, padding }: Props) {
+export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterChange, onUserLocation, fly, padding }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const markersRef = useRef(new Map<string, Marker>());
   const byIdRef = useRef(new Map<string, Company>());
   const offsetsRef = useRef(new Map<string, [number, number]>());
-  const propsRef = useRef({ selectedId, hiringIds, onSelect, onCenterChange, companies });
+  const propsRef = useRef({ selectedId, hiringIds, onSelect, onCenterChange, onUserLocation, companies });
   const [tilesOk, setTilesOk] = useState(true);
   const [ready, setReady] = useState(false);
 
   // Latest props for MapLibre's event handlers (registered once). Declared first so it runs
   // before the effects below that read these refs.
   useEffect(() => {
-    propsRef.current = { selectedId, hiringIds, onSelect, onCenterChange, companies };
+    propsRef.current = { selectedId, hiringIds, onSelect, onCenterChange, onUserLocation, companies };
     byIdRef.current = new Map(companies.map((c) => [c.id, c]));
     offsetsRef.current = overlapOffsets(companies);
   });
@@ -89,12 +91,18 @@ export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterCh
       mapRef.current = map;
       // Debug/test handle: window.__hsmMap.jumpTo({ center, zoom }).
       (window as unknown as { __hsmMap?: MlMap }).__hsmMap = map;
-      map.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), "bottom-right");
+      // Top right: clear of the card row (desktop) and the bottom sheets (phones).
+      map.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), "top-right");
       // "Where am I?" Only asks for location when pressed.
-      map.addControl(
-        new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: false }, trackUserLocation: false, showAccuracyCircle: false }),
-        "bottom-right",
+      const geolocate = new maplibregl.GeolocateControl({
+        positionOptions: { enableHighAccuracy: false },
+        trackUserLocation: false,
+        showAccuracyCircle: false,
+      });
+      geolocate.on("geolocate", (e: { coords: { latitude: number; longitude: number } }) =>
+        propsRef.current.onUserLocation?.({ lat: e.coords.latitude, lon: e.coords.longitude }),
       );
+      map.addControl(geolocate, "top-right");
 
       const ensureLayer = () => {
         if (!map.getSource(SOURCE)) {
@@ -102,9 +110,10 @@ export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterCh
             type: "geojson",
             data: toGeoJSON(propsRef.current.companies, propsRef.current.selectedId),
             cluster: true,
-            clusterRadius: 44,
-            // Close neighbours stay grouped until zoom 17; the selected company is never clustered.
-            clusterMaxZoom: 16,
+            clusterRadius: 36,
+            // Clusters only when zoomed out over the whole region; from city zoom every logo shows
+            // (overlapping is fine, like a street map). The selected company is never clustered.
+            clusterMaxZoom: 12,
           });
         }
         // Invisible layer: makes MapLibre tile the source so we can read clusters for HTML markers.
@@ -253,13 +262,13 @@ export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterCh
     // Visible area not covered by the card (right panel on desktop, bottom sheet on phones).
     const box = phone
       ? { left: 0, right: el.clientWidth, top: 60, bottom: el.clientHeight * 0.4 }
-      : { left: (padding?.left ?? 24) + 10, right: el.clientWidth - 410, top: 70, bottom: el.clientHeight - 20 };
+      : { left: (padding?.left ?? 24) + 10, right: el.clientWidth - 470, top: 140, bottom: el.clientHeight - (padding?.bottom ?? 24) };
     if (pt.x >= box.left && pt.x <= box.right && pt.y >= box.top && pt.y <= box.bottom) return;
     map.easeTo({
       center: [c.lon, c.lat],
       padding: phone
         ? { top: 60, bottom: Math.round(el.clientHeight * 0.6), left: 0, right: 0 }
-        : { top: 70, bottom: 20, left: box.left, right: 410 },
+        : { top: 140, bottom: padding?.bottom ?? 24, left: box.left, right: 470 },
       duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the selection changes
@@ -277,7 +286,7 @@ export function MapView({ companies, selectedId, hiringIds, onSelect, onCenterCh
       // Phones: the card is a bottom sheet, so keep the company in the top part of the map.
       padding: window.matchMedia("(max-width: 767px)").matches
         ? { top: 70, left: 24, right: 24, bottom: Math.round(map.getContainer().clientHeight * 0.55) }
-        : { top: 80, left: 24, right: 24, bottom: 24, ...padding },
+        : { top: 140, left: 24, right: 24, bottom: 24, ...padding },
       duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1200,
       essential: true,
     });
@@ -367,5 +376,5 @@ function clusterElement(count: number, onClick: () => void): HTMLElement {
 function initialView(companies: Company[]) {
   void companies;
   const narrow = window.innerWidth < 768;
-  return { center: [24.935, 60.1675] as [number, number], zoom: narrow ? 12.6 : 13.4 };
+  return { center: [24.935, 60.1675] as [number, number], zoom: narrow ? 13.1 : 13.4 };
 }

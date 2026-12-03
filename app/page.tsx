@@ -11,7 +11,7 @@ export default async function Home() {
   const events = upcomingEvents(data.events, helsinkiToday());
   const props = { companies: data.companies, jobTotals: data.jobTotals, events, featured: data.featured };
   return (
-    <div className="relative h-[calc(100dvh-6.5rem)] overflow-hidden bg-surface-2 md:h-[calc(100dvh-3.5rem)]">
+    <div className="relative h-[calc(100dvh-6.5rem)] overflow-hidden bg-surface-2 md:h-dvh">
       <Suspense fallback={<Explorer {...props} />}>
         <ExplorerLive {...props} />
       </Suspense>

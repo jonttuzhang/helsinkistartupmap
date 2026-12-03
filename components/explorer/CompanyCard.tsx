@@ -52,7 +52,7 @@ export function CompanyCard({
       aria-labelledby="company-card-title"
       data-testid="company-card"
       data-sheet
-      className="panel pointer-events-auto absolute inset-x-0 bottom-0 z-40 max-h-[75%] overflow-y-auto rounded-b-none md:inset-x-auto md:bottom-auto md:right-3 md:top-16 md:max-h-[calc(100%-5rem)] md:w-[380px] md:rounded-b-[20px]"
+      className="panel pointer-events-auto absolute inset-x-0 bottom-0 z-40 max-h-[75%] overflow-y-auto rounded-b-none md:inset-x-auto md:bottom-auto md:right-[60px] md:top-[136px] md:max-h-[calc(100%-9.5rem)] md:w-[380px] md:rounded-b-[20px]"
     >
       <div className="flex justify-center pb-1 pt-2 md:hidden" aria-hidden="true" {...swipe}>
         <div className="h-1 w-10 rounded-full bg-border" />

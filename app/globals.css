@@ -107,8 +107,8 @@ body {
 .hsm-marker {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border-radius: 10px;
   border: 2px solid var(--surface);
@@ -245,6 +245,14 @@ body {
     border-color: var(--text);
     color: var(--surface);
   }
+  @media (min-width: 768px) {
+    .chip {
+      height: 42px;
+      padding: 0 16px;
+      font-size: 15px;
+      box-shadow: var(--shadow);
+    }
+  }
   .chip .count {
     color: var(--muted);
     font-variant-numeric: tabular-nums;
@@ -379,9 +387,15 @@ body {
 .map-attribution a:hover {
   color: var(--text);
 }
-/* Keep MapLibre's zoom buttons clear of our attribution line. */
-.maplibregl-ctrl-bottom-right {
-  bottom: 16px;
+/* Map controls sit under the chip row (phones) or the floating bar + chips (desktop). */
+.maplibregl-ctrl-top-right {
+  top: 58px;
+}
+@media (min-width: 768px) {
+  .maplibregl-ctrl-top-right {
+    top: 136px;
+    right: 6px;
+  }
 }
 
 /* Name label under a marker on hover / keyboard focus. */

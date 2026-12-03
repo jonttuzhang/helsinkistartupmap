@@ -100,3 +100,9 @@ export const LogoMark = ({ className }: P) => (
     <path d="M7 27.2h18" stroke="var(--tram-bright)" strokeWidth="2.4" strokeLinecap="round" />
   </svg>
 );
+export const MailIcon = ({ className }: P) => (
+  <svg {...base} width={18} height={18} className={className}>
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="m3.5 6.5 8.5 6 8.5-6" />
+  </svg>
+);

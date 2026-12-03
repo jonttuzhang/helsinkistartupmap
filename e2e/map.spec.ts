@@ -79,3 +79,17 @@ test.describe("map + companies", () => {
     await expect(page.getByTestId("company-row")).toContainText("Upright Project");
   });
 });
+
+test("desktop: bottom card row lists companies nearest first and opens a card", async ({ page }, info) => {
+  test.skip(isPhone(info.project.name), "desktop layout");
+  await page.goto("/");
+  const row = page.getByTestId("bottom-cards");
+  await expect(row.locator("li")).toHaveCount(54);
+  await expect(page.getByText("54 companies · nearest first")).toBeVisible();
+  await expect(page.getByText(/^1–\d+ of 54$/)).toBeVisible();
+  const firstName = (await row.locator("li h3").first().innerText()).trim();
+  await row.locator("li").first().getByRole("button", { name: firstName }).click();
+  await expect(page.getByTestId("company-card").getByRole("heading", { name: firstName })).toBeVisible();
+  await page.getByRole("button", { name: "Next companies" }).click();
+  await expect(page.getByText(/^[2-9]\d*–\d+ of 54$/)).toBeVisible();
+});

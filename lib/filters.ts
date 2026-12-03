@@ -22,7 +22,8 @@ export const DEFAULT_FILTERS: Filters = {
   events: false,
   hub: false,
   cowork: false,
-  sort: "az",
+  // Like a street map: what's around the part of town you're looking at comes first.
+  sort: "nearest",
 };
 
 export type FilterContext = {

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { replaceParams } from "@/lib/use-url";
-import { CloseIcon, InfoIcon, LogoMark, MenuIcon, SearchIcon } from "./icons";
+import { CloseIcon, InfoIcon, LogoMark, MailIcon, MenuIcon, SearchIcon } from "./icons";
 import { ThemeToggle } from "./ThemeToggle";
 
 const TABS = [
@@ -31,8 +31,8 @@ function Tabs({ className = "" }: { className?: string }) {
               <Link
                 href={t.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex h-8 items-center justify-center rounded-full px-4 text-sm font-medium transition-colors ${
-                  active ? "bg-surface text-text shadow-sm" : "text-muted hover:text-text"
+                className={`flex h-8 items-center justify-center rounded-full px-4 text-sm font-medium transition-colors md:h-9 md:text-[15px] ${
+                  active ? "bg-text text-surface" : "text-muted hover:text-text"
                 }`}
               >
                 {t.label}
@@ -119,8 +119,13 @@ function Bar() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/80">
-      <div className="mx-auto flex h-14 items-center gap-3 px-3 sm:px-4">
+    <header
+      className={`top-0 z-40 border-b border-border bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/80 md:pointer-events-none md:border-0 md:bg-transparent md:px-4 md:pt-4 md:backdrop-blur-none ${
+        // On the map the bar floats over the map; elsewhere it sticks to the top as you scroll.
+        pathname === "/" ? "sticky md:absolute md:inset-x-0" : "sticky"
+      }`}
+    >
+      <div className="mx-auto flex h-14 items-center gap-3 px-3 sm:px-4 md:pointer-events-auto md:h-16 md:rounded-2xl md:border md:border-border md:bg-surface/95 md:shadow-float md:backdrop-blur">
         <Link href="/" className="flex shrink-0 items-center gap-2 rounded-lg" aria-label="Helsinki Startup Map, home">
           <LogoMark />
           <span className="hidden text-[15px] font-semibold tracking-tight lg:inline">Helsinki Startup Map</span>
@@ -130,10 +135,10 @@ function Bar() {
         </div>
         <Tabs className="hidden md:block" />
         <div className="ml-auto hidden items-center gap-1 md:flex">
-          <Link href="/newsletter" className="rounded-full px-3 py-2 text-sm font-medium text-muted hover:text-text">
-            Newsletter
+          <Link href="/newsletter" className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[15px] font-medium text-muted hover:text-text">
+            <MailIcon /> Newsletter
           </Link>
-          <Link href="/submit" className="btn-primary">
+          <Link href="/submit" className="btn-secondary border-2 border-text">
             List your company
           </Link>
           <ThemeToggle />

@@ -88,3 +88,12 @@ export function formatEventDate(date: string, opts: { year?: boolean } = {}): st
   const base = `${get("weekday")} ${get("day")} ${get("month")}`;
   return opts.year === false ? base : `${base} ${get("year")}`;
 }
+
+/** "2026-12-04" → "Fri 4 Dec". */
+export function formatShortDate(date: string): string {
+  const parts = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).formatToParts(
+    new Date(`${date}T12:00:00Z`),
+  );
+  const get = (t: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === t)?.value ?? "";
+  return `${get("weekday")} ${get("day")} ${get("month")}`;
+}

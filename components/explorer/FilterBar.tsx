@@ -32,7 +32,7 @@ export function FilterBar({
   const sortLabels: Record<SortMode, string> = { nearest: "Nearest", az: "A–Z", newest: "Newest" };
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start gap-2 p-3">
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start gap-2 p-3 md:top-[80px] md:px-4">
       <div
         role="toolbar"
         aria-label="Filter companies"
@@ -89,7 +89,7 @@ export function FilterBar({
         onClick={onToggleList}
         aria-pressed={listOpen}
         aria-controls={listOpen ? "company-list" : undefined}
-        className="chip pointer-events-auto shrink-0"
+        className="chip pointer-events-auto shrink-0 md:hidden"
       >
         {listOpen ? <MapIcon /> : <ListIcon />}
         <span>{listOpen ? "Map view" : "List view"}</span>
