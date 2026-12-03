@@ -3,7 +3,7 @@
 An interactive map of Helsinki-area startups, with their open jobs and upcoming startup events.
 Live at **[helsinkistartupmap.fi](https://helsinkistartupmap.fi)** once deployed.
 
-- **Map**: MapLibre GL + OpenFreeMap vector tiles (no API key), logo markers with clustering, metro and tram lines, 3D buildings from zoom 15.
+- **Map**: MapLibre GL + OpenFreeMap vector tiles (no API key), a detailed style repainted in the Helsinki palette, logo markers (clustered only when zoomed out), metro and tram lines, 3D buildings from zoom 15.
 - **Companies**: filters (Hiring, Stage, Sector, Has events, Hub residents, Co-working), search, sort, list view, company cards, shareable URLs.
 - **Jobs**: pulled daily from public Ashby, Greenhouse and Lever boards.
 - **Events**: grouped by date, with type filters, "Free" tags and "Add to calendar" (.ics).
@@ -175,7 +175,7 @@ Style URLs are configurable, so you can switch providers without code changes:
 
 | Provider | `NEXT_PUBLIC_MAP_STYLE_LIGHT` / `_DARK` |
 | --- | --- |
-| OpenFreeMap (default) | `https://tiles.openfreemap.org/styles/positron` / `.../styles/dark` |
+| OpenFreeMap (default) | `https://tiles.openfreemap.org/styles/liberty` for both (repainted light/dark by `calmStyle`); `positron` / `dark` for a sparser look |
 | MapTiler | `https://api.maptiler.com/maps/dataviz/style.json?key=KEY` / `.../dataviz-dark/style.json?key=KEY` |
 | Stadia | `https://tiles.stadiamaps.com/styles/alidade_smooth.json` / `.../alidade_smooth_dark.json` |
 | Protomaps | a style JSON pointing at your `.pmtiles` file (add the PMTiles protocol in `components/map/MapView.tsx`) |

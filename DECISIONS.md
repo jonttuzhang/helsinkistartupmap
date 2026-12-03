@@ -84,3 +84,11 @@ Choices made on the owner's behalf during the overnight build. Newest at the bot
 - **Base style is OpenFreeMap "liberty" for both themes**, repainted in our palette by `calmStyle()` in `lib/map/style.ts`: white streets on granite, soft green parks, Baltic-blue water, readable labels, metro/tram stops and points of interest kept; road shields, one-way arrows and minor POIs hidden. Positron was too sparse, and liberty's own yellow roads clashed with the design. Dark mode uses the same detail with a dark palette, instead of OpenFreeMap's less detailed `dark` style.
 - Liberty ships its own 3D buildings, so ours are only added to styles without them; theirs are recoloured and set to 55% opacity so logos stay readable.
 - The map opens on the city centre (Kamppi–Kluuvi, zoom 13.4 on desktop) instead of fitting all of Uusimaa, so logos are visible straight away.
+
+## Desktop layout (after seeing londonstartupmap.com)
+- Same structure as the reference, in our own design: the **top bar floats** as a rounded card over a full-height map (and sticks as a card on content pages); the active tab is a dark pill; "List your company" is an outlined button.
+- **Bottom card row** (desktop and phones): companies in the current sort order with logo, stage · sector, description, "N open roles" or "Next event Fri 4 Dec", and Visit site. Desktop also shows "54 companies · nearest first", List view and a "1–4 of 54" pager. Real featured placements, if any, come first with a "Featured" label. Nothing is invented and there are no ads.
+- **Sort defaults to Nearest**, measured from the map centre, so the cards follow the map as you pan. The browser is only asked for location when the locate button is pressed.
+- Clusters only appear when zoomed out over the whole region (below zoom 13); from city zoom every logo shows, overlapping where companies are close, like the reference.
+- **Logos:** 41 real ones, from the company's own site icons or icon.horse (a public favicon service). icon.horse's generated letter placeholders are rejected automatically (`x-icon-fallback`), and logos rejected by eye are listed in `data/logo-rejects.json`. Everyone else gets a coloured monogram.
+- `NODE_USE_ENV_PROXY=1` is needed for the Node scripts behind an HTTPS proxy (like this sandbox); GitHub Actions doesn't need it.
