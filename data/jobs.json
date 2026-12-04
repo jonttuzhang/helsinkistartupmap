@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T22:40:15.048Z",
+  "generatedAt": "2026-12-04T13:55:07.980Z",
   "source": "live",
   "companies": {
     "supercell": {
@@ -201,7 +201,7 @@
     "wolt": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/wolt",
-      "total": 23,
+      "total": 22,
       "jobs": [
         {
           "id": "wolt:8430322",
@@ -389,15 +389,6 @@
           "title": "Sourcing Specialist II",
           "location": "Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8359589",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
-          "id": "wolt:8127910",
-          "companyId": "wolt",
-          "title": "Tax Manager, Direct Tax",
-          "location": "Helsinki, Finland",
-          "url": "https://job-boards.greenhouse.io/wolt/jobs/8127910",
           "department": null,
           "source": "greenhouse"
         },
@@ -627,7 +618,7 @@
     "iceye": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/iceye",
-      "total": 88,
+      "total": 90,
       "jobs": [
         {
           "id": "iceye:28910d93-1651-4b52-b724-02bd48024027",
@@ -813,7 +804,7 @@
           "id": "iceye:d9af7181-4e5c-4ab4-9bca-db371c5c19d6",
           "companyId": "iceye",
           "title": "System Engineer",
-          "location": "Espoo; Warsaw",
+          "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/d9af7181-4e5c-4ab4-9bca-db371c5c19d6",
           "department": "Missions",
           "source": "ashby"
@@ -1420,13 +1411,31 @@
           "url": "https://jobs.ashbyhq.com/iceye/6f4bda4b-388e-40e5-b2ef-0e8a98eb18e3",
           "department": "Engineering",
           "source": "ashby"
+        },
+        {
+          "id": "iceye:8d4214f4-ee4a-4c8b-921d-ff08c00a4ffa",
+          "companyId": "iceye",
+          "title": "Senior QA Engineer - Sovereign Ground Systems",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/8d4214f4-ee4a-4c8b-921d-ff08c00a4ffa",
+          "department": "Missions",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:0a262d9e-0837-45d1-93a6-50329b964935",
+          "companyId": "iceye",
+          "title": "QA Engineer - Sovereign Ground Systems",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/0a262d9e-0837-45d1-93a6-50329b964935",
+          "department": "Missions",
+          "source": "ashby"
         }
       ]
     },
     "hoxhunt": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/hoxhunt",
-      "total": 7,
+      "total": 8,
       "jobs": [
         {
           "id": "hoxhunt:d0cacb2d-5576-42b6-9109-f6c1047ed566",
@@ -1453,6 +1462,15 @@
           "location": "Helsinki, Finland",
           "url": "https://jobs.ashbyhq.com/hoxhunt/df068824-192b-42a4-a09f-2a6dcc1305bd",
           "department": "Customer Success",
+          "source": "ashby"
+        },
+        {
+          "id": "hoxhunt:b9e03247-bf0e-479b-a19e-bb4b56250715",
+          "companyId": "hoxhunt",
+          "title": "Senior Security Engineer, GRC",
+          "location": "Helsinki, Finland",
+          "url": "https://jobs.ashbyhq.com/hoxhunt/b9e03247-bf0e-479b-a19e-bb4b56250715",
+          "department": "Engineering",
           "source": "ashby"
         },
         {
@@ -1539,7 +1557,7 @@
     "distance": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/distance",
-      "total": 5,
+      "total": 6,
       "jobs": [
         {
           "id": "distance:0485719c-cfca-424d-a98b-94555a7b8cc9",
@@ -1584,6 +1602,15 @@
           "location": "Helsinki (HQ), Finland",
           "url": "https://jobs.ashbyhq.com/distance/dc80bf91-25e7-48be-8937-043e1d5dc7ca",
           "department": "Tech",
+          "source": "ashby"
+        },
+        {
+          "id": "distance:15c06195-aafa-4590-8355-c7242eed070a",
+          "companyId": "distance",
+          "title": "Open application, Finland",
+          "location": "Helsinki (HQ), Finland",
+          "url": "https://jobs.ashbyhq.com/distance/15c06195-aafa-4590-8355-c7242eed070a",
+          "department": "General",
           "source": "ashby"
         }
       ]
