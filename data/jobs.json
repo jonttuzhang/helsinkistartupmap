@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T13:55:07.980Z",
+  "generatedAt": "2026-12-05T13:25:42.398Z",
   "source": "live",
   "companies": {
     "supercell": {
@@ -618,7 +618,7 @@
     "iceye": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/iceye",
-      "total": 90,
+      "total": 92,
       "jobs": [
         {
           "id": "iceye:28910d93-1651-4b52-b724-02bd48024027",
@@ -1377,6 +1377,15 @@
           "source": "ashby"
         },
         {
+          "id": "iceye:1b8939d2-4db1-46b8-97ed-a5cc248ad67c",
+          "companyId": "iceye",
+          "title": "In-House IP Counsel",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/1b8939d2-4db1-46b8-97ed-a5cc248ad67c",
+          "department": "Legal",
+          "source": "ashby"
+        },
+        {
           "id": "iceye:7cea5b4d-0431-4c60-b1e3-1d3d2b4ed9b0",
           "companyId": "iceye",
           "title": "Senior Flight Dynamics Engineer",
@@ -1401,6 +1410,15 @@
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/4ad31f8f-f544-4883-99bb-ddbb35c12ab2",
           "department": "Security",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:7a3f2f78-0cff-4956-9e83-21786d69a8dd",
+          "companyId": "iceye",
+          "title": "IP Specialist (Technical)",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/7a3f2f78-0cff-4956-9e83-21786d69a8dd",
+          "department": "Legal",
           "source": "ashby"
         },
         {
