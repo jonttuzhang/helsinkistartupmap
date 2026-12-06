@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T13:25:42.398Z",
+  "generatedAt": "2026-12-06T13:36:04.399Z",
   "source": "live",
   "companies": {
     "supercell": {
@@ -1453,7 +1453,7 @@
     "hoxhunt": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/hoxhunt",
-      "total": 8,
+      "total": 7,
       "jobs": [
         {
           "id": "hoxhunt:d0cacb2d-5576-42b6-9109-f6c1047ed566",
@@ -1498,15 +1498,6 @@
           "location": "Helsinki, Finland",
           "url": "https://jobs.ashbyhq.com/hoxhunt/510750f5-5682-4791-acc6-54f3c4925826",
           "department": "Engineering",
-          "source": "ashby"
-        },
-        {
-          "id": "hoxhunt:14521d9a-3200-4a8d-97c3-b386ef49b787",
-          "companyId": "hoxhunt",
-          "title": "Enterprise Account Executive, EMEA, English-speaking",
-          "location": "Helsinki, Finland",
-          "url": "https://jobs.ashbyhq.com/hoxhunt/14521d9a-3200-4a8d-97c3-b386ef49b787",
-          "department": "Sales ",
           "source": "ashby"
         },
         {
