@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-06T13:36:04.399Z",
+  "generatedAt": "2026-12-07T15:30:37.986Z",
   "source": "live",
   "companies": {
     "supercell": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/supercell",
-      "total": 21,
+      "total": 22,
       "jobs": [
         {
           "id": "supercell:ced1857b-2a07-45ee-a8d7-aa784a275ba6",
@@ -170,6 +170,15 @@
           "source": "ashby"
         },
         {
+          "id": "supercell:704c6dda-6fad-48b4-95df-14d6c1afbe9a",
+          "companyId": "supercell",
+          "title": "Senior Data Analyst, New Games",
+          "location": "Helsinki; London",
+          "url": "https://jobs.ashbyhq.com/supercell/704c6dda-6fad-48b4-95df-14d6c1afbe9a",
+          "department": "Live Games",
+          "source": "ashby"
+        },
+        {
           "id": "supercell:964aa0bf-fb8c-4a7e-b145-587b13f701f3",
           "companyId": "supercell",
           "title": "Senior Game Programmer, Hay Day",
@@ -201,7 +210,7 @@
     "wolt": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/wolt",
-      "total": 22,
+      "total": 23,
       "jobs": [
         {
           "id": "wolt:8430322",
@@ -312,6 +321,15 @@
           "source": "greenhouse"
         },
         {
+          "id": "wolt:8456347",
+          "companyId": "wolt",
+          "title": "Senior Business Systems Analyst, Workday HCM Core & Reporting",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8456347",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
           "id": "wolt:8434473",
           "companyId": "wolt",
           "title": "Senior Internal Controls Specialist",
@@ -330,20 +348,20 @@
           "source": "greenhouse"
         },
         {
-          "id": "wolt:8160162",
-          "companyId": "wolt",
-          "title": "Senior Software Engineer",
-          "location": "Helsinki, Finland",
-          "url": "https://job-boards.greenhouse.io/wolt/jobs/8160162",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
           "id": "wolt:8262212",
           "companyId": "wolt",
           "title": "Senior Software Engineer, Backend - Global Marts",
           "location": "Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8262212",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8445861",
+          "companyId": "wolt",
+          "title": "Senior Technical Recruiter",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8445861",
           "department": null,
           "source": "greenhouse"
         },
@@ -618,7 +636,7 @@
     "iceye": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/iceye",
-      "total": 92,
+      "total": 90,
       "jobs": [
         {
           "id": "iceye:28910d93-1651-4b52-b724-02bd48024027",
@@ -864,15 +882,6 @@
           "source": "ashby"
         },
         {
-          "id": "iceye:dfa0bbaf-5c61-4127-a2e8-e55d06769a1d",
-          "companyId": "iceye",
-          "title": "GIS Analyst",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/dfa0bbaf-5c61-4127-a2e8-e55d06769a1d",
-          "department": "Solutions",
-          "source": "ashby"
-        },
-        {
           "id": "iceye:f806e6c7-0817-49fa-b8d5-55130ae45e3a",
           "companyId": "iceye",
           "title": "Senior Satellite Industrialization Engineer",
@@ -1089,6 +1098,15 @@
           "source": "ashby"
         },
         {
+          "id": "iceye:44f6dbe9-e401-4e56-b419-c40726855da0",
+          "companyId": "iceye",
+          "title": "RF Test Engineer",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/44f6dbe9-e401-4e56-b419-c40726855da0",
+          "department": "Engineering",
+          "source": "ashby"
+        },
+        {
           "id": "iceye:9c37d56f-492b-4167-809a-ebb61ef7d793",
           "companyId": "iceye",
           "title": "Senior Smart Manufacturing Engineer, Electronics",
@@ -1140,15 +1158,6 @@
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/f918a82e-d1c5-4482-9d1c-f3f29040c3bb",
           "department": "Global Manufacturing Organization",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:cf9eb570-9cd8-492a-adad-51fe246801e9",
-          "companyId": "iceye",
-          "title": "Customer Success Operations Specialist",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/cf9eb570-9cd8-492a-adad-51fe246801e9",
-          "department": "Missions",
           "source": "ashby"
         },
         {
@@ -1293,15 +1302,6 @@
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/2b6f4ed5-daee-4c4e-aa8f-1a441b600c45",
           "department": "Solutions",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:46ea76b4-d6d3-4609-a311-0a39781403ed",
-          "companyId": "iceye",
-          "title": "T&E Specialist (Travel and Expense)",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/46ea76b4-d6d3-4609-a311-0a39781403ed",
-          "department": "Finance",
           "source": "ashby"
         },
         {
