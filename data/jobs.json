@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-08T15:34:22.157Z",
+  "generatedAt": "2026-12-09T17:58:33.327Z",
   "source": "live",
   "companies": {
     "supercell": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/supercell",
-      "total": 21,
+      "total": 20,
       "jobs": [
         {
           "id": "supercell:ced1857b-2a07-45ee-a8d7-aa784a275ba6",
@@ -22,15 +22,6 @@
           "title": "Product Marketing Manager, Brawl Stars",
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/supercell/3e4ade1a-54e5-4776-9c83-e936b34ccd0f",
-          "department": "Live Games",
-          "source": "ashby"
-        },
-        {
-          "id": "supercell:79044439-beb5-4f7a-9f71-f49d1d93022c",
-          "companyId": "supercell",
-          "title": "Senior Software Engineer, Supercell ID (Client SDK)",
-          "location": "Helsinki",
-          "url": "https://jobs.ashbyhq.com/supercell/79044439-beb5-4f7a-9f71-f49d1d93022c",
           "department": "Live Games",
           "source": "ashby"
         },
@@ -201,7 +192,7 @@
     "wolt": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/wolt",
-      "total": 22,
+      "total": 23,
       "jobs": [
         {
           "id": "wolt:8430322",
@@ -276,6 +267,15 @@
           "source": "greenhouse"
         },
         {
+          "id": "wolt:8468167",
+          "companyId": "wolt",
+          "title": "HR Specialist",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8468167",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
           "id": "wolt:8419488",
           "companyId": "wolt",
           "title": "Manager, Tax Technology — VAT (Wolt & Deliveroo Tax Platform & Business Projects)",
@@ -321,6 +321,15 @@
           "source": "greenhouse"
         },
         {
+          "id": "wolt:8102879",
+          "companyId": "wolt",
+          "title": "Senior Full-Stack Engineer (Backend-focused)",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8102879",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
           "id": "wolt:8434473",
           "companyId": "wolt",
           "title": "Senior Internal Controls Specialist",
@@ -362,15 +371,6 @@
           "title": "Software Engineer",
           "location": "Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8159098",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
-          "id": "wolt:8420675",
-          "companyId": "wolt",
-          "title": "Software Engineer I (Backend) - Benefits",
-          "location": "Helsinki, Finland",
-          "url": "https://job-boards.greenhouse.io/wolt/jobs/8420675",
           "department": null,
           "source": "greenhouse"
         },
@@ -449,7 +449,7 @@
     "smartly": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/smartlyio",
-      "total": 15,
+      "total": 10,
       "jobs": [
         {
           "id": "smartly:6131758004",
@@ -466,15 +466,6 @@
           "title": "Senior Data Scientist",
           "location": "Helsinki, Uusimaa, Finland",
           "url": "https://job-boards.greenhouse.io/smartlyio/jobs/5790147004",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
-          "id": "smartly:5841771004",
-          "companyId": "smartly",
-          "title": "Senior Engineering Manager",
-          "location": "Helsinki, Uusimaa, Finland",
-          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/5841771004",
           "department": null,
           "source": "greenhouse"
         },
@@ -506,15 +497,6 @@
           "source": "greenhouse"
         },
         {
-          "id": "smartly:6105849004",
-          "companyId": "smartly",
-          "title": "Senior Quality Engineer",
-          "location": "Helsinki, Uusimaa, Finland",
-          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/6105849004",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
           "id": "smartly:6218155004",
           "companyId": "smartly",
           "title": "Senior Software Engineer - AI Platform",
@@ -542,24 +524,6 @@
           "source": "greenhouse"
         },
         {
-          "id": "smartly:6013776004",
-          "companyId": "smartly",
-          "title": "Senior Software Engineer, Meta",
-          "location": "Helsinki, Uusimaa, Finland",
-          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/6013776004",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
-          "id": "smartly:5839116004",
-          "companyId": "smartly",
-          "title": "Senior Software Engineer (Rendering)",
-          "location": "Helsinki, Uusimaa, Finland",
-          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/5839116004",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
           "id": "smartly:6179174004",
           "companyId": "smartly",
           "title": "Senior Software Engineer - Reporting Platform",
@@ -574,15 +538,6 @@
           "title": "Senior Software Engineer (TikTok)",
           "location": "Helsinki, Uusimaa, Finland",
           "url": "https://job-boards.greenhouse.io/smartlyio/jobs/5811638004",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
-          "id": "smartly:6010952004",
-          "companyId": "smartly",
-          "title": "Software Engineer, Large-Scale Data Systems",
-          "location": "Helsinki, Uusimaa, Finland",
-          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/6010952004",
           "department": null,
           "source": "greenhouse"
         }
@@ -768,7 +723,7 @@
           "id": "iceye:d9af7181-4e5c-4ab4-9bca-db371c5c19d6",
           "companyId": "iceye",
           "title": "System Engineer",
-          "location": "Espoo",
+          "location": "Espoo; Warsaw",
           "url": "https://jobs.ashbyhq.com/iceye/d9af7181-4e5c-4ab4-9bca-db371c5c19d6",
           "department": "Missions",
           "source": "ashby"
@@ -875,7 +830,7 @@
         {
           "id": "iceye:2dd441cd-718a-449b-9e5f-a9a0bbd91c23",
           "companyId": "iceye",
-          "title": "Corporate Financial Analyst",
+          "title": "FP&A Analyst",
           "location": "Espoo; Warsaw",
           "url": "https://jobs.ashbyhq.com/iceye/2dd441cd-718a-449b-9e5f-a9a0bbd91c23",
           "department": "Finance",
@@ -1398,7 +1353,7 @@
           "id": "iceye:8d4214f4-ee4a-4c8b-921d-ff08c00a4ffa",
           "companyId": "iceye",
           "title": "Senior QA Engineer - Sovereign Ground Systems",
-          "location": "Espoo",
+          "location": "Espoo; Warsaw",
           "url": "https://jobs.ashbyhq.com/iceye/8d4214f4-ee4a-4c8b-921d-ff08c00a4ffa",
           "department": "Missions",
           "source": "ashby"
@@ -1407,7 +1362,7 @@
           "id": "iceye:0a262d9e-0837-45d1-93a6-50329b964935",
           "companyId": "iceye",
           "title": "QA Engineer - Sovereign Ground Systems",
-          "location": "Espoo",
+          "location": "Espoo; Warsaw",
           "url": "https://jobs.ashbyhq.com/iceye/0a262d9e-0837-45d1-93a6-50329b964935",
           "department": "Missions",
           "source": "ashby"
@@ -1417,7 +1372,7 @@
     "hoxhunt": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/hoxhunt",
-      "total": 7,
+      "total": 8,
       "jobs": [
         {
           "id": "hoxhunt:d0cacb2d-5576-42b6-9109-f6c1047ed566",
@@ -1462,6 +1417,15 @@
           "location": "Helsinki, Finland",
           "url": "https://jobs.ashbyhq.com/hoxhunt/510750f5-5682-4791-acc6-54f3c4925826",
           "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "hoxhunt:40e6a73c-0dea-4b64-9eb8-603e7718a91d",
+          "companyId": "hoxhunt",
+          "title": "Customer Success Manager, SMB",
+          "location": "Helsinki, Finland",
+          "url": "https://jobs.ashbyhq.com/hoxhunt/40e6a73c-0dea-4b64-9eb8-603e7718a91d",
+          "department": "Customer Success",
           "source": "ashby"
         },
         {
@@ -1591,7 +1555,7 @@
     "sievo": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/Sievo",
-      "total": 7,
+      "total": 6,
       "jobs": [
         {
           "id": "sievo:125173fe-7044-4b77-b300-62cb7308f3cd",
@@ -1599,15 +1563,6 @@
           "title": "Senior (Lead) Data Platform Engineer",
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/Sievo/125173fe-7044-4b77-b300-62cb7308f3cd",
-          "department": "Engineering",
-          "source": "ashby"
-        },
-        {
-          "id": "sievo:b2c37318-ae2a-4005-a63f-211a80245b9e",
-          "companyId": "sievo",
-          "title": "Senior (Lead) Cloud Data Engineer",
-          "location": "Helsinki",
-          "url": "https://jobs.ashbyhq.com/Sievo/b2c37318-ae2a-4005-a63f-211a80245b9e",
           "department": "Engineering",
           "source": "ashby"
         },
