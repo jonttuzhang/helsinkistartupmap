@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T17:58:33.327Z",
+  "generatedAt": "2026-12-10T19:47:16.714Z",
   "source": "live",
   "companies": {
     "supercell": {
@@ -192,7 +192,7 @@
     "wolt": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/wolt",
-      "total": 23,
+      "total": 24,
       "jobs": [
         {
           "id": "wolt:8430322",
@@ -267,6 +267,15 @@
           "source": "greenhouse"
         },
         {
+          "id": "wolt:8469018",
+          "companyId": "wolt",
+          "title": "HR Advisor",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8469018",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
           "id": "wolt:8468167",
           "companyId": "wolt",
           "title": "HR Specialist",
@@ -290,15 +299,6 @@
           "title": "Platform Business Partner",
           "location": "Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8230434",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
-          "id": "wolt:8430094",
-          "companyId": "wolt",
-          "title": "Senior Associate, Subscription Performance - Finland",
-          "location": "Helsinki, Finland",
-          "url": "https://job-boards.greenhouse.io/wolt/jobs/8430094",
           "department": null,
           "source": "greenhouse"
         },
@@ -335,6 +335,15 @@
           "title": "Senior Internal Controls Specialist",
           "location": "Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8434473",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8262171",
+          "companyId": "wolt",
+          "title": "Senior Mobile Engineer, iOS - New Verticals EMEA",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8262171",
           "department": null,
           "source": "greenhouse"
         },
@@ -449,7 +458,7 @@
     "smartly": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/smartlyio",
-      "total": 10,
+      "total": 11,
       "jobs": [
         {
           "id": "smartly:6131758004",
@@ -493,6 +502,15 @@
           "title": "Senior Product Manager, Platform group",
           "location": "Helsinki, Uusimaa, Finland",
           "url": "https://job-boards.greenhouse.io/smartlyio/jobs/6229335004",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "smartly:6271885004",
+          "companyId": "smartly",
+          "title": "Senior Security Architect",
+          "location": "Helsinki, Uusimaa, Finland",
+          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/6271885004",
           "department": null,
           "source": "greenhouse"
         },
@@ -546,7 +564,7 @@
     "iceye": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/iceye",
-      "total": 91,
+      "total": 90,
       "jobs": [
         {
           "id": "iceye:28910d93-1651-4b52-b724-02bd48024027",
@@ -1188,24 +1206,6 @@
           "source": "ashby"
         },
         {
-          "id": "iceye:3662acb4-316e-4b9b-aa2d-71ba9f84a85d",
-          "companyId": "iceye",
-          "title": "Senior Software Engineer - SAR Processing Platform",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/3662acb4-316e-4b9b-aa2d-71ba9f84a85d",
-          "department": "Engineering",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:de792d17-acf3-4c8a-bf3f-f582ad84ea0a",
-          "companyId": "iceye",
-          "title": "Software Engineer - SAR Processing Platform",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/de792d17-acf3-4c8a-bf3f-f582ad84ea0a",
-          "department": "Engineering",
-          "source": "ashby"
-        },
-        {
           "id": "iceye:49c3a146-6898-4a20-ae58-5c6bf3cab38b",
           "companyId": "iceye",
           "title": "SAR Image Annotation Consultant",
@@ -1244,7 +1244,7 @@
         {
           "id": "iceye:ffa2458c-cb86-4c8f-83e4-baf60f7b613b",
           "companyId": "iceye",
-          "title": "Site Coordinator",
+          "title": "Facilities Coordinator",
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/ffa2458c-cb86-4c8f-83e4-baf60f7b613b",
           "department": "Operations",
@@ -1365,6 +1365,15 @@
           "location": "Espoo; Warsaw",
           "url": "https://jobs.ashbyhq.com/iceye/0a262d9e-0837-45d1-93a6-50329b964935",
           "department": "Missions",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:46ea76b4-d6d3-4609-a311-0a39781403ed",
+          "companyId": "iceye",
+          "title": "T&E Specialist (Travel and Expense)",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/46ea76b4-d6d3-4609-a311-0a39781403ed",
+          "department": "Finance",
           "source": "ashby"
         }
       ]
@@ -1494,7 +1503,7 @@
     "distance": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/distance",
-      "total": 6,
+      "total": 5,
       "jobs": [
         {
           "id": "distance:0485719c-cfca-424d-a98b-94555a7b8cc9",
@@ -1512,15 +1521,6 @@
           "location": "Helsinki (HQ), Finland",
           "url": "https://jobs.ashbyhq.com/distance/4d75a68d-d4ce-49fb-9bbe-956d6f6a2078",
           "department": "Commercial",
-          "source": "ashby"
-        },
-        {
-          "id": "distance:b78cc8d7-afee-4d84-a10a-c53b74eed397",
-          "companyId": "distance",
-          "title": "Senior Computer Vision Engineer, Face Tracking",
-          "location": "Helsinki (HQ), Finland",
-          "url": "https://jobs.ashbyhq.com/distance/b78cc8d7-afee-4d84-a10a-c53b74eed397",
-          "department": "Tech",
           "source": "ashby"
         },
         {
