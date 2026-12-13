@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T20:58:41.800Z",
+  "generatedAt": "2026-12-13T19:10:36.982Z",
   "source": "live",
   "companies": {
     "supercell": {
@@ -537,7 +537,7 @@
     "iceye": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/iceye",
-      "total": 91,
+      "total": 93,
       "jobs": [
         {
           "id": "iceye:28910d93-1651-4b52-b724-02bd48024027",
@@ -702,6 +702,15 @@
           "source": "ashby"
         },
         {
+          "id": "iceye:452839e9-ae2d-4839-b6a0-65b9156d02c3",
+          "companyId": "iceye",
+          "title": "Component Risk & Obsolescence Manager",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/452839e9-ae2d-4839-b6a0-65b9156d02c3",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
           "id": "iceye:7e1be691-32b2-4a35-9338-8fec83b67c55",
           "companyId": "iceye",
           "title": "Electronics & RF Test Team Lead",
@@ -735,6 +744,15 @@
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/be2a2c66-275f-41b9-acc1-9073b27bfce8",
           "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:2b8752ff-5849-4de9-a01d-b736ea4b163c",
+          "companyId": "iceye",
+          "title": "Global Source to Pay Process Owner",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/2b8752ff-5849-4de9-a01d-b736ea4b163c",
+          "department": "Finance",
           "source": "ashby"
         },
         {
