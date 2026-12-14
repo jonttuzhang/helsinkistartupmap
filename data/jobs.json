@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T19:10:36.982Z",
+  "generatedAt": "2026-12-14T20:59:25.398Z",
   "source": "live",
   "companies": {
     "supercell": {
@@ -231,6 +231,15 @@
           "source": "greenhouse"
         },
         {
+          "id": "wolt:8484980",
+          "companyId": "wolt",
+          "title": "Engineering Manager, Growth Pod (New Verticals Retail)",
+          "location": "Berlin, Germany; Helsinki, Finland; Stockholm, Sweden",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8484980",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
           "id": "wolt:8245396",
           "companyId": "wolt",
           "title": "Engineering Manager - Unified Platform",
@@ -366,15 +375,6 @@
           "source": "greenhouse"
         },
         {
-          "id": "wolt:8441755",
-          "companyId": "wolt",
-          "title": "Software Engineer III (Backend) - Growth Platform",
-          "location": "Helsinki, Finland",
-          "url": "https://job-boards.greenhouse.io/wolt/jobs/8441755",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
           "id": "wolt:8441740",
           "companyId": "wolt",
           "title": "Software Engineer III (Backend) - Wolt+",
@@ -431,17 +431,8 @@
     "smartly": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/smartlyio",
-      "total": 11,
+      "total": 7,
       "jobs": [
-        {
-          "id": "smartly:6131758004",
-          "companyId": "smartly",
-          "title": "Early Interest - Senior Fullstack Engineer, Helsinki",
-          "location": "Helsinki, Uusimaa, Finland",
-          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/6131758004",
-          "department": null,
-          "source": "greenhouse"
-        },
         {
           "id": "smartly:5790147004",
           "companyId": "smartly",
@@ -502,33 +493,6 @@
           "title": "Senior Software Engineer - Authorisation",
           "location": "Helsinki, Uusimaa, Finland",
           "url": "https://job-boards.greenhouse.io/smartlyio/jobs/5811642004",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
-          "id": "smartly:6228027004",
-          "companyId": "smartly",
-          "title": "Senior Software Engineer (Editor)",
-          "location": "Helsinki, Uusimaa, Finland",
-          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/6228027004",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
-          "id": "smartly:6179174004",
-          "companyId": "smartly",
-          "title": "Senior Software Engineer - Reporting Platform",
-          "location": "Helsinki, Uusimaa, Finland",
-          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/6179174004",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
-          "id": "smartly:5811638004",
-          "companyId": "smartly",
-          "title": "Senior Software Engineer (TikTok)",
-          "location": "Helsinki, Uusimaa, Finland",
-          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/5811638004",
           "department": null,
           "source": "greenhouse"
         }
@@ -1035,6 +999,15 @@
           "source": "ashby"
         },
         {
+          "id": "iceye:7b6576da-319d-4819-8aff-945974181b3b",
+          "companyId": "iceye",
+          "title": "Harness Manufacturing Team Lead",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/7b6576da-319d-4819-8aff-945974181b3b",
+          "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
           "id": "iceye:71e209c3-f5ee-4267-8351-a68adac0b564",
           "companyId": "iceye",
           "title": "Production Team Lead, Satellite Electronics Subsystems",
@@ -1166,15 +1139,6 @@
           "title": "Director Supply Chain, Category",
           "location": "Espoo; Valencia; Athens; Munich; Warsaw",
           "url": "https://jobs.ashbyhq.com/iceye/c004f3c1-79a7-439f-af53-57ef6e7fd531",
-          "department": "Global Manufacturing Organization",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:d455c559-b560-4a25-86aa-fd27522214b4",
-          "companyId": "iceye",
-          "title": "GMO Strategy & Execution Associate",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/d455c559-b560-4a25-86aa-fd27522214b4",
           "department": "Global Manufacturing Organization",
           "source": "ashby"
         },
@@ -1362,7 +1326,7 @@
           "id": "iceye:ddf0adeb-7b7d-44f7-af8e-f81c15765337",
           "companyId": "iceye",
           "title": "Senior People Partner, Global Manufacturing",
-          "location": "Espoo",
+          "location": "Espoo; Valencia; Warsaw",
           "url": "https://jobs.ashbyhq.com/iceye/ddf0adeb-7b7d-44f7-af8e-f81c15765337",
           "department": "Operations",
           "source": "ashby"
@@ -1512,17 +1476,8 @@
     "distance": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/distance",
-      "total": 5,
+      "total": 3,
       "jobs": [
-        {
-          "id": "distance:0485719c-cfca-424d-a98b-94555a7b8cc9",
-          "companyId": "distance",
-          "title": "(Senior) FPGA Engineer",
-          "location": "Helsinki (HQ), Finland",
-          "url": "https://jobs.ashbyhq.com/distance/0485719c-cfca-424d-a98b-94555a7b8cc9",
-          "department": "Tech",
-          "source": "ashby"
-        },
         {
           "id": "distance:4d75a68d-d4ce-49fb-9bbe-956d6f6a2078",
           "companyId": "distance",
@@ -1538,15 +1493,6 @@
           "title": "Senior Engineer, Sensor Platform",
           "location": "Helsinki (HQ), Finland",
           "url": "https://jobs.ashbyhq.com/distance/b1a9954b-1e3f-4e4a-81d1-58fb265f995f",
-          "department": "Tech",
-          "source": "ashby"
-        },
-        {
-          "id": "distance:dc80bf91-25e7-48be-8937-043e1d5dc7ca",
-          "companyId": "distance",
-          "title": "Senior Software Engineer, Platform & HW Adaptation",
-          "location": "Helsinki (HQ), Finland",
-          "url": "https://jobs.ashbyhq.com/distance/dc80bf91-25e7-48be-8937-043e1d5dc7ca",
           "department": "Tech",
           "source": "ashby"
         },
