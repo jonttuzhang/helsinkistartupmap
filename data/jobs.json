@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-16T00:27:12.254Z",
+  "generatedAt": "2026-12-16T15:26:53.986Z",
   "source": "live",
   "companies": {
     "supercell": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/supercell",
-      "total": 18,
+      "total": 19,
       "jobs": [
         {
           "id": "supercell:ced1857b-2a07-45ee-a8d7-aa784a275ba6",
@@ -161,6 +161,15 @@
           "source": "ashby"
         },
         {
+          "id": "supercell:22d9c862-90e5-4023-8182-23df247a5f4c",
+          "companyId": "supercell",
+          "title": "Tech Lead, Clash Royale",
+          "location": "Helsinki",
+          "url": "https://jobs.ashbyhq.com/supercell/22d9c862-90e5-4023-8182-23df247a5f4c",
+          "department": "Live Games",
+          "source": "ashby"
+        },
+        {
           "id": "supercell:92d53867-a8fd-454f-a6b1-831740c11947",
           "companyId": "supercell",
           "title": "Community Hub Product Lead, Community Tech",
@@ -174,7 +183,7 @@
     "wolt": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/wolt",
-      "total": 23,
+      "total": 25,
       "jobs": [
         {
           "id": "wolt:8430322",
@@ -339,6 +348,15 @@
           "source": "greenhouse"
         },
         {
+          "id": "wolt:8262197",
+          "companyId": "wolt",
+          "title": "Senior Software Engineer, Support Engineering",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8262197",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
           "id": "wolt:8430232",
           "companyId": "wolt",
           "title": "Senior Specialist, Market Planning",
@@ -371,6 +389,15 @@
           "title": "Software Engineer III (Backend) - Wolt+",
           "location": "Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8441740",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8414461",
+          "companyId": "wolt",
+          "title": "Software Engineering Summer Internship 2027 (Helsinki)",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8414461",
           "department": null,
           "source": "greenhouse"
         },
@@ -758,7 +785,7 @@
         {
           "id": "iceye:2dd441cd-718a-449b-9e5f-a9a0bbd91c23",
           "companyId": "iceye",
-          "title": "FP&A Analyst",
+          "title": "Senior FP&A Analyst",
           "location": "Espoo; Warsaw",
           "url": "https://jobs.ashbyhq.com/iceye/2dd441cd-718a-449b-9e5f-a9a0bbd91c23",
           "department": "Finance",
@@ -972,21 +999,21 @@
           "source": "ashby"
         },
         {
-          "id": "iceye:6f4c8c5f-a335-4828-8826-e93e02700b34",
-          "companyId": "iceye",
-          "title": "SAR Training Specialist",
-          "location": "Espoo; Amsterdam; Lisbon; Valencia; UK; Berlin; Athens; Warsaw",
-          "url": "https://jobs.ashbyhq.com/iceye/6f4c8c5f-a335-4828-8826-e93e02700b34",
-          "department": "Data",
-          "source": "ashby"
-        },
-        {
           "id": "iceye:cc3bb0b2-e389-4059-8984-41c09a6aed4a",
           "companyId": "iceye",
           "title": "Staff Engineer (Satellite Communications)",
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/cc3bb0b2-e389-4059-8984-41c09a6aed4a",
           "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:9dc49b37-2a22-4e94-9af3-d4312f366cd8",
+          "companyId": "iceye",
+          "title": "AI Solutions Engineer",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/9dc49b37-2a22-4e94-9af3-d4312f366cd8",
+          "department": "Operations",
           "source": "ashby"
         },
         {
@@ -1005,15 +1032,6 @@
           "location": "Espoo; Warsaw",
           "url": "https://jobs.ashbyhq.com/iceye/a758df0a-2db1-4c14-926f-2c87eaf33d6a",
           "department": "Engineering",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:cb818b4c-b021-421a-8464-e4d60b41d62e",
-          "companyId": "iceye",
-          "title": "Talent Attraction Coordinator",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/cb818b4c-b021-421a-8464-e4d60b41d62e",
-          "department": "Operations",
           "source": "ashby"
         },
         {
@@ -1217,7 +1235,7 @@
         {
           "id": "iceye:7a3f2f78-0cff-4956-9e83-21786d69a8dd",
           "companyId": "iceye",
-          "title": "IP Specialist (Technical)",
+          "title": "Patent Engineer (Technical)",
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/7a3f2f78-0cff-4956-9e83-21786d69a8dd",
           "department": "Legal",
@@ -1269,12 +1287,21 @@
           "source": "ashby"
         },
         {
-          "id": "iceye:46ea76b4-d6d3-4609-a311-0a39781403ed",
+          "id": "iceye:4a1a3b22-abfc-478f-9897-f20bb7a959a4",
           "companyId": "iceye",
-          "title": "T&E Specialist (Travel and Expense)",
+          "title": "Program Manager",
           "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/46ea76b4-d6d3-4609-a311-0a39781403ed",
-          "department": "Finance",
+          "url": "https://jobs.ashbyhq.com/iceye/4a1a3b22-abfc-478f-9897-f20bb7a959a4",
+          "department": "Data",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:db2f7ca1-5a02-47ba-adaa-5fc9efc9286e",
+          "companyId": "iceye",
+          "title": "Global QMS Manager",
+          "location": "Espoo; Valencia; Warsaw",
+          "url": "https://jobs.ashbyhq.com/iceye/db2f7ca1-5a02-47ba-adaa-5fc9efc9286e",
+          "department": "Global Manufacturing Organization",
           "source": "ashby"
         }
       ]
@@ -1416,15 +1443,6 @@
       "total": 4,
       "jobs": [
         {
-          "id": "distance:4d75a68d-d4ce-49fb-9bbe-956d6f6a2078",
-          "companyId": "distance",
-          "title": "Field Sales Engineer, Defence",
-          "location": "Helsinki (HQ), Finland",
-          "url": "https://jobs.ashbyhq.com/distance/4d75a68d-d4ce-49fb-9bbe-956d6f6a2078",
-          "department": "Commercial",
-          "source": "ashby"
-        },
-        {
           "id": "distance:b1a9954b-1e3f-4e4a-81d1-58fb265f995f",
           "companyId": "distance",
           "title": "Senior Engineer, Sensor Platform",
@@ -1450,13 +1468,22 @@
           "url": "https://jobs.ashbyhq.com/distance/5c1f8db8-ed3c-4b5b-8efc-ea2a43dcebb4",
           "department": "Operations",
           "source": "ashby"
+        },
+        {
+          "id": "distance:3dbf202a-68ee-4535-ad59-3aa4b4083da1",
+          "companyId": "distance",
+          "title": "Lead / Senior HW Test Engineer",
+          "location": "Helsinki (HQ), Finland",
+          "url": "https://jobs.ashbyhq.com/distance/3dbf202a-68ee-4535-ad59-3aa4b4083da1",
+          "department": "Tech",
+          "source": "ashby"
         }
       ]
     },
     "sievo": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/Sievo",
-      "total": 6,
+      "total": 5,
       "jobs": [
         {
           "id": "sievo:125173fe-7044-4b77-b300-62cb7308f3cd",
@@ -1464,15 +1491,6 @@
           "title": "Senior (Lead) Data Platform Engineer",
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/Sievo/125173fe-7044-4b77-b300-62cb7308f3cd",
-          "department": "Engineering",
-          "source": "ashby"
-        },
-        {
-          "id": "sievo:c1e2ae2f-403d-459b-9ecb-7d7c48230b09",
-          "companyId": "sievo",
-          "title": "Senior (Lead) Software Engineer",
-          "location": "Helsinki",
-          "url": "https://jobs.ashbyhq.com/Sievo/c1e2ae2f-403d-459b-9ecb-7d7c48230b09",
           "department": "Engineering",
           "source": "ashby"
         },
