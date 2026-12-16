@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-14T20:59:25.398Z",
+  "generatedAt": "2026-12-16T00:27:12.254Z",
   "source": "live",
   "companies": {
     "supercell": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/supercell",
-      "total": 19,
+      "total": 18,
       "jobs": [
         {
           "id": "supercell:ced1857b-2a07-45ee-a8d7-aa784a275ba6",
@@ -31,15 +31,6 @@
           "title": "Live Ops Designer, Hay Day",
           "location": "Helsinki; London",
           "url": "https://jobs.ashbyhq.com/supercell/09df5324-2d80-44a0-82ab-df13a7f1c5a7",
-          "department": "Live Games",
-          "source": "ashby"
-        },
-        {
-          "id": "supercell:06058b2e-d65d-4e7f-9217-946ab424c508",
-          "companyId": "supercell",
-          "title": "Principal Product Manager, Live Ops & Monetization, Hay Day",
-          "location": "Helsinki; London",
-          "url": "https://jobs.ashbyhq.com/supercell/06058b2e-d65d-4e7f-9217-946ab424c508",
           "department": "Live Games",
           "source": "ashby"
         },
@@ -234,7 +225,7 @@
           "id": "wolt:8484980",
           "companyId": "wolt",
           "title": "Engineering Manager, Growth Pod (New Verticals Retail)",
-          "location": "Berlin, Germany; Helsinki, Finland; Stockholm, Sweden",
+          "location": "Berlin, Germany; Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8484980",
           "department": null,
           "source": "greenhouse"
@@ -245,15 +236,6 @@
           "title": "Engineering Manager - Unified Platform",
           "location": "Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8245396",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
-          "id": "wolt:8355612",
-          "companyId": "wolt",
-          "title": "Executive Researcher, DoorDash International",
-          "location": "Helsinki, Finland",
-          "url": "https://job-boards.greenhouse.io/wolt/jobs/8355612",
           "department": null,
           "source": "greenhouse"
         },
@@ -290,6 +272,15 @@
           "title": "Platform Business Partner",
           "location": "Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8230434",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8456815",
+          "companyId": "wolt",
+          "title": "Recruitment Business Partner - Platform Hiring",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8456815",
           "department": null,
           "source": "greenhouse"
         },
@@ -397,7 +388,7 @@
     "relex": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/relex",
-      "total": 3,
+      "total": 4,
       "jobs": [
         {
           "id": "relex:8039875003",
@@ -405,6 +396,15 @@
           "title": "Lead Product Designer | Platform Engineering",
           "location": "Helsinki, Finland",
           "url": "https://www.relexsolutions.com/careers/jobs/?gh_jid=8039875003",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "relex:7780996003",
+          "companyId": "relex",
+          "title": "Lead Security Engineer",
+          "location": "Helsinki, Finland; Stockholm, Sweden",
+          "url": "https://www.relexsolutions.com/careers/jobs/?gh_jid=7780996003",
           "department": null,
           "source": "greenhouse"
         },
@@ -501,7 +501,7 @@
     "iceye": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/iceye",
-      "total": 93,
+      "total": 86,
       "jobs": [
         {
           "id": "iceye:28910d93-1651-4b52-b724-02bd48024027",
@@ -528,33 +528,6 @@
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/e358575f-01c4-40ce-aac5-68f7255fce67",
           "department": "Security",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:c51065ca-6ecb-4ce9-9dcb-d48b397dabdd",
-          "companyId": "iceye",
-          "title": "Electronics Engineer, Radar Payload Team",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/c51065ca-6ecb-4ce9-9dcb-d48b397dabdd",
-          "department": "Engineering",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:307e5ecf-9033-424d-b6e5-39d0483e7f49",
-          "companyId": "iceye",
-          "title": "Senior Electronics Engineer, Radar Payload Team",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/307e5ecf-9033-424d-b6e5-39d0483e7f49",
-          "department": "Engineering",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:6e531bd0-02f1-4191-91dd-f16910246d23",
-          "companyId": "iceye",
-          "title": "Senior RF Engineer, Radar Payload Team",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/6e531bd0-02f1-4191-91dd-f16910246d23",
-          "department": "Engineering",
           "source": "ashby"
         },
         {
@@ -618,15 +591,6 @@
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/5bc4767f-7ae6-429a-a784-a9d260680462",
           "department": "Global Manufacturing Organization",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:ce6b9391-c11e-4831-a3f8-39ebd6c23f39",
-          "companyId": "iceye",
-          "title": "RF Engineer, Radar Payload Team",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/ce6b9391-c11e-4831-a3f8-39ebd6c23f39",
-          "department": "Engineering",
           "source": "ashby"
         },
         {
@@ -774,15 +738,6 @@
           "source": "ashby"
         },
         {
-          "id": "iceye:8bb9b7f6-bcc1-488f-8d3b-c03535d5888d",
-          "companyId": "iceye",
-          "title": "Senior Manager, Total Rewards",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/8bb9b7f6-bcc1-488f-8d3b-c03535d5888d",
-          "department": "Operations",
-          "source": "ashby"
-        },
-        {
           "id": "iceye:cd035996-66ce-478b-beb9-d42a69293946",
           "companyId": "iceye",
           "title": "Manufacturing Engineer (Electronics)",
@@ -915,15 +870,6 @@
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/70f4bfc4-d4f9-46b0-a556-f82c710d6100",
           "department": "Missions",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:511f26c8-63cf-4689-9d8c-3abc7c0410e6",
-          "companyId": "iceye",
-          "title": "Director, Learning & Talent Development",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/511f26c8-63cf-4689-9d8c-3abc7c0410e6",
-          "department": "Operations",
           "source": "ashby"
         },
         {
@@ -1224,15 +1170,6 @@
           "source": "ashby"
         },
         {
-          "id": "iceye:1bf1edd5-1fc2-4e9b-a6d6-f0b34bda1fcc",
-          "companyId": "iceye",
-          "title": "Senior AP Specialist (Senior Supplier Finance Specialist)",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/1bf1edd5-1fc2-4e9b-a6d6-f0b34bda1fcc",
-          "department": "Finance",
-          "source": "ashby"
-        },
-        {
           "id": "iceye:aa018e95-2d0b-4cff-b701-78f602f55927",
           "companyId": "iceye",
           "title": "Head of Satellite Industrialization Engineering",
@@ -1476,7 +1413,7 @@
     "distance": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/distance",
-      "total": 3,
+      "total": 4,
       "jobs": [
         {
           "id": "distance:4d75a68d-d4ce-49fb-9bbe-956d6f6a2078",
@@ -1504,13 +1441,22 @@
           "url": "https://jobs.ashbyhq.com/distance/15c06195-aafa-4590-8355-c7242eed070a",
           "department": "General",
           "source": "ashby"
+        },
+        {
+          "id": "distance:5c1f8db8-ed3c-4b5b-8efc-ea2a43dcebb4",
+          "companyId": "distance",
+          "title": "Office Assistant",
+          "location": "Helsinki (HQ), Finland",
+          "url": "https://jobs.ashbyhq.com/distance/5c1f8db8-ed3c-4b5b-8efc-ea2a43dcebb4",
+          "department": "Operations",
+          "source": "ashby"
         }
       ]
     },
     "sievo": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/Sievo",
-      "total": 5,
+      "total": 6,
       "jobs": [
         {
           "id": "sievo:125173fe-7044-4b77-b300-62cb7308f3cd",
@@ -1555,6 +1501,15 @@
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/Sievo/971a2545-faaa-4bba-9ce4-0e0ea1f34468",
           "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "sievo:cac027d5-199c-4d7a-b068-f28e689c4049",
+          "companyId": "sievo",
+          "title": "Presales Director",
+          "location": "Helsinki",
+          "url": "https://jobs.ashbyhq.com/Sievo/cac027d5-199c-4d7a-b068-f28e689c4049",
+          "department": "Sales & Account Management",
           "source": "ashby"
         }
       ]
