@@ -1,21 +1,12 @@
 {
-  "generatedAt": "2026-12-16T15:26:53.986Z",
+  "generatedAt": "2026-12-17T11:00:25.421Z",
   "source": "live",
   "companies": {
     "supercell": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/supercell",
-      "total": 19,
+      "total": 18,
       "jobs": [
-        {
-          "id": "supercell:ced1857b-2a07-45ee-a8d7-aa784a275ba6",
-          "companyId": "supercell",
-          "title": "Product Lead, Game Engine",
-          "location": "Helsinki",
-          "url": "https://jobs.ashbyhq.com/supercell/ced1857b-2a07-45ee-a8d7-aa784a275ba6",
-          "department": "Live Games",
-          "source": "ashby"
-        },
         {
           "id": "supercell:3e4ade1a-54e5-4776-9c83-e936b34ccd0f",
           "companyId": "supercell",
@@ -183,7 +174,7 @@
     "wolt": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/wolt",
-      "total": 25,
+      "total": 22,
       "jobs": [
         {
           "id": "wolt:8430322",
@@ -231,38 +222,11 @@
           "source": "greenhouse"
         },
         {
-          "id": "wolt:8484980",
-          "companyId": "wolt",
-          "title": "Engineering Manager, Growth Pod (New Verticals Retail)",
-          "location": "Berlin, Germany; Helsinki, Finland",
-          "url": "https://job-boards.greenhouse.io/wolt/jobs/8484980",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
           "id": "wolt:8245396",
           "companyId": "wolt",
           "title": "Engineering Manager - Unified Platform",
           "location": "Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8245396",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
-          "id": "wolt:8469018",
-          "companyId": "wolt",
-          "title": "HR Advisor",
-          "location": "Helsinki, Finland",
-          "url": "https://job-boards.greenhouse.io/wolt/jobs/8469018",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
-          "id": "wolt:8468167",
-          "companyId": "wolt",
-          "title": "HR Specialist",
-          "location": "Helsinki, Finland",
-          "url": "https://job-boards.greenhouse.io/wolt/jobs/8468167",
           "department": null,
           "source": "greenhouse"
         },
@@ -378,7 +342,7 @@
           "id": "wolt:8159098",
           "companyId": "wolt",
           "title": "Software Engineer",
-          "location": "Finland",
+          "location": "Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8159098",
           "department": null,
           "source": "greenhouse"
@@ -415,8 +379,17 @@
     "relex": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/relex",
-      "total": 4,
+      "total": 5,
       "jobs": [
+        {
+          "id": "relex:7592581003",
+          "companyId": "relex",
+          "title": "Executive Assistant",
+          "location": "Helsinki, Finland",
+          "url": "https://www.relexsolutions.com/careers/jobs/?gh_jid=7592581003",
+          "department": null,
+          "source": "greenhouse"
+        },
         {
           "id": "relex:8039875003",
           "companyId": "relex",
@@ -528,7 +501,7 @@
     "iceye": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/iceye",
-      "total": 86,
+      "total": 87,
       "jobs": [
         {
           "id": "iceye:28910d93-1651-4b52-b724-02bd48024027",
@@ -1212,6 +1185,15 @@
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/7cea5b4d-0431-4c60-b1e3-1d3d2b4ed9b0",
           "department": "Engineering",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:43f00b0d-8545-4cb4-a238-40540f961058",
+          "companyId": "iceye",
+          "title": "ESG Specialist",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/43f00b0d-8545-4cb4-a238-40540f961058",
+          "department": "Legal",
           "source": "ashby"
         },
         {
