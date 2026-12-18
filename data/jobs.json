@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T11:00:25.421Z",
+  "generatedAt": "2026-12-18T10:36:50.310Z",
   "source": "live",
   "companies": {
     "supercell": {
@@ -67,15 +67,6 @@
           "title": "Senior Infrastructure Engineer, IT",
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/supercell/b6b931a4-1fd8-4351-9381-e2c3e1c7cfee",
-          "department": "Live Games",
-          "source": "ashby"
-        },
-        {
-          "id": "supercell:fc3bfdb7-e09a-4a66-b2fe-00e47e57e56b",
-          "companyId": "supercell",
-          "title": "Head of Editor & Tools",
-          "location": "Helsinki",
-          "url": "https://jobs.ashbyhq.com/supercell/fc3bfdb7-e09a-4a66-b2fe-00e47e57e56b",
           "department": "Live Games",
           "source": "ashby"
         },
@@ -168,13 +159,22 @@
           "url": "https://jobs.ashbyhq.com/supercell/92d53867-a8fd-454f-a6b1-831740c11947",
           "department": "Live Games",
           "source": "ashby"
+        },
+        {
+          "id": "supercell:afac0f22-9b86-4c60-8fe7-29f0e024126f",
+          "companyId": "supercell",
+          "title": "Senior Machine Learning Engineer",
+          "location": "Helsinki",
+          "url": "https://jobs.ashbyhq.com/supercell/afac0f22-9b86-4c60-8fe7-29f0e024126f",
+          "department": "Live Games",
+          "source": "ashby"
         }
       ]
     },
     "wolt": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/wolt",
-      "total": 22,
+      "total": 19,
       "jobs": [
         {
           "id": "wolt:8430322",
@@ -204,15 +204,6 @@
           "source": "greenhouse"
         },
         {
-          "id": "wolt:8352589",
-          "companyId": "wolt",
-          "title": "Engineering Manager - Chat Platform",
-          "location": "Helsinki, Finland",
-          "url": "https://job-boards.greenhouse.io/wolt/jobs/8352589",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
           "id": "wolt:8232795",
           "companyId": "wolt",
           "title": "Engineering Manager, Cx App Foundations",
@@ -236,6 +227,24 @@
           "title": "Manager, Tax Technology — VAT (Wolt & Deliveroo Tax Platform & Business Projects)",
           "location": "Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8419488",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8498758",
+          "companyId": "wolt",
+          "title": "Marketing Manager, Merchant Funded Promotions",
+          "location": "Berlin, Germany; Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8498758",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8497839",
+          "companyId": "wolt",
+          "title": "Marketing Manager, Paid & Brand Channels",
+          "location": "Athens, Greece; Helsinki, Finland; London, England",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8497839",
           "department": null,
           "source": "greenhouse"
         },
@@ -276,38 +285,11 @@
           "source": "greenhouse"
         },
         {
-          "id": "wolt:8102879",
-          "companyId": "wolt",
-          "title": "Senior Full-Stack Engineer (Backend-focused)",
-          "location": "Helsinki, Finland",
-          "url": "https://job-boards.greenhouse.io/wolt/jobs/8102879",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
           "id": "wolt:8434473",
           "companyId": "wolt",
           "title": "Senior Internal Controls Specialist",
           "location": "Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8434473",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
-          "id": "wolt:8262171",
-          "companyId": "wolt",
-          "title": "Senior Mobile Engineer, iOS - New Verticals EMEA",
-          "location": "Helsinki, Finland",
-          "url": "https://job-boards.greenhouse.io/wolt/jobs/8262171",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
-          "id": "wolt:8262212",
-          "companyId": "wolt",
-          "title": "Senior Software Engineer, Backend - Global Marts",
-          "location": "Helsinki, Finland",
-          "url": "https://job-boards.greenhouse.io/wolt/jobs/8262212",
           "department": null,
           "source": "greenhouse"
         },
@@ -326,15 +308,6 @@
           "title": "Senior Specialist, Market Planning",
           "location": "Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8430232",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
-          "id": "wolt:8445861",
-          "companyId": "wolt",
-          "title": "Senior Technical Recruiter",
-          "location": "Helsinki, Finland",
-          "url": "https://job-boards.greenhouse.io/wolt/jobs/8445861",
           "department": null,
           "source": "greenhouse"
         },
@@ -382,11 +355,11 @@
       "total": 5,
       "jobs": [
         {
-          "id": "relex:7592581003",
+          "id": "relex:8217982003",
           "companyId": "relex",
           "title": "Executive Assistant",
           "location": "Helsinki, Finland",
-          "url": "https://www.relexsolutions.com/careers/jobs/?gh_jid=7592581003",
+          "url": "https://www.relexsolutions.com/careers/jobs/?gh_jid=8217982003",
           "department": null,
           "source": "greenhouse"
         },
@@ -501,7 +474,7 @@
     "iceye": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/iceye",
-      "total": 87,
+      "total": 85,
       "jobs": [
         {
           "id": "iceye:28910d93-1651-4b52-b724-02bd48024027",
@@ -693,15 +666,6 @@
           "source": "ashby"
         },
         {
-          "id": "iceye:06f113d6-1702-4346-9369-97d70d68738b",
-          "companyId": "iceye",
-          "title": "Supplier Quality Engineer (Mechanical)",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/06f113d6-1702-4346-9369-97d70d68738b",
-          "department": "Global Manufacturing Organization",
-          "source": "ashby"
-        },
-        {
           "id": "iceye:d9c1cb3c-a38a-40d6-827e-ad42bec71684",
           "companyId": "iceye",
           "title": "Senior Software Engineer (Telemetry)",
@@ -753,6 +717,15 @@
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/3d7f14e7-e116-4885-9d3d-a66080532999",
           "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:60e4e10c-9bcf-4544-878c-5edbd47b138b",
+          "companyId": "iceye",
+          "title": "Senior Talent Attraction Partner",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/60e4e10c-9bcf-4544-878c-5edbd47b138b",
+          "department": "Operations",
           "source": "ashby"
         },
         {
@@ -987,15 +960,6 @@
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/9dc49b37-2a22-4e94-9af3-d4312f366cd8",
           "department": "Operations",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:f918a82e-d1c5-4482-9d1c-f3f29040c3bb",
-          "companyId": "iceye",
-          "title": "Buyer (Electronics & Comms)",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/f918a82e-d1c5-4482-9d1c-f3f29040c3bb",
-          "department": "Global Manufacturing Organization",
           "source": "ashby"
         },
         {
@@ -1269,15 +1233,6 @@
           "source": "ashby"
         },
         {
-          "id": "iceye:4a1a3b22-abfc-478f-9897-f20bb7a959a4",
-          "companyId": "iceye",
-          "title": "Program Manager",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/4a1a3b22-abfc-478f-9897-f20bb7a959a4",
-          "department": "Data",
-          "source": "ashby"
-        },
-        {
           "id": "iceye:db2f7ca1-5a02-47ba-adaa-5fc9efc9286e",
           "companyId": "iceye",
           "title": "Global QMS Manager",
@@ -1422,17 +1377,8 @@
     "distance": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/distance",
-      "total": 4,
+      "total": 3,
       "jobs": [
-        {
-          "id": "distance:b1a9954b-1e3f-4e4a-81d1-58fb265f995f",
-          "companyId": "distance",
-          "title": "Senior Engineer, Sensor Platform",
-          "location": "Helsinki (HQ), Finland",
-          "url": "https://jobs.ashbyhq.com/distance/b1a9954b-1e3f-4e4a-81d1-58fb265f995f",
-          "department": "Tech",
-          "source": "ashby"
-        },
         {
           "id": "distance:15c06195-aafa-4590-8355-c7242eed070a",
           "companyId": "distance",
