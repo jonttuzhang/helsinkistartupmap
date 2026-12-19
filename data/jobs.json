@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-18T10:36:50.310Z",
+  "generatedAt": "2026-12-19T10:06:27.268Z",
   "source": "live",
   "companies": {
     "supercell": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/supercell",
-      "total": 18,
+      "total": 21,
       "jobs": [
         {
           "id": "supercell:3e4ade1a-54e5-4776-9c83-e936b34ccd0f",
@@ -168,13 +168,40 @@
           "url": "https://jobs.ashbyhq.com/supercell/afac0f22-9b86-4c60-8fe7-29f0e024126f",
           "department": "Live Games",
           "source": "ashby"
+        },
+        {
+          "id": "supercell:e07b6e53-2a79-4d16-99d0-0037940c8f25",
+          "companyId": "supercell",
+          "title": "Art Lead (UI/UX Focus), Merge Mansion",
+          "location": "Helsinki",
+          "url": "https://jobs.ashbyhq.com/supercell/e07b6e53-2a79-4d16-99d0-0037940c8f25",
+          "department": "Live Games",
+          "source": "ashby"
+        },
+        {
+          "id": "supercell:1c784550-6c75-446d-b9d2-427a6ac54750",
+          "companyId": "supercell",
+          "title": "Games and Brand Communications Lead",
+          "location": "Helsinki; London",
+          "url": "https://jobs.ashbyhq.com/supercell/1c784550-6c75-446d-b9d2-427a6ac54750",
+          "department": "Live Games",
+          "source": "ashby"
+        },
+        {
+          "id": "supercell:58be8fee-d985-432b-878a-84d8a3bdd4f6",
+          "companyId": "supercell",
+          "title": "Senior FinOps Specialist",
+          "location": "Helsinki; London",
+          "url": "https://jobs.ashbyhq.com/supercell/58be8fee-d985-432b-878a-84d8a3bdd4f6",
+          "department": "Live Games",
+          "source": "ashby"
         }
       ]
     },
     "wolt": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/wolt",
-      "total": 19,
+      "total": 21,
       "jobs": [
         {
           "id": "wolt:8430322",
@@ -200,6 +227,15 @@
           "title": "DashOS Sales Manager",
           "location": "Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8417299",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8352589",
+          "companyId": "wolt",
+          "title": "Engineering Manager - Chat Platform",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8352589",
           "department": null,
           "source": "greenhouse"
         },
@@ -294,6 +330,15 @@
           "source": "greenhouse"
         },
         {
+          "id": "wolt:8500587",
+          "companyId": "wolt",
+          "title": "Senior Manager, Product Strategy & Operations, DashOS",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8500587",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
           "id": "wolt:8262197",
           "companyId": "wolt",
           "title": "Senior Software Engineer, Support Engineering",
@@ -352,7 +397,7 @@
     "relex": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/relex",
-      "total": 5,
+      "total": 6,
       "jobs": [
         {
           "id": "relex:8217982003",
@@ -398,13 +443,22 @@
           "url": "https://www.relexsolutions.com/careers/jobs/?gh_jid=7983010003",
           "department": null,
           "source": "greenhouse"
+        },
+        {
+          "id": "relex:8238425003",
+          "companyId": "relex",
+          "title": "Strategic Finance Manager",
+          "location": "Helsinki, Finland",
+          "url": "https://www.relexsolutions.com/careers/jobs/?gh_jid=8238425003",
+          "department": null,
+          "source": "greenhouse"
         }
       ]
     },
     "smartly": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/smartlyio",
-      "total": 7,
+      "total": 6,
       "jobs": [
         {
           "id": "smartly:5790147004",
@@ -430,15 +484,6 @@
           "title": "Senior Machine Learning Engineer, AI Platform",
           "location": "Helsinki, Uusimaa, Finland",
           "url": "https://job-boards.greenhouse.io/smartlyio/jobs/5658123004",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
-          "id": "smartly:6229335004",
-          "companyId": "smartly",
-          "title": "Senior Product Manager, Platform group",
-          "location": "Helsinki, Uusimaa, Finland",
-          "url": "https://job-boards.greenhouse.io/smartlyio/jobs/6229335004",
           "department": null,
           "source": "greenhouse"
         },
@@ -474,7 +519,7 @@
     "iceye": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/iceye",
-      "total": 85,
+      "total": 86,
       "jobs": [
         {
           "id": "iceye:28910d93-1651-4b52-b724-02bd48024027",
@@ -1181,7 +1226,7 @@
         {
           "id": "iceye:7a3f2f78-0cff-4956-9e83-21786d69a8dd",
           "companyId": "iceye",
-          "title": "Patent Engineer (Technical)",
+          "title": "IP Specialist / Patent Engineer",
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/7a3f2f78-0cff-4956-9e83-21786d69a8dd",
           "department": "Legal",
@@ -1239,6 +1284,15 @@
           "location": "Espoo; Valencia; Warsaw",
           "url": "https://jobs.ashbyhq.com/iceye/db2f7ca1-5a02-47ba-adaa-5fc9efc9286e",
           "department": "Global Manufacturing Organization",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:42662511-06c0-4022-92aa-8a24b3e167e8",
+          "companyId": "iceye",
+          "title": "Technical Project Manager, Security",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/42662511-06c0-4022-92aa-8a24b3e167e8",
+          "department": "Security",
           "source": "ashby"
         }
       ]
