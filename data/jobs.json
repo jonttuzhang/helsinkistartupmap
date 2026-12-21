@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T10:06:27.268Z",
+  "generatedAt": "2026-12-21T11:54:39.462Z",
   "source": "live",
   "companies": {
     "supercell": {
@@ -519,8 +519,17 @@
     "iceye": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/iceye",
-      "total": 86,
+      "total": 82,
       "jobs": [
+        {
+          "id": "iceye:23b4b3a7-d2bc-4224-bf7e-8953d98aaaef",
+          "companyId": "iceye",
+          "title": "Marketing & Communications Manager, NATO & Baltics",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/23b4b3a7-d2bc-4224-bf7e-8953d98aaaef",
+          "department": "Marketing & Communications",
+          "source": "ashby"
+        },
         {
           "id": "iceye:28910d93-1651-4b52-b724-02bd48024027",
           "companyId": "iceye",
@@ -708,15 +717,6 @@
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/3eb0f7b1-ab19-4d41-b633-dfeea0990086",
           "department": "Global Manufacturing Organization",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:d9c1cb3c-a38a-40d6-827e-ad42bec71684",
-          "companyId": "iceye",
-          "title": "Senior Software Engineer (Telemetry)",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/d9c1cb3c-a38a-40d6-827e-ad42bec71684",
-          "department": "Engineering",
           "source": "ashby"
         },
         {
@@ -990,15 +990,6 @@
           "source": "ashby"
         },
         {
-          "id": "iceye:cc3bb0b2-e389-4059-8984-41c09a6aed4a",
-          "companyId": "iceye",
-          "title": "Staff Engineer (Satellite Communications)",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/cc3bb0b2-e389-4059-8984-41c09a6aed4a",
-          "department": "Engineering",
-          "source": "ashby"
-        },
-        {
           "id": "iceye:9dc49b37-2a22-4e94-9af3-d4312f366cd8",
           "companyId": "iceye",
           "title": "AI Solutions Engineer",
@@ -1035,15 +1026,6 @@
           "source": "ashby"
         },
         {
-          "id": "iceye:de5a67b2-af22-41a1-b615-32213e65160c",
-          "companyId": "iceye",
-          "title": "ICEYE Intern Lab: Product Management",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/de5a67b2-af22-41a1-b615-32213e65160c",
-          "department": "Product",
-          "source": "ashby"
-        },
-        {
           "id": "iceye:46e20f89-4110-4db0-839f-4b5994b0e14f",
           "companyId": "iceye",
           "title": "Senior Finance Manager, Controls & Process Excellence",
@@ -1068,15 +1050,6 @@
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/bcb9940b-58cd-4c23-8671-7b67f011d07d",
           "department": "Global Manufacturing Organization",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:67928e92-3ef8-4028-83f5-325a420a0973",
-          "companyId": "iceye",
-          "title": "ICEYE Intern Lab: Missions Line of Business",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/67928e92-3ef8-4028-83f5-325a420a0973",
-          "department": "Missions",
           "source": "ashby"
         },
         {
@@ -1121,15 +1094,6 @@
           "title": "Staff Electronics Engineer - Avionics",
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/0b21baf2-aca9-49d5-8a8e-d49803845f14",
-          "department": "Engineering",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:de2950d6-f413-4e74-a1dd-4ef3c62b74ab",
-          "companyId": "iceye",
-          "title": "Senior Software Engineer",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/de2950d6-f413-4e74-a1dd-4ef3c62b74ab",
           "department": "Engineering",
           "source": "ashby"
         },
@@ -1300,7 +1264,7 @@
     "hoxhunt": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/hoxhunt",
-      "total": 9,
+      "total": 8,
       "jobs": [
         {
           "id": "hoxhunt:d0cacb2d-5576-42b6-9109-f6c1047ed566",
@@ -1345,15 +1309,6 @@
           "location": "Helsinki, Finland",
           "url": "https://jobs.ashbyhq.com/hoxhunt/510750f5-5682-4791-acc6-54f3c4925826",
           "department": "Engineering",
-          "source": "ashby"
-        },
-        {
-          "id": "hoxhunt:40e6a73c-0dea-4b64-9eb8-603e7718a91d",
-          "companyId": "hoxhunt",
-          "title": "Customer Success Manager, SMB",
-          "location": "Helsinki, Finland",
-          "url": "https://jobs.ashbyhq.com/hoxhunt/40e6a73c-0dea-4b64-9eb8-603e7718a91d",
-          "department": "Customer Success",
           "source": "ashby"
         },
         {
@@ -1465,7 +1420,7 @@
     "sievo": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/Sievo",
-      "total": 5,
+      "total": 6,
       "jobs": [
         {
           "id": "sievo:125173fe-7044-4b77-b300-62cb7308f3cd",
@@ -1510,6 +1465,15 @@
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/Sievo/cac027d5-199c-4d7a-b068-f28e689c4049",
           "department": "Sales & Account Management",
+          "source": "ashby"
+        },
+        {
+          "id": "sievo:6bb34688-a81a-4dec-b400-e184427f0498",
+          "companyId": "sievo",
+          "title": "SVP People",
+          "location": "Helsinki",
+          "url": "https://jobs.ashbyhq.com/Sievo/6bb34688-a81a-4dec-b400-e184427f0498",
+          "department": "People",
           "source": "ashby"
         }
       ]
