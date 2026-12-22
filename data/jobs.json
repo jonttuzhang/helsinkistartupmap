@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T11:54:39.462Z",
+  "generatedAt": "2026-12-22T11:41:57.551Z",
   "source": "live",
   "companies": {
     "supercell": {
@@ -145,7 +145,7 @@
         {
           "id": "supercell:22d9c862-90e5-4023-8182-23df247a5f4c",
           "companyId": "supercell",
-          "title": "Tech Lead, Clash Royale",
+          "title": "Technical Director, Clash Royale",
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/supercell/22d9c862-90e5-4023-8182-23df247a5f4c",
           "department": "Live Games",
@@ -366,20 +366,20 @@
           "source": "greenhouse"
         },
         {
-          "id": "wolt:8441740",
-          "companyId": "wolt",
-          "title": "Software Engineer III (Backend) - Wolt+",
-          "location": "Helsinki, Finland",
-          "url": "https://job-boards.greenhouse.io/wolt/jobs/8441740",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
           "id": "wolt:8414461",
           "companyId": "wolt",
           "title": "Software Engineering Summer Internship 2027 (Helsinki)",
           "location": "Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8414461",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8500783",
+          "companyId": "wolt",
+          "title": "Store Manager (WM)",
+          "location": "Turku, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8500783",
           "department": null,
           "source": "greenhouse"
         },
@@ -397,8 +397,17 @@
     "relex": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/relex",
-      "total": 6,
+      "total": 7,
       "jobs": [
+        {
+          "id": "relex:8225621003",
+          "companyId": "relex",
+          "title": "AI GTM Engineer, Salesforce",
+          "location": "Atlanta, GA, United States; Helsinki, Finland; London, United Kingdom",
+          "url": "https://www.relexsolutions.com/careers/jobs/?gh_jid=8225621003",
+          "department": null,
+          "source": "greenhouse"
+        },
         {
           "id": "relex:8217982003",
           "companyId": "relex",
@@ -519,7 +528,7 @@
     "iceye": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/iceye",
-      "total": 82,
+      "total": 80,
       "jobs": [
         {
           "id": "iceye:23b4b3a7-d2bc-4224-bf7e-8953d98aaaef",
@@ -528,6 +537,15 @@
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/23b4b3a7-d2bc-4224-bf7e-8953d98aaaef",
           "department": "Marketing & Communications",
+          "source": "ashby"
+        },
+        {
+          "id": "iceye:c9b5fbdc-affa-4718-8bfa-33367fd66085",
+          "companyId": "iceye",
+          "title": "AV Engineer",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/c9b5fbdc-affa-4718-8bfa-33367fd66085",
+          "department": "Operations",
           "source": "ashby"
         },
         {
@@ -590,15 +608,6 @@
           "title": "Technical Release Manager",
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/f3a4e7d3-6099-470d-ac0c-e88a9dfc456f",
-          "department": "Engineering",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:1ffce4d4-4088-4336-9007-622dc10399fb",
-          "companyId": "iceye",
-          "title": "Senior Software Engineer (Developer Enablement)",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/1ffce4d4-4088-4336-9007-622dc10399fb",
           "department": "Engineering",
           "source": "ashby"
         },
@@ -807,15 +816,6 @@
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/1fffccad-6e68-48ae-a23e-483af70d5fb5",
           "department": "Global Manufacturing Organization",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:65672a82-d0bd-4f86-99d6-5d35432453fd",
-          "companyId": "iceye",
-          "title": "Senior Cloud Network Engineer",
-          "location": "Espoo; Berlin",
-          "url": "https://jobs.ashbyhq.com/iceye/65672a82-d0bd-4f86-99d6-5d35432453fd",
-          "department": "Engineering",
           "source": "ashby"
         },
         {
@@ -1149,15 +1149,6 @@
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/1b8939d2-4db1-46b8-97ed-a5cc248ad67c",
           "department": "Legal",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:7cea5b4d-0431-4c60-b1e3-1d3d2b4ed9b0",
-          "companyId": "iceye",
-          "title": "Senior Flight Dynamics Engineer",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/7cea5b4d-0431-4c60-b1e3-1d3d2b4ed9b0",
-          "department": "Engineering",
           "source": "ashby"
         },
         {
