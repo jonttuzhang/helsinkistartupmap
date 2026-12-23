@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T11:41:57.551Z",
+  "generatedAt": "2026-12-23T11:33:26.174Z",
   "source": "live",
   "companies": {
     "supercell": {
@@ -201,7 +201,7 @@
     "wolt": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/wolt",
-      "total": 21,
+      "total": 22,
       "jobs": [
         {
           "id": "wolt:8430322",
@@ -272,6 +272,15 @@
           "title": "Marketing Manager, Merchant Funded Promotions",
           "location": "Berlin, Germany; Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8498758",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8511111",
+          "companyId": "wolt",
+          "title": "Marketing Manager, New Customer & Early Life Promo & Lifecycle",
+          "location": "Helsinki, Finland; London, United Kingdom",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8511111",
           "department": null,
           "source": "greenhouse"
         },
@@ -397,7 +406,7 @@
     "relex": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/relex",
-      "total": 7,
+      "total": 8,
       "jobs": [
         {
           "id": "relex:8225621003",
@@ -432,6 +441,15 @@
           "title": "Lead Security Engineer",
           "location": "Helsinki, Finland; Stockholm, Sweden",
           "url": "https://www.relexsolutions.com/careers/jobs/?gh_jid=7780996003",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "relex:8234001003",
+          "companyId": "relex",
+          "title": "Senior Consultant Manufacturing",
+          "location": "Copenhagen, Denmark; Helsinki, Finland; Malmö, Sweden; Stockholm, Sweden",
+          "url": "https://www.relexsolutions.com/careers/jobs/?gh_jid=8234001003",
           "department": null,
           "source": "greenhouse"
         },
@@ -873,15 +891,6 @@
           "source": "ashby"
         },
         {
-          "id": "iceye:0ec684ef-3442-4bd5-bc10-3d7e415c8a85",
-          "companyId": "iceye",
-          "title": "Protective Services Lead",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/0ec684ef-3442-4bd5-bc10-3d7e415c8a85",
-          "department": "Security",
-          "source": "ashby"
-        },
-        {
           "id": "iceye:70f4bfc4-d4f9-46b0-a556-f82c710d6100",
           "companyId": "iceye",
           "title": "DevOps Engineer",
@@ -1249,6 +1258,15 @@
           "url": "https://jobs.ashbyhq.com/iceye/42662511-06c0-4022-92aa-8a24b3e167e8",
           "department": "Security",
           "source": "ashby"
+        },
+        {
+          "id": "iceye:98e6b1c7-adc5-492a-999e-0bce44f39029",
+          "companyId": "iceye",
+          "title": "Enterprise Risk Officer",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/98e6b1c7-adc5-492a-999e-0bce44f39029",
+          "department": "Finance",
+          "source": "ashby"
         }
       ]
     },
@@ -1411,7 +1429,7 @@
     "sievo": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/Sievo",
-      "total": 6,
+      "total": 7,
       "jobs": [
         {
           "id": "sievo:125173fe-7044-4b77-b300-62cb7308f3cd",
@@ -1465,6 +1483,15 @@
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/Sievo/6bb34688-a81a-4dec-b400-e184427f0498",
           "department": "People",
+          "source": "ashby"
+        },
+        {
+          "id": "sievo:de3b7e6e-19d0-4a0a-a8ca-e71bc39a20c7",
+          "companyId": "sievo",
+          "title": "Partnerships Manager",
+          "location": "Helsinki",
+          "url": "https://jobs.ashbyhq.com/Sievo/de3b7e6e-19d0-4a0a-a8ca-e71bc39a20c7",
+          "department": "Sales & Account Management",
           "source": "ashby"
         }
       ]
