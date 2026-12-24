@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T11:33:26.174Z",
+  "generatedAt": "2026-12-24T11:35:16.473Z",
   "source": "live",
   "companies": {
     "supercell": {
@@ -201,7 +201,7 @@
     "wolt": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/wolt",
-      "total": 22,
+      "total": 23,
       "jobs": [
         {
           "id": "wolt:8430322",
@@ -254,6 +254,15 @@
           "title": "Engineering Manager - Unified Platform",
           "location": "Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8245396",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8511270",
+          "companyId": "wolt",
+          "title": "Enterprise Ad Sales Manager  - Wolt Ads",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8511270",
           "department": null,
           "source": "greenhouse"
         },
@@ -582,15 +591,6 @@
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/4abdc8a8-5bc1-4378-9a16-378e1e6da262",
           "department": "Product",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:e358575f-01c4-40ce-aac5-68f7255fce67",
-          "companyId": "iceye",
-          "title": "Senior/Staff GRC Engineer (Security)",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/e358575f-01c4-40ce-aac5-68f7255fce67",
-          "department": "Security",
           "source": "ashby"
         },
         {
@@ -1267,6 +1267,15 @@
           "url": "https://jobs.ashbyhq.com/iceye/98e6b1c7-adc5-492a-999e-0bce44f39029",
           "department": "Finance",
           "source": "ashby"
+        },
+        {
+          "id": "iceye:b211a282-aff4-4f43-bb86-9c4aa8c454fb",
+          "companyId": "iceye",
+          "title": "Senior Security Engineer",
+          "location": "Espoo",
+          "url": "https://jobs.ashbyhq.com/iceye/b211a282-aff4-4f43-bb86-9c4aa8c454fb",
+          "department": "Security",
+          "source": "ashby"
         }
       ]
     },
@@ -1429,7 +1438,7 @@
     "sievo": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/Sievo",
-      "total": 7,
+      "total": 8,
       "jobs": [
         {
           "id": "sievo:125173fe-7044-4b77-b300-62cb7308f3cd",
@@ -1492,6 +1501,15 @@
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/Sievo/de3b7e6e-19d0-4a0a-a8ca-e71bc39a20c7",
           "department": "Sales & Account Management",
+          "source": "ashby"
+        },
+        {
+          "id": "sievo:1a610b5f-083d-46b4-9ba5-f87d4086e850",
+          "companyId": "sievo",
+          "title": "Senior Product Manager, 2 positions",
+          "location": "Helsinki",
+          "url": "https://jobs.ashbyhq.com/Sievo/1a610b5f-083d-46b4-9ba5-f87d4086e850",
+          "department": "Product Management",
           "source": "ashby"
         }
       ]
