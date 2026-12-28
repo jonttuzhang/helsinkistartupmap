@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T11:35:16.473Z",
+  "generatedAt": "2026-12-28T13:14:54.551Z",
   "source": "live",
   "companies": {
     "supercell": {
@@ -555,7 +555,7 @@
     "iceye": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/iceye",
-      "total": 80,
+      "total": 79,
       "jobs": [
         {
           "id": "iceye:23b4b3a7-d2bc-4224-bf7e-8953d98aaaef",
@@ -906,15 +906,6 @@
           "location": "Espoo",
           "url": "https://jobs.ashbyhq.com/iceye/948517be-7169-46d5-a640-6c81fa7aaf3f",
           "department": "Missions",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:20f2a26f-9f84-4ece-b366-a5221fb8fc0d",
-          "companyId": "iceye",
-          "title": "Mechanical Engineering Systems & CAD Specialist",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/20f2a26f-9f84-4ece-b366-a5221fb8fc0d",
-          "department": "Engineering",
           "source": "ashby"
         },
         {
