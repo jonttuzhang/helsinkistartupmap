@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T13:14:54.551Z",
+  "generatedAt": "2026-12-29T12:40:02.885Z",
   "source": "live",
   "companies": {
     "supercell": {
@@ -201,7 +201,7 @@
     "wolt": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/wolt",
-      "total": 23,
+      "total": 24,
       "jobs": [
         {
           "id": "wolt:8430322",
@@ -308,6 +308,15 @@
           "title": "Platform Business Partner",
           "location": "Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8230434",
+          "department": null,
+          "source": "greenhouse"
+        },
+        {
+          "id": "wolt:8468566",
+          "companyId": "wolt",
+          "title": "Process & Information Senior Specialist",
+          "location": "Helsinki, Finland",
+          "url": "https://job-boards.greenhouse.io/wolt/jobs/8468566",
           "department": null,
           "source": "greenhouse"
         },
@@ -555,7 +564,7 @@
     "iceye": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/iceye",
-      "total": 79,
+      "total": 77,
       "jobs": [
         {
           "id": "iceye:23b4b3a7-d2bc-4224-bf7e-8953d98aaaef",
@@ -873,15 +882,6 @@
           "source": "ashby"
         },
         {
-          "id": "iceye:c880a66c-e686-4623-ac28-72926d73f06d",
-          "companyId": "iceye",
-          "title": "Engineering Manager - Platform Engineering",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/c880a66c-e686-4623-ac28-72926d73f06d",
-          "department": "Engineering",
-          "source": "ashby"
-        },
-        {
           "id": "iceye:4c630f65-1093-4a4a-a106-41cb47de7fa2",
           "companyId": "iceye",
           "title": "Sales Engineer, Missions Business",
@@ -942,15 +942,6 @@
           "location": "Espoo; Warsaw",
           "url": "https://jobs.ashbyhq.com/iceye/ab590e00-9074-4872-969e-36f2f5369f1a",
           "department": "Operations",
-          "source": "ashby"
-        },
-        {
-          "id": "iceye:44f6dbe9-e401-4e56-b419-c40726855da0",
-          "companyId": "iceye",
-          "title": "RF Test Engineer",
-          "location": "Espoo",
-          "url": "https://jobs.ashbyhq.com/iceye/44f6dbe9-e401-4e56-b419-c40726855da0",
-          "department": "Engineering",
           "source": "ashby"
         },
         {
