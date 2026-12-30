@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T12:40:02.885Z",
+  "generatedAt": "2026-12-30T11:56:40.496Z",
   "source": "live",
   "companies": {
     "supercell": {
@@ -201,7 +201,7 @@
     "wolt": {
       "provider": "greenhouse",
       "boardUrl": "https://job-boards.greenhouse.io/wolt",
-      "total": 24,
+      "total": 23,
       "jobs": [
         {
           "id": "wolt:8430322",
@@ -209,15 +209,6 @@
           "title": "B2B Demand Generation Specialist - Finland",
           "location": "Helsinki, Finland",
           "url": "https://job-boards.greenhouse.io/wolt/jobs/8430322",
-          "department": null,
-          "source": "greenhouse"
-        },
-        {
-          "id": "wolt:8395399",
-          "companyId": "wolt",
-          "title": "Customer Support Associate",
-          "location": "Helsinki, Finland; Turku, Finland",
-          "url": "https://job-boards.greenhouse.io/wolt/jobs/8395399",
           "department": null,
           "source": "greenhouse"
         },
