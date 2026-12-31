@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T11:56:40.496Z",
+  "generatedAt": "2026-12-31T12:24:47.272Z",
   "source": "live",
   "companies": {
     "supercell": {
@@ -1255,7 +1255,7 @@
     "hoxhunt": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/hoxhunt",
-      "total": 8,
+      "total": 6,
       "jobs": [
         {
           "id": "hoxhunt:d0cacb2d-5576-42b6-9109-f6c1047ed566",
@@ -1273,15 +1273,6 @@
           "location": "Helsinki, Finland",
           "url": "https://jobs.ashbyhq.com/hoxhunt/44775466-2dae-4271-b5d1-7be12af69a26",
           "department": "Sales ",
-          "source": "ashby"
-        },
-        {
-          "id": "hoxhunt:df068824-192b-42a4-a09f-2a6dcc1305bd",
-          "companyId": "hoxhunt",
-          "title": "Senior Solution Engineer, EMEA",
-          "location": "Helsinki, Finland",
-          "url": "https://jobs.ashbyhq.com/hoxhunt/df068824-192b-42a4-a09f-2a6dcc1305bd",
-          "department": "Customer Success",
           "source": "ashby"
         },
         {
@@ -1309,15 +1300,6 @@
           "location": "Helsinki, Finland",
           "url": "https://jobs.ashbyhq.com/hoxhunt/7f18da6f-a5dc-41eb-97db-01429468cd3d",
           "department": "Customer Success",
-          "source": "ashby"
-        },
-        {
-          "id": "hoxhunt:253a366a-f053-4eeb-8988-59b6bad4e694",
-          "companyId": "hoxhunt",
-          "title": "GTM, AI Engineer",
-          "location": "Helsinki, Finland",
-          "url": "https://jobs.ashbyhq.com/hoxhunt/253a366a-f053-4eeb-8988-59b6bad4e694",
-          "department": "CEO Office",
           "source": "ashby"
         },
         {
