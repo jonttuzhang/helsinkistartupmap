@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T12:24:47.272Z",
+  "generatedAt": "2027-01-01T12:53:08.309Z",
   "source": "live",
   "companies": {
     "supercell": {
@@ -1359,7 +1359,7 @@
     "distance": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/distance",
-      "total": 3,
+      "total": 2,
       "jobs": [
         {
           "id": "distance:15c06195-aafa-4590-8355-c7242eed070a",
@@ -1368,15 +1368,6 @@
           "location": "Helsinki (HQ), Finland",
           "url": "https://jobs.ashbyhq.com/distance/15c06195-aafa-4590-8355-c7242eed070a",
           "department": "General",
-          "source": "ashby"
-        },
-        {
-          "id": "distance:5c1f8db8-ed3c-4b5b-8efc-ea2a43dcebb4",
-          "companyId": "distance",
-          "title": "Office Assistant",
-          "location": "Helsinki (HQ), Finland",
-          "url": "https://jobs.ashbyhq.com/distance/5c1f8db8-ed3c-4b5b-8efc-ea2a43dcebb4",
-          "department": "Operations",
           "source": "ashby"
         },
         {
@@ -1393,7 +1384,7 @@
     "sievo": {
       "provider": "ashby",
       "boardUrl": "https://jobs.ashbyhq.com/Sievo",
-      "total": 8,
+      "total": 7,
       "jobs": [
         {
           "id": "sievo:125173fe-7044-4b77-b300-62cb7308f3cd",
@@ -1411,15 +1402,6 @@
           "location": "Helsinki",
           "url": "https://jobs.ashbyhq.com/Sievo/b27c04ed-65fa-41f6-9b2e-263a0819089c",
           "department": "Engineering",
-          "source": "ashby"
-        },
-        {
-          "id": "sievo:e6fc7917-ce7f-4c75-ba00-5643db8d9e16",
-          "companyId": "sievo",
-          "title": "Customer Success Director",
-          "location": "Helsinki",
-          "url": "https://jobs.ashbyhq.com/Sievo/e6fc7917-ce7f-4c75-ba00-5643db8d9e16",
-          "department": "Customer Operations",
           "source": "ashby"
         },
         {
